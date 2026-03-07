@@ -1,0 +1,16 @@
+Top functions for hnsw_m32_sv100
+======================================================================
+
+24.01%          4683  postgres  vector.so          [.] vector_negative_inner_product
+23.06%          4497  postgres  postgres           [.] hash_search_with_hash_value
+11.13%          2170  postgres  postgres           [.] pg_detoast_datum
+9.86%          1923  postgres  postgres           [.] PinBuffer
+9.20%          1794  postgres  vector.so          [.] HnswLoadElementImpl
+3.25%           634  postgres  vector.so          [.] tidhash_insert_hash_internal
+1.83%           357  postgres  vector.so          [.] HnswLoadUnvisitedFromDisk
+1.72%           335  postgres  postgres           [.] LWLockRelease
+1.70%           331  postgres  postgres           [.] LWLockAttemptLock
+1.32%           258  postgres  libc.so.6          [.] 0x00000000001983a5
+0.99%           193  postgres  postgres           [.] UnpinBufferNoOwner
+0.72%           141  postgres  postgres           [.] core_yylex
+0.58%           114  postgres  vector.so          [.] HnswLoadElementFromTuple

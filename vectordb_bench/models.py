@@ -1,8 +1,15 @@
 import logging
 import pathlib
 from datetime import date, datetime
-from enum import Enum, StrEnum
-from typing import Self
+from enum import Enum
+try:
+    from enum import StrEnum
+except ImportError:
+    class StrEnum(str, Enum): pass
+try:
+    from typing import Self
+except ImportError:
+    from typing_extensions import Self
 
 import ujson
 

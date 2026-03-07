@@ -1,4 +1,8 @@
-from enum import StrEnum
+from enum import Enum
+try:
+    from enum import StrEnum
+except ImportError:
+    class StrEnum(str, Enum): pass
 
 from pydantic import BaseModel, SecretStr, model_validator
 

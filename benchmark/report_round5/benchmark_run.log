@@ -1,0 +1,389 @@
+[07:44:14] Downloading Cohere Large dataset ...
+[07:44:14]   shuffle_train-00-of-10.parquet already downloaded (4.4 GB)
+[07:44:14]   shuffle_train-01-of-10.parquet already downloaded (4.4 GB)
+[07:44:14]   shuffle_train-02-of-10.parquet already downloaded (4.4 GB)
+[07:44:14]   shuffle_train-03-of-10.parquet already downloaded (4.4 GB)
+[07:44:14]   shuffle_train-04-of-10.parquet already downloaded (4.4 GB)
+[07:44:14]   shuffle_train-05-of-10.parquet already downloaded (4.4 GB)
+[07:44:14]   shuffle_train-06-of-10.parquet already downloaded (4.4 GB)
+[07:44:14]   shuffle_train-07-of-10.parquet already downloaded (4.4 GB)
+[07:44:14]   shuffle_train-08-of-10.parquet already downloaded (4.4 GB)
+[07:44:14]   shuffle_train-09-of-10.parquet already downloaded (4.4 GB)
+[07:44:14]   test.parquet already downloaded (3.0 MB)
+[07:44:14]   neighbors.parquet already downloaded (37.0 MB)
+[07:44:14] Loading Cohere test + ground truth only ...
+[07:44:14]   Reading data/cohere_large_10m/test.parquet ...
+[07:44:14]   Test:  1,000 query vectors
+[07:44:14]   Reading data/cohere_large_10m/neighbors.parquet ...
+[07:44:15]   GT:    1,000 queries × 10000 neighbors
+
+========================================================================
+  BENCHMARK CONFIGURATION
+========================================================================
+
+  PostgreSQL
+    host/port/db   : /tmp:5432 / vectordb
+    user           : postgres
+    pgenv dir      : /home/azureuser/.pgenv/pgsql
+
+  Dataset: Cohere-Large-10M
+    description    : Cohere 10M (768-dim, Cosine)
+    distance       : cosine
+    base vectors   : 10,000,000 × 768-dim  (29,297 MB)
+    query vectors  : 1,000
+    ground truth   : 1,000 queries × 10000 neighbors
+    top-K          : 10
+    data type      : VectorDBBench Cohere parquet  (float32)
+
+  Benchmark Runs
+    runs/point     : 5  (median taken)
+    warmup queries : 1,000
+    concurrency    : []
+    conc. duration : 30s per level
+
+  PG Tuning (ALTER SYSTEM)
+    shared_buffers                           = 32GB
+    effective_cache_size                     = 96GB
+    work_mem                                 = 1GB
+    maintenance_work_mem                     = 32GB
+    max_worker_processes                     = 32
+    max_parallel_workers                     = 32
+    max_parallel_maintenance_workers         = 28
+    max_parallel_workers_per_gather          = 4
+    effective_io_concurrency                 = 200
+    random_page_cost                         = 1.1
+    wal_level                                = minimal
+    max_wal_senders                          = 0
+    synchronous_commit                       = off
+    full_page_writes                         = off
+    max_wal_size                             = 4GB
+    wal_buffers                              = 64MB
+    checkpoint_timeout                       = 900
+    huge_pages                               = on
+    jit                                      = off
+
+  Index Configurations
+
+    ┌─ hnsw_m32  (type=hnsw)
+    │  build params  : {'m': 32, 'ef_construction': 256}
+    │  search GUC    : hnsw.ef_search
+    │  sweep values  : [10, 20, 40, 64, 100, 128, 200, 256, 400, 512]
+    └─
+
+    ┌─ diskann_r32  (type=diskann)
+    │  build params  : {'max_neighbors': 32, 'l_value_ib': 200}
+    │  search GUC    : diskann.l_value_is
+    │  sweep values  : [10, 20, 30, 50, 75, 100, 150, 200, 300, 400]
+    └─
+
+    ┌─ diskann_r64  (type=diskann)
+    │  build params  : {'max_neighbors': 64, 'l_value_ib': 200}
+    │  search GUC    : diskann.l_value_is
+    │  sweep values  : [10, 20, 30, 50, 75, 100, 150, 200, 300, 400]
+    └─
+
+  Estimated Workload
+    sweep points   : 30
+    total runs     : 150
+    total queries  : 150,000
+    est. time      : ~15 min  (queries ~1m + builds ~9m + download ~5m)
+
+  Output directory : results_round5
+========================================================================
+
+[07:44:15] Skipping PG tuning (--skip-tune)
+[07:44:15] Skipping data load (--skip-load)
+[07:44:15] Existing table has 10,000,000 rows
+[07:44:15] Pre-formatting query vectors ...
+[07:44:15]   1,000 queries formatted
+[07:44:15] 
+============================================================
+[07:44:15]   Benchmarking:  hnsw_m32
+[07:44:15] ============================================================
+[07:44:15] Building index:  CREATE INDEX idx_hnsw_m32 ON bench_vectors USING hnsw (embedding vector_cosine_ops) WITH (m = 32, ef_construction = 256)
+[09:07:27]   Build time: 4991.7s
+[09:07:27]   Index size: 38.1 GB
+[09:07:27]   ── hnsw.ef_search = 10 ──
+[09:08:38]     run 1/5:  QPS=928  R@10=0.8621  P50=1.02  P99=1.81ms
+[09:08:39]     run 2/5:  QPS=947  R@10=0.8621  P50=1.01  P99=1.81ms
+[09:08:40]     run 3/5:  QPS=940  R@10=0.8621  P50=1.01  P99=1.79ms
+[09:08:41]     run 4/5:  QPS=944  R@10=0.8621  P50=1.01  P99=1.79ms
+[09:08:42]     run 5/5:  QPS=948  R@10=0.8621  P50=1.01  P99=1.80ms
+[09:08:42]     MEDIAN:  QPS=944  R@10=0.8621  P50=1.01  P99=1.80  P99.9=2.05ms
+[09:08:42]   ── hnsw.ef_search = 20 ──
+[09:08:51]     run 1/5:  QPS=678  R@10=0.9316  P50=1.44  P99=2.58ms
+[09:08:52]     run 2/5:  QPS=679  R@10=0.9316  P50=1.43  P99=2.58ms
+[09:08:54]     run 3/5:  QPS=679  R@10=0.9316  P50=1.43  P99=2.60ms
+[09:08:55]     run 4/5:  QPS=678  R@10=0.9316  P50=1.44  P99=2.59ms
+[09:08:57]     run 5/5:  QPS=679  R@10=0.9316  P50=1.43  P99=2.58ms
+[09:08:57]     MEDIAN:  QPS=679  R@10=0.9316  P50=1.43  P99=2.58  P99.9=2.80ms
+[09:08:57]   ── hnsw.ef_search = 40 ──
+[09:09:04]     run 1/5:  QPS=466  R@10=0.9636  P50=2.13  P99=3.40ms
+[09:09:06]     run 2/5:  QPS=464  R@10=0.9636  P50=2.15  P99=3.41ms
+[09:09:08]     run 3/5:  QPS=460  R@10=0.9636  P50=2.16  P99=3.44ms
+[09:09:10]     run 4/5:  QPS=457  R@10=0.9636  P50=2.17  P99=3.47ms
+[09:09:12]     run 5/5:  QPS=453  R@10=0.9636  P50=2.20  P99=3.54ms
+[09:09:12]     MEDIAN:  QPS=460  R@10=0.9636  P50=2.16  P99=3.44  P99.9=4.09ms
+[09:09:12]   ── hnsw.ef_search = 64 ──
+[09:09:20]     run 1/5:  QPS=325  R@10=0.9803  P50=3.08  P99=4.79ms
+[09:09:23]     run 2/5:  QPS=332  R@10=0.9803  P50=3.02  P99=4.59ms
+[09:09:26]     run 3/5:  QPS=331  R@10=0.9803  P50=3.03  P99=4.60ms
+[09:09:29]     run 4/5:  QPS=331  R@10=0.9803  P50=3.02  P99=4.64ms
+[09:09:32]     run 5/5:  QPS=332  R@10=0.9803  P50=3.03  P99=4.67ms
+[09:09:32]     MEDIAN:  QPS=331  R@10=0.9803  P50=3.03  P99=4.64  P99.9=5.02ms
+[09:09:32]   ── hnsw.ef_search = 100 ──
+[09:09:42]     run 1/5:  QPS=231  R@10=0.9873  P50=4.38  P99=6.26ms
+[09:09:46]     run 2/5:  QPS=230  R@10=0.9873  P50=4.37  P99=6.29ms
+[09:09:50]     run 3/5:  QPS=230  R@10=0.9873  P50=4.39  P99=6.30ms
+[09:09:55]     run 4/5:  QPS=230  R@10=0.9873  P50=4.38  P99=6.30ms
+[09:09:59]     run 5/5:  QPS=230  R@10=0.9873  P50=4.39  P99=6.31ms
+[09:09:59]     MEDIAN:  QPS=230  R@10=0.9873  P50=4.38  P99=6.30  P99.9=7.52ms
+[09:09:59]   ── hnsw.ef_search = 128 ──
+[09:10:10]     run 1/5:  QPS=186  R@10=0.9890  P50=5.41  P99=7.78ms
+[09:10:16]     run 2/5:  QPS=186  R@10=0.9890  P50=5.41  P99=7.72ms
+[09:10:21]     run 3/5:  QPS=186  R@10=0.9890  P50=5.42  P99=7.76ms
+[09:10:26]     run 4/5:  QPS=187  R@10=0.9890  P50=5.38  P99=7.68ms
+[09:10:32]     run 5/5:  QPS=187  R@10=0.9890  P50=5.38  P99=7.64ms
+[09:10:32]     MEDIAN:  QPS=186  R@10=0.9890  P50=5.41  P99=7.72  P99.9=8.27ms
+[09:10:32]   ── hnsw.ef_search = 200 ──
+[09:10:48]     run 1/5:  QPS=126  R@10=0.9930  P50=8.02  P99=11.45ms
+[09:10:56]     run 2/5:  QPS=125  R@10=0.9930  P50=8.04  P99=11.47ms
+[09:11:04]     run 3/5:  QPS=125  R@10=0.9930  P50=8.05  P99=11.44ms
+[09:11:12]     run 4/5:  QPS=126  R@10=0.9930  P50=7.98  P99=11.39ms
+[09:11:20]     run 5/5:  QPS=126  R@10=0.9930  P50=7.98  P99=11.39ms
+[09:11:20]     MEDIAN:  QPS=126  R@10=0.9930  P50=8.02  P99=11.44  P99.9=11.88ms
+[09:11:20]   ── hnsw.ef_search = 256 ──
+[09:11:41]     run 1/5:  QPS=100  R@10=0.9943  P50=10.19  P99=14.27ms
+[09:11:51]     run 2/5:  QPS=100  R@10=0.9943  P50=10.19  P99=14.24ms
+[09:12:01]     run 3/5:  QPS=100  R@10=0.9943  P50=10.20  P99=14.28ms
+[09:12:11]     run 4/5:  QPS=100  R@10=0.9943  P50=10.18  P99=14.32ms
+[09:12:21]     run 5/5:  QPS=100  R@10=0.9943  P50=10.22  P99=14.29ms
+[09:12:21]     MEDIAN:  QPS=100  R@10=0.9943  P50=10.19  P99=14.28  P99.9=14.90ms
+[09:12:21]   ── hnsw.ef_search = 400 ──
+[09:12:52]     run 1/5:  QPS=67  R@10=0.9966  P50=15.16  P99=21.22ms
+[09:13:07]     run 2/5:  QPS=67  R@10=0.9966  P50=15.18  P99=21.40ms
+[09:13:22]     run 3/5:  QPS=67  R@10=0.9966  P50=15.19  P99=21.26ms
+[09:13:37]     run 4/5:  QPS=66  R@10=0.9966  P50=15.24  P99=21.38ms
+[09:13:52]     run 5/5:  QPS=66  R@10=0.9966  P50=15.20  P99=21.37ms
+[09:13:52]     MEDIAN:  QPS=66  R@10=0.9966  P50=15.19  P99=21.37  P99.9=22.77ms
+[09:13:52]   ── hnsw.ef_search = 512 ──
+[09:14:32]     run 1/5:  QPS=50  R@10=0.9976  P50=20.00  P99=27.91ms
+[09:14:52]     run 2/5:  QPS=50  R@10=0.9976  P50=20.08  P99=27.54ms
+[09:15:12]     run 3/5:  QPS=49  R@10=0.9976  P50=20.40  P99=28.42ms
+[09:15:32]     run 4/5:  QPS=49  R@10=0.9976  P50=20.67  P99=28.77ms
+[09:15:53]     run 5/5:  QPS=50  R@10=0.9976  P50=20.36  P99=28.34ms
+[09:15:53]     MEDIAN:  QPS=50  R@10=0.9976  P50=20.36  P99=28.34  P99.9=29.88ms
+[09:15:53]   Skipping concurrent sweep (no concurrency_levels configured)
+[09:15:53] Results saved → results_round5/benchmark_results.json
+[09:15:53] 
+============================================================
+[09:15:53]   Benchmarking:  diskann_r32
+[09:15:53] ============================================================
+[09:15:53]   DROP INDEX idx_hnsw_m32
+[09:15:58] Building index:  CREATE INDEX idx_diskann_r32 ON bench_vectors USING diskann (embedding vector_cosine_ops) WITH (max_neighbors = 32, l_value_ib = 200)
+[10:23:28]   Build time: 4050.7s
+[10:23:28]   Index size: 39.8 GB
+[10:23:28]   ── diskann.l_value_is = 10 ──
+[10:24:35]     run 1/5:  QPS=711  R@10=0.8384  P50=1.33  P99=2.21ms
+[10:24:37]     run 2/5:  QPS=721  R@10=0.8384  P50=1.32  P99=2.06ms
+[10:24:38]     run 3/5:  QPS=721  R@10=0.8384  P50=1.32  P99=2.05ms
+[10:24:39]     run 4/5:  QPS=747  R@10=0.8384  P50=1.28  P99=2.04ms
+[10:24:41]     run 5/5:  QPS=752  R@10=0.8384  P50=1.27  P99=2.06ms
+[10:24:41]     MEDIAN:  QPS=721  R@10=0.8384  P50=1.32  P99=2.06  P99.9=2.54ms
+[10:24:41]   ── diskann.l_value_is = 20 ──
+[10:24:49]     run 1/5:  QPS=611  R@10=0.8977  P50=1.58  P99=2.59ms
+[10:24:50]     run 2/5:  QPS=607  R@10=0.8977  P50=1.59  P99=2.58ms
+[10:24:52]     run 3/5:  QPS=604  R@10=0.8977  P50=1.60  P99=2.57ms
+[10:24:53]     run 4/5:  QPS=607  R@10=0.8977  P50=1.59  P99=2.53ms
+[10:24:55]     run 5/5:  QPS=609  R@10=0.8977  P50=1.58  P99=2.58ms
+[10:24:55]     MEDIAN:  QPS=607  R@10=0.8977  P50=1.59  P99=2.58  P99.9=3.20ms
+[10:24:55]   ── diskann.l_value_is = 30 ──
+[10:25:01]     run 1/5:  QPS=514  R@10=0.9199  P50=1.89  P99=3.11ms
+[10:25:03]     run 2/5:  QPS=516  R@10=0.9199  P50=1.89  P99=3.05ms
+[10:25:05]     run 3/5:  QPS=514  R@10=0.9199  P50=1.90  P99=3.10ms
+[10:25:07]     run 4/5:  QPS=517  R@10=0.9199  P50=1.88  P99=3.07ms
+[10:25:09]     run 5/5:  QPS=516  R@10=0.9199  P50=1.88  P99=3.07ms
+[10:25:09]     MEDIAN:  QPS=516  R@10=0.9199  P50=1.89  P99=3.07  P99.9=3.84ms
+[10:25:09]   ── diskann.l_value_is = 50 ──
+[10:25:16]     run 1/5:  QPS=390  R@10=0.9501  P50=2.52  P99=3.97ms
+[10:25:18]     run 2/5:  QPS=392  R@10=0.9501  P50=2.51  P99=3.95ms
+[10:25:21]     run 3/5:  QPS=393  R@10=0.9501  P50=2.52  P99=4.01ms
+[10:25:24]     run 4/5:  QPS=393  R@10=0.9501  P50=2.50  P99=4.02ms
+[10:25:26]     run 5/5:  QPS=398  R@10=0.9501  P50=2.50  P99=3.93ms
+[10:25:26]     MEDIAN:  QPS=392  R@10=0.9501  P50=2.51  P99=3.97  P99.9=4.68ms
+[10:25:26]   ── diskann.l_value_is = 75 ──
+[10:25:34]     run 1/5:  QPS=307  R@10=0.9625  P50=3.23  P99=4.97ms
+[10:25:37]     run 2/5:  QPS=306  R@10=0.9625  P50=3.27  P99=4.76ms
+[10:25:40]     run 3/5:  QPS=306  R@10=0.9625  P50=3.28  P99=4.89ms
+[10:25:43]     run 4/5:  QPS=305  R@10=0.9625  P50=3.27  P99=4.81ms
+[10:25:47]     run 5/5:  QPS=303  R@10=0.9625  P50=3.30  P99=4.92ms
+[10:25:47]     MEDIAN:  QPS=306  R@10=0.9625  P50=3.27  P99=4.89  P99.9=5.63ms
+[10:25:47]   ── diskann.l_value_is = 100 ──
+[10:25:56]     run 1/5:  QPS=247  R@10=0.9698  P50=4.04  P99=5.65ms
+[10:26:00]     run 2/5:  QPS=247  R@10=0.9698  P50=4.07  P99=5.57ms
+[10:26:04]     run 3/5:  QPS=245  R@10=0.9698  P50=4.09  P99=5.64ms
+[10:26:08]     run 4/5:  QPS=247  R@10=0.9698  P50=4.09  P99=5.73ms
+[10:26:12]     run 5/5:  QPS=247  R@10=0.9698  P50=4.06  P99=5.59ms
+[10:26:12]     MEDIAN:  QPS=247  R@10=0.9698  P50=4.07  P99=5.64  P99.9=6.60ms
+[10:26:12]   ── diskann.l_value_is = 150 ──
+[10:26:24]     run 1/5:  QPS=177  R@10=0.9811  P50=5.72  P99=7.72ms
+[10:26:30]     run 2/5:  QPS=176  R@10=0.9811  P50=5.75  P99=7.80ms
+[10:26:36]     run 3/5:  QPS=174  R@10=0.9811  P50=5.80  P99=7.96ms
+[10:26:41]     run 4/5:  QPS=178  R@10=0.9811  P50=5.68  P99=7.72ms
+[10:26:47]     run 5/5:  QPS=178  R@10=0.9811  P50=5.69  P99=7.82ms
+[10:26:47]     MEDIAN:  QPS=177  R@10=0.9811  P50=5.72  P99=7.80  P99.9=9.82ms
+[10:26:47]   ── diskann.l_value_is = 200 ──
+[10:27:02]     run 1/5:  QPS=136  R@10=0.9837  P50=7.40  P99=10.19ms
+[10:27:09]     run 2/5:  QPS=137  R@10=0.9837  P50=7.35  P99=9.99ms
+[10:27:17]     run 3/5:  QPS=137  R@10=0.9837  P50=7.38  P99=10.15ms
+[10:27:24]     run 4/5:  QPS=136  R@10=0.9837  P50=7.40  P99=10.07ms
+[10:27:31]     run 5/5:  QPS=137  R@10=0.9837  P50=7.35  P99=9.93ms
+[10:27:31]     MEDIAN:  QPS=137  R@10=0.9837  P50=7.38  P99=10.07  P99.9=12.03ms
+[10:27:31]   ── diskann.l_value_is = 300 ──
+[10:27:55]     run 1/5:  QPS=88  R@10=0.9868  P50=11.45  P99=16.02ms
+[10:28:07]     run 2/5:  QPS=87  R@10=0.9868  P50=11.47  P99=16.05ms
+[10:28:18]     run 3/5:  QPS=88  R@10=0.9868  P50=11.40  P99=15.88ms
+[10:28:29]     run 4/5:  QPS=88  R@10=0.9868  P50=11.43  P99=15.76ms
+[10:28:40]     run 5/5:  QPS=89  R@10=0.9868  P50=11.37  P99=15.79ms
+[10:28:40]     MEDIAN:  QPS=88  R@10=0.9868  P50=11.43  P99=15.88  P99.9=17.50ms
+[10:28:40]   ── diskann.l_value_is = 400 ──
+[10:29:13]     run 1/5:  QPS=64  R@10=0.9893  P50=15.67  P99=22.63ms
+[10:29:28]     run 2/5:  QPS=64  R@10=0.9893  P50=15.77  P99=22.32ms
+[10:29:44]     run 3/5:  QPS=64  R@10=0.9893  P50=15.71  P99=22.52ms
+[10:30:00]     run 4/5:  QPS=64  R@10=0.9893  P50=15.64  P99=22.84ms
+[10:30:15]     run 5/5:  QPS=64  R@10=0.9893  P50=15.73  P99=22.42ms
+[10:30:15]     MEDIAN:  QPS=64  R@10=0.9893  P50=15.71  P99=22.52  P99.9=23.44ms
+[10:30:15]   Skipping concurrent sweep (no concurrency_levels configured)
+[10:30:15] Results saved → results_round5/benchmark_results.json
+[10:30:15] 
+============================================================
+[10:30:15]   Benchmarking:  diskann_r64
+[10:30:15] ============================================================
+[10:30:15]   DROP INDEX idx_diskann_r32
+[10:30:21] Building index:  CREATE INDEX idx_diskann_r64 ON bench_vectors USING diskann (embedding vector_cosine_ops) WITH (max_neighbors = 64, l_value_ib = 200)
+[12:20:59]   Build time: 6637.5s
+[12:20:59]   Index size: 41.4 GB
+[12:20:59]   ── diskann.l_value_is = 10 ──
+[12:22:10]     run 1/5:  QPS=484  R@10=0.9271  P50=2.01  P99=3.32ms
+[12:22:12]     run 2/5:  QPS=489  R@10=0.9271  P50=2.00  P99=3.24ms
+[12:22:14]     run 3/5:  QPS=487  R@10=0.9271  P50=2.00  P99=3.36ms
+[12:22:16]     run 4/5:  QPS=484  R@10=0.9271  P50=2.02  P99=3.31ms
+[12:22:18]     run 5/5:  QPS=487  R@10=0.9271  P50=2.01  P99=3.26ms
+[12:22:18]     MEDIAN:  QPS=487  R@10=0.9271  P50=2.01  P99=3.31  P99.9=3.65ms
+[12:22:18]   ── diskann.l_value_is = 20 ──
+[12:22:25]     run 1/5:  QPS=385  R@10=0.9547  P50=2.56  P99=3.84ms
+[12:22:28]     run 2/5:  QPS=384  R@10=0.9547  P50=2.56  P99=3.85ms
+[12:22:31]     run 3/5:  QPS=382  R@10=0.9547  P50=2.58  P99=3.85ms
+[12:22:33]     run 4/5:  QPS=387  R@10=0.9547  P50=2.54  P99=3.79ms
+[12:22:36]     run 5/5:  QPS=387  R@10=0.9547  P50=2.55  P99=3.79ms
+[12:22:36]     MEDIAN:  QPS=385  R@10=0.9547  P50=2.56  P99=3.84  P99.9=4.53ms
+[12:22:36]   ── diskann.l_value_is = 30 ──
+[12:22:43]     run 1/5:  QPS=317  R@10=0.9657  P50=3.11  P99=4.70ms
+[12:22:46]     run 2/5:  QPS=317  R@10=0.9657  P50=3.12  P99=4.69ms
+[12:22:49]     run 3/5:  QPS=319  R@10=0.9657  P50=3.10  P99=4.60ms
+[12:22:53]     run 4/5:  QPS=318  R@10=0.9657  P50=3.10  P99=4.65ms
+[12:22:56]     run 5/5:  QPS=319  R@10=0.9657  P50=3.10  P99=4.62ms
+[12:22:56]     MEDIAN:  QPS=318  R@10=0.9657  P50=3.10  P99=4.65  P99.9=6.11ms
+[12:22:56]   ── diskann.l_value_is = 50 ──
+[12:23:06]     run 1/5:  QPS=233  R@10=0.9806  P50=4.29  P99=6.19ms
+[12:23:10]     run 2/5:  QPS=233  R@10=0.9806  P50=4.25  P99=6.24ms
+[12:23:14]     run 3/5:  QPS=236  R@10=0.9806  P50=4.23  P99=6.23ms
+[12:23:19]     run 4/5:  QPS=234  R@10=0.9806  P50=4.27  P99=6.19ms
+[12:23:23]     run 5/5:  QPS=234  R@10=0.9806  P50=4.28  P99=6.33ms
+[12:23:23]     MEDIAN:  QPS=234  R@10=0.9806  P50=4.27  P99=6.23  P99.9=7.17ms
+[12:23:23]   ── diskann.l_value_is = 75 ──
+[12:23:35]     run 1/5:  QPS=173  R@10=0.9868  P50=5.81  P99=8.33ms
+[12:23:41]     run 2/5:  QPS=174  R@10=0.9868  P50=5.75  P99=8.22ms
+[12:23:47]     run 3/5:  QPS=173  R@10=0.9868  P50=5.81  P99=8.31ms
+[12:23:53]     run 4/5:  QPS=173  R@10=0.9868  P50=5.80  P99=8.36ms
+[12:23:58]     run 5/5:  QPS=172  R@10=0.9868  P50=5.82  P99=8.28ms
+[12:23:58]     MEDIAN:  QPS=173  R@10=0.9868  P50=5.81  P99=8.31  P99.9=9.86ms
+[12:23:58]   ── diskann.l_value_is = 100 ──
+[12:24:14]     run 1/5:  QPS=135  R@10=0.9892  P50=7.40  P99=11.09ms
+[12:24:21]     run 2/5:  QPS=135  R@10=0.9892  P50=7.39  P99=10.99ms
+[12:24:29]     run 3/5:  QPS=134  R@10=0.9892  P50=7.45  P99=11.18ms
+[12:24:36]     run 4/5:  QPS=135  R@10=0.9892  P50=7.40  P99=10.93ms
+[12:24:43]     run 5/5:  QPS=135  R@10=0.9892  P50=7.37  P99=10.93ms
+[12:24:43]     MEDIAN:  QPS=135  R@10=0.9892  P50=7.40  P99=10.99  P99.9=11.73ms
+[12:24:43]   ── diskann.l_value_is = 150 ──
+[12:25:07]     run 1/5:  QPS=90  R@10=0.9932  P50=11.17  P99=17.23ms
+[12:25:18]     run 2/5:  QPS=90  R@10=0.9932  P50=11.06  P99=16.96ms
+[12:25:29]     run 3/5:  QPS=89  R@10=0.9932  P50=11.19  P99=17.02ms
+[12:25:41]     run 4/5:  QPS=88  R@10=0.9932  P50=11.36  P99=17.13ms
+[12:25:52]     run 5/5:  QPS=89  R@10=0.9932  P50=11.18  P99=17.14ms
+[12:25:52]     MEDIAN:  QPS=89  R@10=0.9932  P50=11.18  P99=17.13  P99.9=18.07ms
+[12:25:52]   ── diskann.l_value_is = 200 ──
+[12:26:24]     run 1/5:  QPS=64  R@10=0.9946  P50=15.45  P99=24.10ms
+[12:26:39]     run 2/5:  QPS=65  R@10=0.9946  P50=15.47  P99=23.94ms
+[12:26:55]     run 3/5:  QPS=65  R@10=0.9946  P50=15.29  P99=24.50ms
+[12:27:10]     run 4/5:  QPS=65  R@10=0.9946  P50=15.42  P99=23.95ms
+[12:27:26]     run 5/5:  QPS=64  R@10=0.9946  P50=15.44  P99=24.37ms
+[12:27:26]     MEDIAN:  QPS=64  R@10=0.9946  P50=15.44  P99=24.10  P99.9=25.88ms
+[12:27:26]   ── diskann.l_value_is = 300 ──
+[12:28:18]     run 1/5:  QPS=39  R@10=0.9959  P50=25.24  P99=40.73ms
+[12:28:43]     run 2/5:  QPS=40  R@10=0.9959  P50=25.04  P99=40.72ms
+[12:29:08]     run 3/5:  QPS=40  R@10=0.9959  P50=24.98  P99=40.44ms
+[12:29:33]     run 4/5:  QPS=40  R@10=0.9959  P50=24.81  P99=40.26ms
+[12:29:58]     run 5/5:  QPS=40  R@10=0.9959  P50=24.79  P99=40.63ms
+[12:29:58]     MEDIAN:  QPS=40  R@10=0.9959  P50=24.98  P99=40.63  P99.9=44.06ms
+[12:29:58]   ── diskann.l_value_is = 400 ──
+[12:31:19]     run 1/5:  QPS=24  R@10=0.9967  P50=41.33  P99=68.63ms
+[12:32:02]     run 2/5:  QPS=24  R@10=0.9967  P50=42.11  P99=68.69ms
+[12:32:44]     run 3/5:  QPS=24  R@10=0.9967  P50=42.19  P99=67.32ms
+[12:33:28]     run 4/5:  QPS=23  R@10=0.9967  P50=42.73  P99=68.94ms
+[12:34:10]     run 5/5:  QPS=24  R@10=0.9967  P50=41.99  P99=68.40ms
+[12:34:10]     MEDIAN:  QPS=24  R@10=0.9967  P50=42.11  P99=68.63  P99.9=76.17ms
+[12:34:10]   Skipping concurrent sweep (no concurrency_levels configured)
+[12:34:10] Results saved → results_round5/benchmark_results.json
+
+-------------------------------------------------------------------------------
+SERIAL RESULTS
+-------------------------------------------------------------------------------
+Algorithm           Param      QPS   Recall    P50ms    P95ms    P99ms   P999ms
+-------------------------------------------------------------------------------
+hnsw_m32               10      944   0.8621     1.01     1.54     1.80     2.05
+hnsw_m32               20      679   0.9316     1.43     2.16     2.58     2.80
+hnsw_m32               40      460   0.9636     2.16     2.98     3.44     4.09
+hnsw_m32               64      331   0.9803     3.03     4.12     4.64     5.02
+hnsw_m32              100      230   0.9873     4.38     5.92     6.30     7.52
+hnsw_m32              128      186   0.9890     5.41     7.32     7.72     8.27
+hnsw_m32              200      126   0.9930     8.02    10.91    11.44    11.88
+hnsw_m32              256      100   0.9943    10.19    13.59    14.28    14.90
+hnsw_m32              400       66   0.9966    15.19    20.26    21.37    22.77
+hnsw_m32              512       50   0.9976    20.36    26.86    28.34    29.88
+diskann_r32            10      721   0.8384     1.32     1.85     2.06     2.54
+diskann_r32            20      607   0.8977     1.59     2.24     2.58     3.20
+diskann_r32            30      516   0.9199     1.89     2.59     3.07     3.84
+diskann_r32            50      392   0.9501     2.51     3.26     3.97     4.68
+diskann_r32            75      306   0.9625     3.27     4.08     4.89     5.63
+diskann_r32           100      247   0.9698     4.07     5.05     5.64     6.60
+diskann_r32           150      177   0.9811     5.72     6.97     7.80     9.82
+diskann_r32           200      137   0.9837     7.38     9.14    10.07    12.03
+diskann_r32           300       88   0.9868    11.43    14.75    15.88    17.50
+diskann_r32           400       64   0.9893    15.71    20.92    22.52    23.44
+diskann_r64            10      487   0.9271     2.01     2.82     3.31     3.65
+diskann_r64            20      385   0.9547     2.56     3.47     3.84     4.53
+diskann_r64            30      318   0.9657     3.10     4.11     4.65     6.11
+diskann_r64            50      234   0.9806     4.27     5.59     6.23     7.17
+diskann_r64            75      173   0.9868     5.81     7.59     8.31     9.86
+diskann_r64           100      135   0.9892     7.40     9.96    10.99    11.73
+diskann_r64           150       89   0.9932    11.18    15.63    17.13    18.07
+diskann_r64           200       64   0.9946    15.44    22.09    24.10    25.88
+diskann_r64           300       40   0.9959    24.98    36.92    40.63    44.06
+diskann_r64           400       24   0.9967    42.11    61.16    68.63    76.17
+-------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+CONCURRENT RESULTS
+-------------------------------------------------------------------------------
+Algorithm           Param   Conc      QPS   Recall    P50ms    P99ms    Queries
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Build Summary:
+  hnsw_m32          build=4991.7s  size=38.1 GB
+  diskann_r32       build=4050.7s  size=39.8 GB
+  diskann_r64       build=6637.5s  size=41.4 GB
+
+[12:34:10] Final results → results_round5/benchmark_results.json
+[12:34:10] Benchmark complete!

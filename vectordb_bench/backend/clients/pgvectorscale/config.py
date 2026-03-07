@@ -1,5 +1,9 @@
 from abc import abstractmethod
-from typing import LiteralString, TypedDict
+from typing import TypedDict
+try:
+    from typing import LiteralString
+except ImportError:
+    LiteralString = str
 
 from pydantic import BaseModel, SecretStr
 

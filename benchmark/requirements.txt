@@ -1,0 +1,7 @@
+# Benchmark harness dependencies
+numpy>=1.24
+psycopg2-binary>=2.9
+matplotlib>=3.7
+pandas>=2.0
+pyarrow>=12.0
+s3fs>=2023.0

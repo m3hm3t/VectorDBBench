@@ -1,0 +1,55 @@
+Great question — the contradiction is actually revealing. Here's the analysis:
+
+Why Round 3 Favors HNSW While BENCHMARK_RESULTS.md Favors DiskANN
+The core reason is the earlier benchmarks compared at mismatched recall operating points.
+
+1. Apples-to-Oranges Search Parameters (Main Cause)
+In BENCHMARK_RESULTS.md, every benchmark used fixed search params:
+
+HNSW: ef_search=256 → recall ~99.8% (doing lots of work per query)
+DiskANN: l_value_is=100 → recall ~98.9% (doing less work per query)
+DiskANN appeared 27-132% faster because it was searching fewer candidates to achieve lower recall. That's not a fair comparison — it's like saying a car is faster when it only drives 90% of the distance.
+
+Round 3 fixes this by sweeping search parameters and comparing at matched recall levels:
+
+Recall Target	HNSW (best)	DiskANN r32 (best)	DiskANN r64 (best)	Winner
+~89%	ef=10 → 1048 QPS	L=10 → 851 QPS	L=10 → 563 QPS	HNSW +23%
+~95%	ef=20 → 775 QPS	L=30 → 563 QPS	L=20 → 436 QPS	HNSW +38%
+~98%	ef=40 → 505 QPS	L=75 → 330 QPS	L=30 → 353 QPS	HNSW +43%
+~99%	ef=100 → 250 QPS	L=200 → 148 QPS	L=75 → 194 QPS	HNSW +29%
+~99.5%	ef=128 → 203 QPS	L=300 → 96 QPS	L=100 → 152 QPS	HNSW +34%
+~99.9%	ef=400 → 76 QPS	L=400 → 70 QPS	L=300 → 47 QPS	HNSW +9%
+At every recall level, HNSW wins on this VM in serial mode.
+
+2. Serial vs Concurrent (Secondary Cause)
+BENCHMARK_RESULTS.md measured at concurrency 50-100, where DiskANN scaled better (its lighter per-query memory footprint allows more parallel queries). Round 3 is serial only (single-threaded), which removes DiskANN's concurrency scaling advantage.
+
+3. VM Architecture Difference
+BENCHMARK_RESULTS.md	Round 3
+VM	E32s_v5 / E64s_v5 (memory-optimized)	D32s_v6 (general purpose)
+RAM	256-512 GB	128 GB
+Disk	P40 Premium SSD	2 TB NVMe
+With 128 GB RAM and ~40 GB indexes, the D32s_v6 has tighter memory — but with 1M vectors (index ~4 GB), everything still fits in RAM, so this isn't a major factor at 1M scale.
+
+Bottom Line
+The earlier BENCHMARK_RESULTS.md overstated DiskANN's advantage by comparing HNSW at a high-recall/low-QPS operating point (ef=256) against DiskANN at a lower-recall/higher-QPS point (L=100). When you control for recall (Round 3's sweep methodology), HNSW is consistently faster at 1M scale on this hardware in serial mode.
+
+DiskANN's real advantages emerge at:
+
+High concurrency (50-100 threads)
+Larger-than-RAM datasets (the 10M run currently in progress will test this)
+Tunable recall/QPS tradeoff (more knobs than HNSW)
+Round 3 Short Analysis
+Setup: 1M Cohere vectors, D32s_v6 (32 vCPU, 128 GB), serial single-threaded, 5 runs/point.
+
+HNSW dominates the Pareto frontier at every recall level. At 99% recall, HNSW delivers 250 QPS vs DiskANN's best of 194 QPS (r64) — a 29% advantage. The gap widens at lower recall targets (up to +43% at 98%).
+
+DiskANN r64 beats r32 on recall efficiency — it reaches higher recall at lower search params (e.g., 99.3% at L=100 vs r32's 98.2%), but at the cost of ~40% lower QPS at matched search params.
+
+PG tuning from Round 1→3 gave +17-28% QPS across all indexes, with huge_pages and WAL-off being the biggest contributors. Build times dropped ~20%.
+
+The pending 10M run is critical — at 10M, combined index+data size (~80 GB) approaches RAM limits (128 GB), which is where DiskANN's disk-oriented design should finally show its intended advantage over HNSW's fully-in-memory graph traversal.
+
+
+
+

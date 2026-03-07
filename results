@@ -1,0 +1,750 @@
+Benchmark Results — Cohere 1M (768 dim, Cosine) on Standard_E32s_v5 (Tuned)
+Summary
+Metric	HNSW (pgvector)	DiskANN (pg_diskann)	Winner
+Max QPS	1,932.63	2,699.04	DiskANN (+40%)
+Recall@10	0.998	0.9903	HNSW
+Serial Latency P99	0.0151s	0.0108s	DiskANN
+Serial Latency P95	0.0139s	0.0099s	DiskANN
+Load Duration	581.70s (9.7 min)	502.50s (8.4 min)	DiskANN
+Insert Duration	135.33s	149.82s	HNSW
+Index Build Duration	446.37s (7.4 min)	352.68s (5.9 min)	DiskANN
+Concurrent QPS Breakdown
+Concurrency	HNSW	DiskANN
+1	103.28	140.85
+10	936.32	1,279.53
+50	1,932.63	2,672.60
+100	1,930.97	2,699.04
+Concurrent Latency P99
+Concurrency	HNSW	DiskANN
+1	13.8ms	10.8ms
+10	15.3ms	11.8ms
+50	66.9ms	50.5ms
+100	124.8ms	99.2ms
+Key Takeaways
+	· DiskANN wins on throughput — 40% higher peak QPS (2,699 vs 1,933)
+	· DiskANN wins on latency — 20-25% lower P99 latency across all concurrency levels
+	· DiskANN builds faster — index build 21% faster (353s vs 446s)
+	· HNSW wins on recall — 0.998 vs 0.990 (slightly higher accuracy)
+	· Both achieve excellent recall (>99%) on this dataset
+Tuning Impact (vs Default Config)
+Metric	HNSW Before	HNSW After	Improvement
+Max QPS	465	1,933	+316%
+Serial P99	35.8ms	15.1ms	-58%
+Index Build	748s	446s	-40%
+
+Metric	DiskANN Before	DiskANN After	Improvement
+Max QPS	725	2,699	+272%
+Serial P99	26.0ms	10.8ms	-58%
+Index Build	2,220s	353s	-84%
+ 
+
+
+PostgreSQL Server Configuration
+Parameter	Value	Description
+max_connections	100	Max client connections
+shared_buffers	64 GB	Shared memory for caching
+effective_cache_size	192 GB	Planner's estimate of available cache
+maintenance_work_mem	8 GB	Memory for index builds
+work_mem	512 MB	Per-operation sort/hash memory
+wal_buffers	64 MB	WAL write buffer
+max_wal_size	4 GB	WAL size before checkpoint
+checkpoint_timeout	900s (15 min)	Time between checkpoints
+checkpoint_completion_target	0.9	Spread checkpoint I/O
+Parallelism
+Parameter	Value
+max_parallel_workers	28
+max_parallel_maintenance_workers	28
+max_parallel_workers_per_gather	4
+max_worker_processes	32
+effective_io_concurrency	200
+Performance Flags
+Parameter	Value	Note
+huge_pages	on	Using huge pages (34,000 × 2MB allocated)
+random_page_cost	1.1	Tuned for SSD/fast storage
+Benchmark Index Parameters
+Parameter	HNSW	DiskANN
+m / max_neighbors	32	64
+ef_construction / l_value_ib	256	100
+ef_search / l_value_is	256	100
+k (top-k results)	10	10
+concurrency levels	1, 10, 50, 100	1, 10, 50, 100
+concurrency_duration	30s each	30s each
+VM Specs
+Resource	Value
+VM SKU	Standard_E32s_v5
+vCPUs	32
+RAM	256 GB
+OS Disk	1 TB
+PostgreSQL	17.7
+vector extension	0.8.1
+pg_diskann extension	0.6.3
+
+Parameter	Default	Tuned To
+shared_buffers	128 MB	64 GB
+effective_cache_size	4 GB	192 GB
+work_mem	4 MB	512 MB
+max_worker_processes	8	32
+max_parallel_workers	8	32
+max_parallel_maintenance_workers	2	28
+max_parallel_workers_per_gather	2	4
+effective_io_concurrency	1	200
+random_page_cost	4.0	1.1
+max_wal_size	1 GB	4 GB
+wal_buffers	4 MB	64 MB
+huge_pages	try	on
+checkpoint_timeout	300s	900s
+These 13 parameters were tuned. Everything else (max_connections, maintenance_work_mem, checkpoint_completion_target, synchronous_commit, full_page_writes) remained at defaults. Note that maintenance_work_mem shows as 8GB in the server config, but that was set by the benchmark tool at session level during index creation — not by our tuning.
+
+-----
+
+
+Benchmark Results — Cohere 1M (768 dim, Cosine) on Standard_E32s_v5
+Summary
+Metric	HNSW (pgvector)	DiskANN (pg_diskann)	Winner
+Max QPS	465.07	724.54	DiskANN (+56%)
+Recall@10	0.9978	0.9892	HNSW
+Serial Latency P99	0.0358s	0.0260s	DiskANN
+Serial Latency P95	0.0336s	0.0243s	DiskANN
+Load Duration	896.33s (14.9 min)	2,387.61s (39.8 min)	HNSW
+Insert Duration	148.00s	167.44s	HNSW
+Index Build Duration	748.33s (12.5 min)	2,220.18s (37.0 min)	HNSW
+Concurrent QPS Breakdown
+Concurrency	HNSW	DiskANN
+1	40.11	58.08
+10	303.23	437.97
+50	465.07	724.54
+100	460.67	706.37
+Concurrent Latency P99
+Concurrency	HNSW	DiskANN
+1	36.0ms	25.0ms
+10	47.1ms	40.8ms
+50	171.7ms	117.7ms
+100	351.8ms	254.9ms
+
+
+
+VM Hardware — Standard_E32s_v5
+Param	Value
+vCPUs	32
+RAM	256 GB
+OS Disk	1 TB
+Temp Disk	512 GB
+PostgreSQL Server Config (postgresql.conf)
+Parameter	Setting
+max_connections	100
+shared_buffers	128 MB
+effective_cache_size	4 GB
+work_mem	4 MB
+maintenance_work_mem	8 GB (set by benchmark)
+wal_buffers	4 MB
+max_wal_size	1 GB
+max_worker_processes	8
+max_parallel_workers	28 (set by benchmark)
+max_parallel_workers_per_gather	2
+max_parallel_maintenance_workers	28 (set by benchmark)
+effective_io_concurrency	1
+random_page_cost	4
+huge_pages	try
+checkpoint_timeout	300s
+checkpoint_completion_target	0.9
+Benchmark Parameters (VectorDBBench CLI)
+HNSW (pgvector 0.8.1):
+Param	Value
+m	32
+ef_construction	256
+ef_search	256
+maintenance_work_mem	8 GB
+max_parallel_workers	28
+concurrency levels	1, 10, 50, 100
+k (top-k)	10
+DiskANN (pg_diskann 0.6.3):
+Param	Value
+max_neighbors	64
+l_value_ib (index build)	100
+l_value_is (index search)	100
+maintenance_work_mem	8 GB
+max_parallel_workers	28
+concurrency levels	1, 10, 50, 100
+k (top-k)	
+
+
+----
+
+
+Benchmark Results — Cohere 1M (768 dim, Cosine) on Standard_E64s_v5
+Summary
+Metric	HNSW (pgvector)	DiskANN (pg_diskann)	Winner
+Max QPS	2,522.66	3,862.92	DiskANN (+53%)
+Recall@10	0.998	0.9893	HNSW
+Serial Latency P99	0.0236s	0.0176s	DiskANN
+Serial Latency P95	0.0214s	0.0126s	DiskANN
+Load Duration	429.97s (7.2 min)	363.74s (6.1 min)	DiskANN
+Insert Duration	71.97s	79.27s	HNSW
+Index Build Duration	358.0s (6 min)	284.5s (4.7 min)	DiskANN
+Concurrent QPS Breakdown
+Concurrency	HNSW	DiskANN
+1	64.70	119.51
+10	662.37	1,010.06
+50	2,349.71	3,395.34
+100	2,522.66	3,862.92
+Concurrent Latency P99
+Concurrency	HNSW	DiskANN
+1	22.2ms	12.8ms
+10	23.1ms	14.9ms
+50	34.2ms	23.4ms
+100	117.0ms	80.2ms
+Key Takeaways
+	• DiskANN wins on throughput — 53% higher peak QPS (3,863 vs 2,523)
+	• DiskANN wins on latency — 25-42% lower P99 latency across all concurrency levels
+	• DiskANN builds faster — index build 20% faster (284s vs 358s)
+	• HNSW wins on recall — 0.998 vs 0.989 (slightly higher accuracy)
+	• Both achieve excellent recall (>98.9%) on this dataset
+	
+	
+	PostgreSQL Server Configuration
+	Parameter	Value	Description
+	max_connections	200	Max client connections
+	shared_buffers	128 GB	Shared memory for caching
+	effective_cache_size	384 GB	Planner's estimate of available cache
+	maintenance_work_mem	64 GB	Memory for index builds
+	work_mem	2 GB	Per-operation sort/hash memory
+	wal_buffers	1 GB	WAL write buffer
+	max_wal_size	20 GB	WAL size before checkpoint
+	checkpoint_timeout	1800s (30 min)	Time between checkpoints
+	checkpoint_completion_target	0.9	Spread checkpoint I/O
+	Parallelism
+	Parameter	Value
+	max_parallel_workers	60
+	max_parallel_maintenance_workers	60
+	max_parallel_workers_per_gather	32
+	max_worker_processes	128
+	effective_io_concurrency	200
+	Performance Flags
+	Parameter	Value	Note
+	synchronous_commit	off	Skip WAL sync (faster writes)
+	full_page_writes	off	Skip full-page writes (faster)
+	huge_pages	try	Use huge pages if available
+	random_page_cost	1.1	Tuned for SSD/fast storage
+	Benchmark Index Parameters
+	Parameter	HNSW	DiskANN
+	m / max_neighbors	32	64
+	ef_construction / l_value_ib	256	100
+	ef_search / l_value_is	256	100
+	k (top-k results)	10	10
+	concurrency levels	1, 10, 50, 100	1, 10, 50, 100
+	concurrency_duration	30s each	30s each
+	VM Specs
+	Resource	Value
+	VM SKU	Standard_E64s_v5
+	vCPUs	64
+	RAM	512 GB
+	Data Disk	2 TB (P40)
+	PostgreSQL	17.7
+	vector extension	0.8.1
+	pg_diskann extension	0.6.3
+	
+
+-----
+
+
+10M Benchmark Results — Cohere 768-dim, Cosine, k=10
+VM: Standard_E64s_v5 (64 vCPU, 512GB RAM, 2TB P40)
+PostgreSQL 17.7 | pgvector 0.8.1 | pg_diskann 0.6.3
+Summary
+Metric	HNSW (pgvector)	DiskANN (pg_diskann)	Winner
+Peak QPS (100 conc)	2,637	3,373	DiskANN (+27.9%)
+Recall@10	0.9957	0.9889	HNSW (+0.7%)
+P99 Latency (serial)	20.8ms	13.5ms	DiskANN (35% lower)
+P95 Latency (serial)	19.6ms	12.1ms	DiskANN (38% lower)
+Data Load	754s (12.6 min)	870s (14.5 min)	HNSW
+Index Build	3,775s (62.9 min)	5,210s (86.8 min)	HNSW (38% faster)
+Total Load+Index	4,529s (75.5 min)	6,079s (101.3 min)	HNSW
+Concurrency Scaling
+Concurrency	HNSW QPS	DiskANN QPS	HNSW P99	DiskANN P99
+1	76	96	19.0ms	15.8ms
+10	691	922	21.1ms	16.4ms
+50	2,437	3,156	32.1ms	24.8ms
+100	2,637	3,373	104.4ms	86.9ms
+
+
+
+
+
+Key Takeaways
+	1. DiskANN delivers 28% higher throughput at all concurrency levels while maintaining sub-15ms serial P99 latency
+	2. HNSW has slightly better recall (99.57% vs 98.89%) — a 0.68% difference
+	3. HNSW builds indexes 38% faster (63 min vs 87 min) — important for initial setup and reindexing
+	4. The results at 10M scale are consistent with the 1M results: DiskANN wins on throughput/latency, HNSW wins on recall and build time
+Index Parameters Used
+Parameter	HNSW	DiskANN
+Graph degree	m=32	max_neighbors=64
+Build quality	ef_construction=256	l_value_ib=200
+Search quality	ef_search=256	l_value_is=100
+Parallel workers	60	60
+maintenance_work_mem	64GB	64GB
+
+HNSW 10M Test Parameters
+Database: PgVector (pgvector 0.8.1)
+Label: pgvector-hnsw-10m
+Connection
+Parameter	Value
+Host	localhost
+Port	5432
+Database	vectordb
+Table	vdbbench_table_test
+Index Configuration
+Parameter	Value
+Index Type	HNSW
+Metric Type	COSINE
+m	32
+ef_construction	256
+ef_search	256
+iterative_scan	relaxed_order
+create_index_before_load	false
+create_index_after_load	true
+quantization_type	vector
+table_quantization_type	vector
+reranking	false
+reranking_metric	COSINE
+PostgreSQL Tuning
+Parameter	Value
+maintenance_work_mem	64GB
+max_parallel_workers	60
+Test Configuration
+Parameter	Value
+Case	Performance768D10M (Cohere 10M, 768-dim, Cosine)
+k	10
+Concurrency levels	1, 10, 50, 100
+Concurrency duration	30s per level
+Concurrency timeout	3600s
+Stages	drop_old, load, search_serial, search_concurrent
+
+DiskANN 10M Test Parameters
+Database: PgDiskANN (pg_diskann 0.6.3)
+Label: pgdiskann-10m
+Connection
+Parameter	Value
+Host	localhost
+Port	5432
+Database	vectordb
+Index Configuration
+Parameter	Value
+Index Type	DISKANN
+Metric Type	COSINE
+max_neighbors	64
+l_value_ib (build search list)	200
+l_value_is (query search list)	100
+pq_param_num_chunks	null (no PQ)
+create_index_before_load	false
+create_index_after_load	true
+reranking	false
+reranking_metric	COSINE
+PostgreSQL Tuning
+Parameter	Value
+maintenance_work_mem	64GB
+max_parallel_workers	60
+Test Configuration
+Parameter	Value
+Case	Performance768D10M (Cohere 10M, 768-dim, Cosine)
+k	10
+Concurrency levels	1, 10, 50, 100
+Concurrency duration	30s per level
+Concurrency timeout	3600s
+Stages	drop_old, load, search_serial, search_concurrent
+
+Server-Level PostgreSQL Settings (postgresql.conf)
+Parameter	Value
+shared_buffers	128GB
+effective_cache_size	384GB
+work_mem	2GB
+maintenance_work_mem	64GB
+max_parallel_workers	64
+max_parallel_maintenance_workers	60
+huge_pages	on (70000 x 2MB = 140GB)
+synchronous_commit	off
+full_page_writes	off
+wal_level	minimal
+max_wal_senders	0
+
+
+-----
+
+
+Benchmark Results — Cohere 1M (768 dim, Cosine) on Standard_E32s_v5 (Tuned, max_neighbors=32)
+Summary
+Metric	HNSW (pgvector)	DiskANN (pg_diskann)	Winner
+Max QPS	1,997.97	4,633.51	DiskANN (+132%)
+Recall@10	0.998	0.9779	HNSW
+Serial Latency P99	0.0142s	0.0055s	DiskANN
+Serial Latency P95	0.0134s	0.0051s	DiskANN
+Load Duration	563.07s (9.4 min)	379.98s (6.3 min)	DiskANN
+Insert Duration	131.97s	153.23s	HNSW
+Index Build Duration	431.10s (7.2 min)	226.74s (3.8 min)	DiskANN
+Concurrent QPS Breakdown
+Concurrency	HNSW	DiskANN
+1	104.62	238.50
+10	939.20	2,165.73
+50	1,997.97	4,633.51
+100	1,952.94	4,592.17
+Concurrent Latency P99
+Concurrency	HNSW	DiskANN
+1	13.5ms	5.5ms
+10	15.5ms	6.6ms
+50	64.8ms	26.0ms
+100	127.2ms	53.1ms
+Key Takeaways
+	• DiskANN wins on throughput — 132% higher peak QPS (4,634 vs 1,998)
+	• DiskANN wins on latency — 57-60% lower P99 latency across all concurrency levels
+	• DiskANN builds faster — index build 47% faster (227s vs 431s)
+	• HNSW wins on recall — 0.998 vs 0.978 (2% higher accuracy)
+	• Reducing max_neighbors from 64→32 boosted DiskANN QPS by 72% (2,699→4,634) but dropped recall from 0.990→0.978
+Benchmark Index Parameters
+Parameter	HNSW	DiskANN
+m / max_neighbors	32	32
+ef_construction / l_value_ib	256	100
+ef_search / l_value_is	256	100
+k (top-k results)	10	10
+concurrency levels	1, 10, 50, 100	1, 10, 50, 100
+
+
+
+
+
+
+PostgreSQL Server Configuration
+Parameter	Value	Description
+max_connections	100	Max client connections
+shared_buffers	64 GB	Shared memory for caching
+effective_cache_size	192 GB	Planner's estimate of available cache
+maintenance_work_mem	8 GB	Memory for index builds (set at session level)
+work_mem	512 MB	Per-operation sort/hash memory
+wal_buffers	64 MB	WAL write buffer
+max_wal_size	4 GB	WAL size before checkpoint
+checkpoint_timeout	900s (15 min)	Time between checkpoints
+checkpoint_completion_target	0.9	Spread checkpoint I/O
+Parallelism
+Parameter	Value
+max_parallel_workers	28
+max_parallel_maintenance_workers	28
+max_parallel_workers_per_gather	4
+max_worker_processes	32
+effective_io_concurrency	200
+Performance Flags
+Parameter	Value	Note
+synchronous_commit	on	Default
+full_page_writes	on	Default
+huge_pages	on	34,000 × 2MB pages allocated
+random_page_cost	1.1	Tuned for SSD
+Benchmark Index Parameters
+Parameter	HNSW	DiskANN
+m / max_neighbors	32	32
+ef_construction / l_value_ib	256	100
+ef_search / l_value_is	256	100
+k (top-k results)	10	10
+concurrency levels	1, 10, 50, 100	1, 10, 50, 100
+concurrency_duration	30s each	30s each
+VM Specs
+Resource	Value
+VM SKU	Standard_E32s_v5
+vCPUs	32
+RAM	256 GB
+OS Disk	1 TB
+PostgreSQL	17.7
+vector extension	0.8.1
+pg_diskann extension	0.6.3
+
+
+
+
+HNSW (pgvector):
+
+
+Index Scan using pgvector_index on vdbbench_table_test
+  Execution Time: 1.815 ms
+
+DiskANN (pg_diskann):
+
+
+Index Scan using pgdiskann_index on pg_diskann_collection
+  Execution Time: 4.182 ms
+
+Both queries use Index Scan — no sequential scans on the vector columns. The indexes are working correctly. The DiskANN single-query latency here (4.2ms) aligns with the benchmark serial latency (4.1ms avg), and HNSW's 1.8ms is consistent with its ~9.6ms avg (the first query benefits from warm cache since the data was just loaded).
+
+
+----
+
+
+10M Benchmark Results — All 4 Configurations
+VM: Standard_E64s_v5 (64 vCPU, 512GB RAM) | PostgreSQL 17.7 | Cohere 768-dim Cosine k=10
+
+Summary Table
+Metric	HNSW (m=32, ef=256)	DiskANN Original (R=64, L=100)	DiskANN Fair (R=32, L=100)	DiskANN Tuned (R=64, L=200, rerank)
+Peak QPS	2,637	3,373	6,000	808
+Recall@10	0.9957	0.9889	0.9671	0.9937
+P99 (serial)	20.8ms	13.5ms	8.4ms	65.0ms
+P95 (serial)	19.6ms	12.1ms	7.5ms	59.4ms
+Index Build	3,775s (63 min)	5,210s (87 min)	3,083s (51 min)	4,595s (77 min)
+Total Load	4,529s	6,079s	3,926s	5,449s
+Concurrency Scaling
+Concurrency	HNSW	DiskANN Original	DiskANN Fair	DiskANN Tuned
+1	76 QPS	96 QPS	209 QPS	25 QPS
+10	691 QPS	922 QPS	1,644 QPS	225 QPS
+50	2,437 QPS	3,156 QPS	5,526 QPS	790 QPS
+100	2,637 QPS	3,373 QPS	6,000 QPS	808 QPS
+Key Takeaways
+DiskANN Fair (max_neighbors=32) is the clear throughput winner:
+
+2.3x faster QPS than HNSW (6,000 vs 2,637)
+2.6x lower latency (8.4ms vs 20.8ms P99)
+19% faster index build (51 min vs 63 min)
+Trade-off: recall drops to 96.71% (vs HNSW's 99.57%)
+DiskANN Tuned (reranking) achieves near-HNSW recall:
+
+Recall 99.37% — nearly matches HNSW's 99.57%
+But reranking is expensive: QPS drops to 808 (3.3x slower than HNSW)
+The 2-stage query (PQ scan + full rerank of 200 candidates) adds ~40ms per query
+DiskANN Original (max_neighbors=64) remains the best balanced option:
+
+28% higher QPS than HNSW with 98.89% recall
+Strong all-around performance
+Configuration Profiles
+Profile	Best For	Config
+Maximum QPS	High-throughput, recall >96% acceptable	DiskANN R=32, L_is=100
+Balanced	Good QPS + good recall	DiskANN R=64, L_is=100
+Maximum Recall	Recall-critical, QPS secondary	HNSW m=32, ef=256
+Near-perfect Recall	When recall must match HNSW	DiskANN R=64, reranking (but slow)
+
+
+Test Configurations — All 4 Runs
+Common Settings (All Runs)
+Parameter	Value
+VM	Standard_E64s_v5 (64 vCPU, 512GB RAM, 2TB P40 SSD)
+PostgreSQL	17.7 (via pgenv)
+Dataset	Cohere Large 10M, 768-dim, Cosine
+k	10
+Concurrency levels	1, 10, 50, 100
+Concurrency duration	30s per level
+Stages	drop_old, load, search_serial, search_concurrent
+Connection	localhost:5432, db=vectordb, user=postgres
+PostgreSQL Server Settings
+Parameter	Value
+shared_buffers	128GB
+effective_cache_size	384GB
+work_mem	2GB
+maintenance_work_mem	64GB
+max_parallel_workers	60
+max_parallel_maintenance_workers	60
+max_worker_processes	128
+huge_pages	on (70000 x 2MB = 140GB)
+synchronous_commit	off
+full_page_writes	off
+wal_level	minimal
+jit	off (set before DiskANN Fair & Tuned runs)
+effective_io_concurrency	200 (set before DiskANN Fair & Tuned runs)
+random_page_cost	1.1 (set before DiskANN Fair & Tuned runs)
+Note: The HNSW and DiskANN Original runs used default jit=on, effective_io_concurrency=1, random_page_cost=4. The Fair and Tuned DiskANN runs had the extra PG tuning above.
+
+Run 1: HNSW (pgvector 0.8.1)
+Parameter	Value
+Label	pgvector-hnsw-10m
+Extension	pgvector 0.8.1
+Index type	HNSW
+m	32
+ef_construction	256
+ef_search	256
+iterative_scan	relaxed_order
+quantization_type	vector (full precision)
+reranking	false
+maintenance_work_mem	64GB
+max_parallel_workers	60
+Run 2: DiskANN Original (pg_diskann 0.6.3)
+Parameter	Value
+Label	pgdiskann-10m
+Extension	pg_diskann 0.6.3
+Index type	DISKANN
+max_neighbors	64
+l_value_ib	200
+l_value_is	100
+product_quantized	false
+reranking	false
+maintenance_work_mem	64GB
+max_parallel_workers	60
+Run 3: DiskANN Fair Build (pg_diskann 0.6.3)
+Parameter	Value
+Label	pgdiskann-10m-fair
+Extension	pg_diskann 0.6.3
+Index type	DISKANN
+max_neighbors	32 (reduced from 64 to match HNSW m=32)
+l_value_ib	200
+l_value_is	100
+product_quantized	false
+reranking	false
+maintenance_work_mem	64GB
+max_parallel_workers	60
+Run 4: DiskANN Tuned Recall (pg_diskann 0.6.3)
+Parameter	Value
+Label	pgdiskann-10m-tuned
+Extension	pg_diskann 0.6.3
+Index type	DISKANN
+max_neighbors	64
+l_value_ib	200
+l_value_is	200 (increased from 100)
+product_quantized	false
+reranking	true
+reranking_metric	COSINE
+quantized_fetch_limit	200
+maintenance_work_mem	64GB
+max_parallel_workers	60
+Index Sizes (10M vectors)
+Index	Size	Config
+HNSW (pgvector_index)	38 GB	m=32, ef_construction=256
+DiskANN Original (pgdiskann_index)	41 GB	max_neighbors=64, l_value_ib=200
+DiskANN Fair	~21 GB (estimated)	max_neighbors=32, l_value_ib=200
+DiskANN Tuned	41 GB	same build as Original
+
+-------
+
+
+Benchmark Results — Cohere 1M (768 dim, Cosine) on Standard_E64s_v5 (Boosted DiskANN)
+
+Summary
+Metric	HNSW (pgvector)	DiskANN (pg_diskann)	Winner
+Max QPS	3,073.14	3,909.98	DiskANN (+27%)
+Recall@10	0.9979	0.9910	HNSW
+Serial Latency P99	0.0170s	0.0116s	DiskANN (32% lower)
+Serial Latency P95	0.0161s	0.0112s	DiskANN (30% lower)
+Load Duration	380.95s (6.3 min)	407.12s (6.8 min)	HNSW
+Insert Duration	67.08s	76.00s	HNSW
+Index Build Duration	313.87s (5.2 min)	331.12s (5.5 min)	HNSW
+Concurrent QPS Breakdown
+Concurrency	HNSW	DiskANN
+1	87.75	110.12
+10	786.92	1,019.59
+50	2,812.20	3,472.71
+100	3,073.14	3,909.98
+Concurrent Latency P99
+Concurrency	HNSW	DiskANN
+1	16.1ms	11.9ms
+10	18.3ms	13.1ms
+50	27.4ms	19.9ms
+100	90.0ms	68.1ms
+Key Takeaways
+DiskANN wins on throughput — 27% higher peak QPS (3,910 vs 3,073)
+DiskANN wins on latency — 25-32% lower P99 latency across all concurrency levels
+HNSW wins on recall — 0.998 vs 0.991 (0.7% higher accuracy)
+HNSW builds slightly faster — 314s vs 331s (5% faster)
+Increasing l_value_is 100→200 boosted DiskANN recall from 0.978→0.991 (+1.3%), closing the gap with HNSW
+Trade-off vs previous max_neighbors=32 run: higher recall (0.991 vs 0.978) but lower QPS (3,910 vs 4,634)
+Benchmark Index Parameters
+Parameter	HNSW	DiskANN
+m / max_neighbors	32	32
+ef_construction / l_value_ib	256	200
+ef_search / l_value_is	256	200
+k (top-k results)	10	10
+concurrency levels	1, 10, 50, 100	1, 10, 50, 100
+concurrency_duration	30s each	30s each
+HNSW 1M Test Parameters
+Database: PgVector (pgvector 0.8.1)
+Label: pgvector-hnsw-1m-comparison
+
+Connection
+Parameter	Value
+Host	localhost
+Port	5432
+Database	vectordb
+Table	vdbbench_table_test
+Index Configuration
+Parameter	Value
+Index Type	HNSW
+Metric Type	COSINE
+m	32
+ef_construction	256
+ef_search	256
+iterative_scan	relaxed_order
+create_index_before_load	false
+create_index_after_load	true
+quantization_type	None
+table_quantization_type	None
+reranking	false
+reranking_metric	COSINE
+PostgreSQL Tuning (session-level)
+Parameter	Value
+maintenance_work_mem	8GB
+max_parallel_workers	28
+Test Configuration
+Parameter	Value
+Case	Performance768D1M (Cohere 1M, 768-dim, Cosine)
+k	10
+Concurrency levels	1, 10, 50, 100
+Concurrency duration	30s per level
+Concurrency timeout	3600s
+Stages	drop_old, load, search_serial, search_concurrent
+DiskANN 1M Test Parameters
+Database: PgDiskANN (pg_diskann 0.6.3)
+Label: pgdiskann-1m-boosted
+
+Connection
+Parameter	Value
+Host	localhost
+Port	5432
+Database	vectordb
+Index Configuration
+Parameter	Value
+Index Type	DISKANN
+Metric Type	COSINE
+max_neighbors	32
+l_value_ib (build search list)	200
+l_value_is (query search list)	200
+pq_param_num_chunks	null (no PQ)
+create_index_before_load	false
+create_index_after_load	true
+reranking	false
+reranking_metric	COSINE
+PostgreSQL Tuning (session-level)
+Parameter	Value
+maintenance_work_mem	8GB
+max_parallel_workers	28
+Test Configuration
+Parameter	Value
+Case	Performance768D1M (Cohere 1M, 768-dim, Cosine)
+k	10
+Concurrency levels	1, 10, 50, 100
+Concurrency duration	30s per level
+Concurrency timeout	3600s
+Stages	drop_old, load, search_serial, search_concurrent
+Server-Level PostgreSQL Settings (postgresql.conf + ALTER SYSTEM)
+Parameter	Value
+shared_buffers	128GB
+effective_cache_size	384GB
+work_mem	2GB
+maintenance_work_mem	8GB
+wal_buffers	1GB
+max_wal_size	20GB
+checkpoint_timeout	1800s (30 min)
+checkpoint_completion_target	0.9
+Parallelism
+Parameter	Value
+max_parallel_workers	32
+max_parallel_maintenance_workers	28
+max_parallel_workers_per_gather	4
+max_worker_processes	128
+effective_io_concurrency	200
+Performance Flags
+Parameter	Value	Note
+huge_pages	on	70,000 × 2MB = 140GB allocated
+random_page_cost	1.1	Tuned for SSD/fast storage
+jit	off	Disabled for short vector queries
+synchronous_commit	off	Skip WAL sync (faster writes)
+full_page_writes	off	Skip full-page writes (faster)
+wal_level	minimal	Minimal WAL for benchmark
+max_wal_senders	0	No replication
+VM Specs
+Resource	Value
+VM SKU	Standard_E64s_v5
+vCPUs	64
+RAM	512 GB
+Data Disk	2 TB (P40)
+PostgreSQL	17.7
+vector extension	0.8.1
+pg_diskann extension	0.6.3
+

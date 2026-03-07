@@ -1,0 +1,638 @@
+{
+  "band_0.978": {
+    "hnsw_m32": {
+      "search_param_value": 40,
+      "expected_recall": "~0.978",
+      "perf_stat_counters": {
+        "task-clock": 14645658547,
+        "context-switches": 8032,
+        "cpu-migrations": 1,
+        "page-faults": 3,
+        "seconds": 15.00128782
+      },
+      "derived_metrics": {},
+      "perf_query_result": {
+        "qps": 531.2,
+        "recall": 0.976682,
+        "total_queries": 7968,
+        "elapsed_s": 15.0,
+        "p50_ms": 1.879,
+        "p95_ms": 2.527,
+        "p99_ms": 2.914,
+        "p999_ms": 3.146,
+        "mean_ms": 1.879
+      },
+      "clean_measurement": {
+        "qps": 538.2,
+        "recall": 0.9766,
+        "total_queries": 1000.0,
+        "elapsed_s": 1.86,
+        "p50_ms": 1.856,
+        "p95_ms": 2.487,
+        "p99_ms": 2.87,
+        "p999_ms": 3.058,
+        "mean_ms": 1.855
+      },
+      "clean_runs": [
+        {
+          "qps": 538.2,
+          "recall": 0.9766,
+          "total_queries": 1000,
+          "elapsed_s": 1.86,
+          "p50_ms": 1.856,
+          "p95_ms": 2.486,
+          "p99_ms": 2.865,
+          "p999_ms": 3.055,
+          "mean_ms": 1.855
+        },
+        {
+          "qps": 540.0,
+          "recall": 0.9766,
+          "total_queries": 1000,
+          "elapsed_s": 1.85,
+          "p50_ms": 1.852,
+          "p95_ms": 2.487,
+          "p99_ms": 2.87,
+          "p999_ms": 3.058,
+          "mean_ms": 1.849
+        },
+        {
+          "qps": 534.3,
+          "recall": 0.9766,
+          "total_queries": 1000,
+          "elapsed_s": 1.87,
+          "p50_ms": 1.873,
+          "p95_ms": 2.498,
+          "p99_ms": 2.897,
+          "p999_ms": 3.086,
+          "mean_ms": 1.868
+        }
+      ],
+      "explain_plan_file": "results_perf_profile/explain_hnsw_m32_sv40.txt"
+    },
+    "diskann_r32": {
+      "search_param_value": 75,
+      "expected_recall": "~0.977",
+      "perf_stat_counters": {
+        "task-clock": 14764350773,
+        "context-switches": 5048,
+        "cpu-migrations": 2,
+        "page-faults": 4,
+        "seconds": 15.001240862
+      },
+      "derived_metrics": {},
+      "perf_query_result": {
+        "qps": 331.7,
+        "recall": 0.976728,
+        "total_queries": 4976,
+        "elapsed_s": 15.0,
+        "p50_ms": 3.036,
+        "p95_ms": 3.602,
+        "p99_ms": 3.843,
+        "p999_ms": 4.182,
+        "mean_ms": 3.011
+      },
+      "clean_measurement": {
+        "qps": 335.9,
+        "recall": 0.9767,
+        "total_queries": 1000.0,
+        "elapsed_s": 2.98,
+        "p50_ms": 3.0,
+        "p95_ms": 3.557,
+        "p99_ms": 3.845,
+        "p999_ms": 4.093,
+        "mean_ms": 2.973
+      },
+      "clean_runs": [
+        {
+          "qps": 333.9,
+          "recall": 0.9767,
+          "total_queries": 1000,
+          "elapsed_s": 2.99,
+          "p50_ms": 3.017,
+          "p95_ms": 3.572,
+          "p99_ms": 3.863,
+          "p999_ms": 4.156,
+          "mean_ms": 2.991
+        },
+        {
+          "qps": 338.5,
+          "recall": 0.9767,
+          "total_queries": 1000,
+          "elapsed_s": 2.95,
+          "p50_ms": 2.974,
+          "p95_ms": 3.51,
+          "p99_ms": 3.741,
+          "p999_ms": 4.061,
+          "mean_ms": 2.951
+        },
+        {
+          "qps": 335.9,
+          "recall": 0.9767,
+          "total_queries": 1000,
+          "elapsed_s": 2.98,
+          "p50_ms": 3.0,
+          "p95_ms": 3.557,
+          "p99_ms": 3.845,
+          "p999_ms": 4.093,
+          "mean_ms": 2.973
+        }
+      ],
+      "explain_plan_file": "results_perf_profile/explain_diskann_r32_sv75.txt"
+    },
+    "diskann_r64": {
+      "search_param_value": 30,
+      "expected_recall": "~0.981",
+      "perf_stat_counters": {
+        "task-clock": 14732150309,
+        "context-switches": 5622,
+        "cpu-migrations": 1,
+        "page-faults": 0,
+        "seconds": 15.001298731
+      },
+      "derived_metrics": {},
+      "perf_query_result": {
+        "qps": 371.9,
+        "recall": 0.980233,
+        "total_queries": 5580,
+        "elapsed_s": 15.0,
+        "p50_ms": 2.69,
+        "p95_ms": 3.382,
+        "p99_ms": 3.688,
+        "p999_ms": 4.041,
+        "mean_ms": 2.685
+      },
+      "clean_measurement": {
+        "qps": 373.3,
+        "recall": 0.9798,
+        "total_queries": 1000.0,
+        "elapsed_s": 2.68,
+        "p50_ms": 2.682,
+        "p95_ms": 3.358,
+        "p99_ms": 3.68,
+        "p999_ms": 4.014,
+        "mean_ms": 2.675
+      },
+      "clean_runs": [
+        {
+          "qps": 370.4,
+          "recall": 0.9798,
+          "total_queries": 1000,
+          "elapsed_s": 2.7,
+          "p50_ms": 2.698,
+          "p95_ms": 3.442,
+          "p99_ms": 3.716,
+          "p999_ms": 4.013,
+          "mean_ms": 2.696
+        },
+        {
+          "qps": 373.3,
+          "recall": 0.9798,
+          "total_queries": 1000,
+          "elapsed_s": 2.68,
+          "p50_ms": 2.682,
+          "p95_ms": 3.358,
+          "p99_ms": 3.68,
+          "p999_ms": 4.014,
+          "mean_ms": 2.675
+        },
+        {
+          "qps": 375.1,
+          "recall": 0.9798,
+          "total_queries": 1000,
+          "elapsed_s": 2.67,
+          "p50_ms": 2.677,
+          "p95_ms": 3.33,
+          "p99_ms": 3.66,
+          "p999_ms": 4.018,
+          "mean_ms": 2.663
+        }
+      ],
+      "explain_plan_file": "results_perf_profile/explain_diskann_r64_sv30.txt"
+    }
+  },
+  "band_0.992": {
+    "hnsw_m32": {
+      "search_param_value": 100,
+      "expected_recall": "~0.992",
+      "perf_stat_counters": {
+        "task-clock": 14814454210,
+        "context-switches": 3876,
+        "cpu-migrations": 4,
+        "page-faults": 11,
+        "seconds": 15.001354089
+      },
+      "derived_metrics": {},
+      "perf_query_result": {
+        "qps": 253.0,
+        "recall": 0.991963,
+        "total_queries": 3795,
+        "elapsed_s": 15.0,
+        "p50_ms": 3.989,
+        "p95_ms": 5.286,
+        "p99_ms": 5.539,
+        "p999_ms": 5.847,
+        "mean_ms": 3.949
+      },
+      "clean_measurement": {
+        "qps": 252.3,
+        "recall": 0.992,
+        "total_queries": 1000.0,
+        "elapsed_s": 3.96,
+        "p50_ms": 4.006,
+        "p95_ms": 5.3,
+        "p99_ms": 5.555,
+        "p999_ms": 5.858,
+        "mean_ms": 3.96
+      },
+      "clean_runs": [
+        {
+          "qps": 252.3,
+          "recall": 0.992,
+          "total_queries": 1000,
+          "elapsed_s": 3.96,
+          "p50_ms": 4.006,
+          "p95_ms": 5.3,
+          "p99_ms": 5.555,
+          "p999_ms": 5.858,
+          "mean_ms": 3.96
+        },
+        {
+          "qps": 250.4,
+          "recall": 0.992,
+          "total_queries": 1000,
+          "elapsed_s": 3.99,
+          "p50_ms": 4.027,
+          "p95_ms": 5.388,
+          "p99_ms": 5.627,
+          "p999_ms": 5.882,
+          "mean_ms": 3.99
+        },
+        {
+          "qps": 255.8,
+          "recall": 0.992,
+          "total_queries": 1000,
+          "elapsed_s": 3.91,
+          "p50_ms": 3.944,
+          "p95_ms": 5.235,
+          "p99_ms": 5.479,
+          "p999_ms": 5.752,
+          "mean_ms": 3.906
+        }
+      ],
+      "explain_plan_file": "results_perf_profile/explain_hnsw_m32_sv100.txt"
+    },
+    "diskann_r32": {
+      "search_param_value": 150,
+      "expected_recall": "~0.989",
+      "perf_stat_counters": {
+        "task-clock": 14859273360,
+        "context-switches": 2979,
+        "cpu-migrations": 5,
+        "page-faults": 1398,
+        "seconds": 15.001059109
+      },
+      "derived_metrics": {},
+      "perf_query_result": {
+        "qps": 192.4,
+        "recall": 0.9885,
+        "total_queries": 2887,
+        "elapsed_s": 15.0,
+        "p50_ms": 5.268,
+        "p95_ms": 6.243,
+        "p99_ms": 6.497,
+        "p999_ms": 6.933,
+        "mean_ms": 5.193
+      },
+      "clean_measurement": {
+        "qps": 192.5,
+        "recall": 0.9885,
+        "total_queries": 1000.0,
+        "elapsed_s": 5.19,
+        "p50_ms": 5.269,
+        "p95_ms": 6.256,
+        "p99_ms": 6.527,
+        "p999_ms": 6.937,
+        "mean_ms": 5.191
+      },
+      "clean_runs": [
+        {
+          "qps": 192.6,
+          "recall": 0.9885,
+          "total_queries": 1000,
+          "elapsed_s": 5.19,
+          "p50_ms": 5.262,
+          "p95_ms": 6.24,
+          "p99_ms": 6.478,
+          "p999_ms": 6.95,
+          "mean_ms": 5.19
+        },
+        {
+          "qps": 192.5,
+          "recall": 0.9885,
+          "total_queries": 1000,
+          "elapsed_s": 5.19,
+          "p50_ms": 5.269,
+          "p95_ms": 6.263,
+          "p99_ms": 6.527,
+          "p999_ms": 6.933,
+          "mean_ms": 5.191
+        },
+        {
+          "qps": 191.7,
+          "recall": 0.9885,
+          "total_queries": 1000,
+          "elapsed_s": 5.22,
+          "p50_ms": 5.271,
+          "p95_ms": 6.256,
+          "p99_ms": 6.563,
+          "p999_ms": 6.937,
+          "mean_ms": 5.212
+        }
+      ],
+      "explain_plan_file": "results_perf_profile/explain_diskann_r32_sv150.txt"
+    },
+    "diskann_r64": {
+      "search_param_value": 75,
+      "expected_recall": "~0.992",
+      "perf_stat_counters": {
+        "task-clock": 14844512201,
+        "context-switches": 3056,
+        "cpu-migrations": 1,
+        "page-faults": 0,
+        "seconds": 15.001193192
+      },
+      "derived_metrics": {},
+      "perf_query_result": {
+        "qps": 198.2,
+        "recall": 0.991793,
+        "total_queries": 2973,
+        "elapsed_s": 15.0,
+        "p50_ms": 5.091,
+        "p95_ms": 6.356,
+        "p99_ms": 6.706,
+        "p999_ms": 7.189,
+        "mean_ms": 5.042
+      },
+      "clean_measurement": {
+        "qps": 198.2,
+        "recall": 0.9918,
+        "total_queries": 1000.0,
+        "elapsed_s": 5.04,
+        "p50_ms": 5.084,
+        "p95_ms": 6.38,
+        "p99_ms": 6.69,
+        "p999_ms": 6.99,
+        "mean_ms": 5.041
+      },
+      "clean_runs": [
+        {
+          "qps": 198.2,
+          "recall": 0.9918,
+          "total_queries": 1000,
+          "elapsed_s": 5.04,
+          "p50_ms": 5.084,
+          "p95_ms": 6.392,
+          "p99_ms": 6.69,
+          "p999_ms": 7.036,
+          "mean_ms": 5.041
+        },
+        {
+          "qps": 201.7,
+          "recall": 0.9918,
+          "total_queries": 1000,
+          "elapsed_s": 4.96,
+          "p50_ms": 5.011,
+          "p95_ms": 6.24,
+          "p99_ms": 6.557,
+          "p999_ms": 6.877,
+          "mean_ms": 4.956
+        },
+        {
+          "qps": 198.1,
+          "recall": 0.9918,
+          "total_queries": 1000,
+          "elapsed_s": 5.05,
+          "p50_ms": 5.089,
+          "p95_ms": 6.38,
+          "p99_ms": 6.722,
+          "p999_ms": 6.99,
+          "mean_ms": 5.046
+        }
+      ],
+      "explain_plan_file": "results_perf_profile/explain_diskann_r64_sv75.txt"
+    }
+  },
+  "band_0.997": {
+    "hnsw_m32": {
+      "search_param_value": 200,
+      "expected_recall": "~0.997",
+      "perf_stat_counters": {
+        "task-clock": 14864284852,
+        "context-switches": 2198,
+        "cpu-migrations": 2,
+        "page-faults": 9,
+        "seconds": 15.001258446
+      },
+      "derived_metrics": {},
+      "perf_query_result": {
+        "qps": 140.4,
+        "recall": 0.997295,
+        "total_queries": 2107,
+        "elapsed_s": 15.0,
+        "p50_ms": 7.212,
+        "p95_ms": 9.527,
+        "p99_ms": 10.029,
+        "p999_ms": 10.512,
+        "mean_ms": 7.116
+      },
+      "clean_measurement": {
+        "qps": 139.2,
+        "recall": 0.9972,
+        "total_queries": 1000.0,
+        "elapsed_s": 7.18,
+        "p50_ms": 7.259,
+        "p95_ms": 9.625,
+        "p99_ms": 10.251,
+        "p999_ms": 10.494,
+        "mean_ms": 7.177
+      },
+      "clean_runs": [
+        {
+          "qps": 138.3,
+          "recall": 0.9972,
+          "total_queries": 1000,
+          "elapsed_s": 7.23,
+          "p50_ms": 7.331,
+          "p95_ms": 9.681,
+          "p99_ms": 10.251,
+          "p999_ms": 10.828,
+          "mean_ms": 7.224
+        },
+        {
+          "qps": 139.2,
+          "recall": 0.9972,
+          "total_queries": 1000,
+          "elapsed_s": 7.18,
+          "p50_ms": 7.249,
+          "p95_ms": 9.625,
+          "p99_ms": 10.283,
+          "p999_ms": 10.494,
+          "mean_ms": 7.177
+        },
+        {
+          "qps": 139.7,
+          "recall": 0.9972,
+          "total_queries": 1000,
+          "elapsed_s": 7.16,
+          "p50_ms": 7.259,
+          "p95_ms": 9.567,
+          "p99_ms": 10.072,
+          "p999_ms": 10.421,
+          "mean_ms": 7.152
+        }
+      ],
+      "explain_plan_file": "results_perf_profile/explain_hnsw_m32_sv200.txt"
+    },
+    "diskann_r32": {
+      "search_param_value": 400,
+      "expected_recall": "~0.995",
+      "perf_stat_counters": {
+        "task-clock": 14770235486,
+        "context-switches": 1180,
+        "cpu-migrations": 0,
+        "page-faults": 10185,
+        "seconds": 15.001257488
+      },
+      "derived_metrics": {},
+      "perf_query_result": {
+        "qps": 71.5,
+        "recall": 0.994967,
+        "total_queries": 1073,
+        "elapsed_s": 15.01,
+        "p50_ms": 14.094,
+        "p95_ms": 18.029,
+        "p99_ms": 18.963,
+        "p999_ms": 19.899,
+        "mean_ms": 13.98
+      },
+      "clean_measurement": {
+        "qps": 71.7,
+        "recall": 0.995,
+        "total_queries": 1000.0,
+        "elapsed_s": 13.94,
+        "p50_ms": 14.088,
+        "p95_ms": 17.983,
+        "p99_ms": 19.026,
+        "p999_ms": 19.761,
+        "mean_ms": 13.926
+      },
+      "clean_runs": [
+        {
+          "qps": 71.1,
+          "recall": 0.995,
+          "total_queries": 1000,
+          "elapsed_s": 14.06,
+          "p50_ms": 14.189,
+          "p95_ms": 18.171,
+          "p99_ms": 19.026,
+          "p999_ms": 19.896,
+          "mean_ms": 14.049
+        },
+        {
+          "qps": 71.7,
+          "recall": 0.995,
+          "total_queries": 1000,
+          "elapsed_s": 13.94,
+          "p50_ms": 14.088,
+          "p95_ms": 17.983,
+          "p99_ms": 19.034,
+          "p999_ms": 19.761,
+          "mean_ms": 13.926
+        },
+        {
+          "qps": 72.3,
+          "recall": 0.995,
+          "total_queries": 1000,
+          "elapsed_s": 13.82,
+          "p50_ms": 13.929,
+          "p95_ms": 17.765,
+          "p99_ms": 18.783,
+          "p999_ms": 19.164,
+          "mean_ms": 13.81
+        }
+      ],
+      "explain_plan_file": "results_perf_profile/explain_diskann_r32_sv400.txt"
+    },
+    "diskann_r64": {
+      "search_param_value": 200,
+      "expected_recall": "~0.997",
+      "perf_stat_counters": {
+        "task-clock": 14752781600,
+        "context-switches": 1195,
+        "cpu-migrations": 1,
+        "page-faults": 88809,
+        "seconds": 15.001123458
+      },
+      "derived_metrics": {},
+      "perf_query_result": {
+        "qps": 73.7,
+        "recall": 0.997468,
+        "total_queries": 1106,
+        "elapsed_s": 15.0,
+        "p50_ms": 13.576,
+        "p95_ms": 18.623,
+        "p99_ms": 20.167,
+        "p999_ms": 21.385,
+        "mean_ms": 13.551
+      },
+      "clean_measurement": {
+        "qps": 74.3,
+        "recall": 0.9973,
+        "total_queries": 1000.0,
+        "elapsed_s": 13.47,
+        "p50_ms": 13.508,
+        "p95_ms": 18.487,
+        "p99_ms": 19.754,
+        "p999_ms": 20.826,
+        "mean_ms": 13.456
+      },
+      "clean_runs": [
+        {
+          "qps": 74.6,
+          "recall": 0.9973,
+          "total_queries": 1000,
+          "elapsed_s": 13.41,
+          "p50_ms": 13.449,
+          "p95_ms": 18.487,
+          "p99_ms": 19.647,
+          "p999_ms": 20.526,
+          "mean_ms": 13.402
+        },
+        {
+          "qps": 73.9,
+          "recall": 0.9973,
+          "total_queries": 1000,
+          "elapsed_s": 13.52,
+          "p50_ms": 13.546,
+          "p95_ms": 18.639,
+          "p99_ms": 20.049,
+          "p999_ms": 20.97,
+          "mean_ms": 13.512
+        },
+        {
+          "qps": 74.3,
+          "recall": 0.9973,
+          "total_queries": 1000,
+          "elapsed_s": 13.47,
+          "p50_ms": 13.508,
+          "p95_ms": 18.481,
+          "p99_ms": 19.754,
+          "p999_ms": 20.826,
+          "mean_ms": 13.456
+        }
+      ],
+      "explain_plan_file": "results_perf_profile/explain_diskann_r64_sv200.txt"
+    }
+  }
+}

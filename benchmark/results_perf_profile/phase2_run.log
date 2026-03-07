@@ -1,0 +1,142 @@
+[08:10:19] ======================================================================
+[08:10:19]   DiskANN Profiling Benchmark
+[08:10:19]   Dataset: Cohere-Medium-1M (768-dim)
+[08:10:19]   Output:  results_perf_profile
+[08:10:19]   Phase:   2
+[08:10:19] ======================================================================
+[08:10:19]   perf: perf version 6.17.9
+[08:10:19] Skipping PG tuning
+[08:10:19] 
+Downloading dataset ...
+[08:10:19]   Loading test vectors ...
+[08:10:19]   Loading ground truth ...
+[08:10:20]   Test: (1000, 768), GT: (1000, 1000)
+[08:10:20] Skipping data load (--skip-load)
+[08:10:20] Existing table: 1,000,000 rows
+[08:10:20] Pre-formatting query vectors ...
+[08:10:20]   1,000 queries
+[08:10:20] 
+Pre-building all indexes ...
+[08:10:20]   DROP INDEX idx_hnsw_m32
+[08:10:20]   Building: CREATE INDEX idx_hnsw_m32 ON bench_cohere_medium_1m USING hnsw (embedding vector_cosine_ops) WITH (m = 32, ef_construction = 256)
+[08:14:20]   Build time: 239.5s, Size: 3.8 GB
+[08:14:20]   DROP INDEX idx_hnsw_m32
+[08:14:20]   Building: CREATE INDEX idx_diskann_r32 ON bench_cohere_medium_1m USING diskann (embedding vector_cosine_ops) WITH (max_neighbors = 32, l_value_ib = 200)
+[08:18:32]   Build time: 252.1s, Size: 4.0 GB
+[08:18:32]   DROP INDEX idx_diskann_r32
+[08:18:33]   Building: CREATE INDEX idx_diskann_r64 ON bench_cohere_medium_1m USING diskann (embedding vector_cosine_ops) WITH (max_neighbors = 64, l_value_ib = 200)
+[08:25:16]   Build time: 403.5s, Size: 4.2 GB
+[08:25:16] 
+======================================================================
+[08:25:16]   PHASE 2: perf record + FlameGraph — Deep Profiling
+[08:25:16]   Band: band_0.992
+[08:25:16] ======================================================================
+[08:25:16] 
+  ▸ hnsw_m32 @ hnsw.ef_search=100
+[08:25:16]   DROP INDEX idx_diskann_r64
+[08:25:17]   Building: CREATE INDEX idx_hnsw_m32 ON bench_cohere_medium_1m USING hnsw (embedding vector_cosine_ops) WITH (m = 32, ef_construction = 256)
+[08:29:16]   Build time: 239.6s, Size: 3.8 GB
+[08:29:16]     PG backend PID: 724667
+[08:29:20]     Warmup: 1000 queries
+[08:29:20]     perf record → results_perf_profile/perf_record_hnsw_m32_sv100.data (20s, 999 Hz)
+[08:29:41]     Generating flamegraph → results_perf_profile/flamegraph_hnsw_m32_sv100.svg
+[08:29:43]     perf annotate → results_perf_profile/perf_annotate_hnsw_m32_sv100.txt
+[08:31:14]     Top functions:
+[08:31:14]       24.01%          4683  postgres  vector.so          [.] vector_negative_inner_product
+[08:31:14]       23.06%          4497  postgres  postgres           [.] hash_search_with_hash_value
+[08:31:14]       11.13%          2170  postgres  postgres           [.] pg_detoast_datum
+[08:31:14]       9.86%          1923  postgres  postgres           [.] PinBuffer
+[08:31:14]       9.20%          1794  postgres  vector.so          [.] HnswLoadElementImpl
+[08:31:14]       3.25%           634  postgres  vector.so          [.] tidhash_insert_hash_internal
+[08:31:14]       1.83%           357  postgres  vector.so          [.] HnswLoadUnvisitedFromDisk
+[08:31:14]       1.72%           335  postgres  postgres           [.] LWLockRelease
+[08:31:14]       1.70%           331  postgres  postgres           [.] LWLockAttemptLock
+[08:31:14]       1.32%           258  postgres  libc.so.6          [.] 0x00000000001983a5
+[08:31:14] 
+  ▸ diskann_r32 @ diskann.l_value_is=150
+[08:31:14]   DROP INDEX idx_hnsw_m32
+[08:31:14]   Building: CREATE INDEX idx_diskann_r32 ON bench_cohere_medium_1m USING diskann (embedding vector_cosine_ops) WITH (max_neighbors = 32, l_value_ib = 200)
+[08:35:28]   Build time: 253.8s, Size: 4.0 GB
+[08:35:28]     PG backend PID: 725939
+[08:35:33]     Warmup: 1000 queries
+[08:35:33]     perf record → results_perf_profile/perf_record_diskann_r32_sv150.data (20s, 999 Hz)
+[08:35:54]     Generating flamegraph → results_perf_profile/flamegraph_diskann_r32_sv150.svg
+[08:35:56]     perf annotate → results_perf_profile/perf_annotate_diskann_r32_sv150.txt
+[08:37:10]     Top functions:
+[08:37:10]       21.98%          4298  postgres  postgres              [.] hash_search_with_hash_value
+[08:37:10]       18.59%          3634  postgres  pg_diskann.so         [.] <diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::distance::implementations::Specialize<768, diskann_vector::distance::implementations::Cosine>, diskann_wide::lifetime::Ref<[f32]>, diskann_wide::lifetime::Ref<[f32]>, f32>
+[08:37:10]       9.34%          1827  postgres  postgres              [.] PinBuffer
+[08:37:10]       8.96%          1752  postgres  pg_diskann.so         [.] <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+[08:37:10]       6.33%          1237  postgres  pg_diskann.so         [.] <diskann::neighbor::queue::NeighborPriorityQueue<u32>>::insert
+[08:37:10]       3.04%           594  postgres  postgres              [.] LWLockRelease
+[08:37:10]       2.74%           536  postgres  postgres              [.] LWLockAttemptLock
+[08:37:10]       1.66%           324  postgres  pg_diskann.so         [.] <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>
+[08:37:10]       1.53%           299  postgres  libc.so.6             [.] 0x00000000001983a5
+[08:37:10]       1.37%           268  postgres  pg_diskann.so         [.] <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+[08:37:10] 
+  ▸ diskann_r64 @ diskann.l_value_is=75
+[08:37:10]   DROP INDEX idx_diskann_r32
+[08:37:10]   Building: CREATE INDEX idx_diskann_r64 ON bench_cohere_medium_1m USING diskann (embedding vector_cosine_ops) WITH (max_neighbors = 64, l_value_ib = 200)
+[08:43:55]   Build time: 404.7s, Size: 4.2 GB
+[08:43:55]     PG backend PID: 727419
+[08:44:00]     Warmup: 1000 queries
+[08:44:00]     perf record → results_perf_profile/perf_record_diskann_r64_sv75.data (20s, 999 Hz)
+[08:44:21]     Generating flamegraph → results_perf_profile/flamegraph_diskann_r64_sv75.svg
+[08:44:23]     perf annotate → results_perf_profile/perf_annotate_diskann_r64_sv75.txt
+[08:45:38]     Top functions:
+[08:45:38]       21.71%          4245  postgres  postgres              [.] hash_search_with_hash_value
+[08:45:38]       18.70%          3657  postgres  pg_diskann.so         [.] <diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::distance::implementations::Specialize<768, diskann_vector::distance::implementations::Cosine>, diskann_wide::lifetime::Ref<[f32]>, diskann_wide::lifetime::Ref<[f32]>, f32>
+[08:45:38]       9.65%          1887  postgres  pg_diskann.so         [.] <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+[08:45:38]       9.05%          1769  postgres  postgres              [.] PinBuffer
+[08:45:38]       6.38%          1247  postgres  pg_diskann.so         [.] <diskann::neighbor::queue::NeighborPriorityQueue<u32>>::insert
+[08:45:38]       3.06%           598  postgres  postgres              [.] LWLockRelease
+[08:45:38]       2.64%           516  postgres  postgres              [.] LWLockAttemptLock
+[08:45:38]       1.66%           325  postgres  libc.so.6             [.] 0x00000000001983a5
+[08:45:38]       1.53%           299  postgres  pg_diskann.so         [.] <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>
+[08:45:38]       1.33%           261  postgres  pg_diskann.so         [.] <hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert
+[08:45:38] 
+Phase 2 results saved → results_perf_profile/phase2_results.json
+[08:45:38] 
+Generating report → results_perf_profile/profiling_report.md
+[08:45:38] Report: results_perf_profile/profiling_report.md
+[08:45:38] 
+======================================================================
+[08:45:38]   PROFILING BENCHMARK COMPLETE
+[08:45:38] ======================================================================
+[08:45:38]   Output directory: results_perf_profile/
+[08:45:38]   Files:
+[08:45:38]     build_info.json                                    295.0 B
+[08:45:38]     explain_diskann_r32_sv150.txt                      8.9 KB
+[08:45:38]     explain_diskann_r32_sv400.txt                      8.9 KB
+[08:45:38]     explain_diskann_r32_sv75.txt                       8.9 KB
+[08:45:38]     explain_diskann_r64_sv200.txt                      8.9 KB
+[08:45:38]     explain_diskann_r64_sv30.txt                       8.9 KB
+[08:45:38]     explain_diskann_r64_sv75.txt                       8.9 KB
+[08:45:38]     explain_hnsw_m32_sv100.txt                         8.9 KB
+[08:45:38]     explain_hnsw_m32_sv200.txt                         8.9 KB
+[08:45:38]     explain_hnsw_m32_sv40.txt                          8.9 KB
+[08:45:38]     flamegraph_diskann_r32_sv150.svg                   176.2 KB
+[08:45:38]     flamegraph_diskann_r64_sv75.svg                    152.0 KB
+[08:45:38]     flamegraph_hnsw_m32_sv100.svg                      141.9 KB
+[08:45:38]     perf_annotate_diskann_r32_sv150.txt                488.3 KB
+[08:45:38]     perf_annotate_diskann_r64_sv75.txt                 488.3 KB
+[08:45:38]     perf_annotate_hnsw_m32_sv100.txt                   488.3 KB
+[08:45:38]     perf_record_diskann_r32_sv150.data                 4.9 MB
+[08:45:38]     perf_record_diskann_r64_sv75.data                  4.9 MB
+[08:45:38]     perf_record_hnsw_m32_sv100.data                    4.5 MB
+[08:45:38]     perf_record_hnsw_m32_sv100.data.old                4.5 MB
+[08:45:38]     perf_report_diskann_r32_sv150.txt                  2.9 KB
+[08:45:38]     perf_report_diskann_r64_sv75.txt                   3.0 KB
+[08:45:38]     perf_report_hnsw_m32_sv100.txt                     1.1 KB
+[08:45:38]     perf_stat_diskann_r32_sv150.txt                    1.8 KB
+[08:45:38]     perf_stat_diskann_r32_sv400.txt                    1.8 KB
+[08:45:38]     perf_stat_diskann_r32_sv75.txt                     1.8 KB
+[08:45:38]     perf_stat_diskann_r64_sv200.txt                    1.8 KB
+[08:45:38]     perf_stat_diskann_r64_sv30.txt                     1.8 KB
+[08:45:38]     perf_stat_diskann_r64_sv75.txt                     1.8 KB
+[08:45:38]     perf_stat_hnsw_m32_sv100.txt                       1.8 KB
+[08:45:38]     perf_stat_hnsw_m32_sv200.txt                       1.8 KB
+[08:45:38]     perf_stat_hnsw_m32_sv40.txt                        1.8 KB
+[08:45:38]     phase1_results.json                                15.8 KB
+[08:45:38]     phase2_results.json                                8.8 KB
+[08:45:38]     profiling_report.md                                88.5 KB

@@ -1,6 +1,10 @@
 from abc import abstractmethod
 from collections.abc import Mapping, Sequence
-from typing import Any, LiteralString, TypedDict
+from typing import Any, TypedDict
+try:
+    from typing import LiteralString
+except ImportError:
+    LiteralString = str
 
 from pydantic import BaseModel, SecretStr
 

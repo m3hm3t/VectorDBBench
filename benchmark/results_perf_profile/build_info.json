@@ -1,0 +1,14 @@
+{
+  "hnsw_m32": {
+    "build_time_s": 239.52161240577698,
+    "index_size_bytes": 4095680512
+  },
+  "diskann_r32": {
+    "build_time_s": 252.05019903182983,
+    "index_size_bytes": 4278075392
+  },
+  "diskann_r64": {
+    "build_time_s": 403.5084340572357,
+    "index_size_bytes": 4460658688
+  }
+}

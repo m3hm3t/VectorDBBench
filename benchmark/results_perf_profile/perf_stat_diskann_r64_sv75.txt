@@ -1,0 +1,26 @@
+# started on Fri Mar  6 21:48:07 2026
+
+
+ Performance counter stats for process id '644622':
+
+   <not supported>      cycles                                                                
+   <not supported>      instructions                                                          
+   <not supported>      cache-references                                                      
+   <not supported>      cache-misses                                                          
+   <not supported>      LLC-loads                                                             
+   <not supported>      LLC-load-misses                                                       
+   <not supported>      dTLB-loads                                                            
+   <not supported>      dTLB-load-misses                                                      
+   <not supported>      iTLB-loads                                                            
+   <not supported>      iTLB-load-misses                                                      
+   <not supported>      branches                                                              
+   <not supported>      branch-misses                                                         
+   <not supported>      L1-dcache-loads                                                       
+   <not supported>      L1-dcache-load-misses                                                 
+       14844512201      task-clock                       #    0.990 CPUs utilized             
+              3056      context-switches                 #  205.867 /sec                      
+                 1      cpu-migrations                   #    0.067 /sec                      
+                 0      page-faults                      #    0.000 /sec                      
+
+      15.001193192 seconds time elapsed
+

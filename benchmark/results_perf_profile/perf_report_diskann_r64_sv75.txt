@@ -1,0 +1,26 @@
+Top functions for diskann_r64_sv75
+======================================================================
+
+21.71%          4245  postgres  postgres              [.] hash_search_with_hash_value
+18.70%          3657  postgres  pg_diskann.so         [.] <diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::distance::implementations::Specialize<768, diskann_vector::distance::implementations::Cosine>, diskann_wide::lifetime::Ref<[f32]>, diskann_wide::lifetime::Ref<[f32]>, f32>
+9.65%          1887  postgres  pg_diskann.so         [.] <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+9.05%          1769  postgres  postgres              [.] PinBuffer
+6.38%          1247  postgres  pg_diskann.so         [.] <diskann::neighbor::queue::NeighborPriorityQueue<u32>>::insert
+3.06%           598  postgres  postgres              [.] LWLockRelease
+2.64%           516  postgres  postgres              [.] LWLockAttemptLock
+1.66%           325  postgres  libc.so.6             [.] 0x00000000001983a5
+1.53%           299  postgres  pg_diskann.so         [.] <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>
+1.33%           261  postgres  pg_diskann.so         [.] <hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert
+1.14%           222  postgres  pg_diskann.so         [.] <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+1.00%           196  postgres  pg_diskann.so         [.] <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), std::hash::random::RandomState>::{closure#0}>
+0.86%           168  postgres  libc.so.6             [.] 0x00000000001a15ff
+0.82%           161  postgres  libc.so.6             [.] 0x00000000001a15eb
+0.81%           159  postgres  libc.so.6             [.] 0x00000000001a15f9
+0.77%           151  postgres  postgres              [.] hash_bytes
+0.74%           145  postgres  pg_diskann.so         [.] <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), hashbrown::hasher::DefaultHashBuilder>::{closure#0}>
+0.69%           134  postgres  postgres              [.] UnpinBufferNoOwner
+0.68%           132  postgres  libc.so.6             [.] 0x00000000001a15f2
+0.60%           117  postgres  postgres              [.] LWLockAcquire
+0.56%           110  postgres  postgres              [.] core_yylex
+0.54%           106  postgres  pg_diskann.so         [.] pgrx_pg_sys::submodules::thread_check::check_active_thread
+0.51%            99  postgres  pg_diskann.so         [.] <core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write
