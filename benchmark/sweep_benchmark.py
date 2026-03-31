@@ -220,6 +220,20 @@ class BenchmarkConfig:
             search_param_name="diskann.l_value_is",
             search_values=[10, 20, 30, 50, 75, 100, 150, 200, 300, 400],
         ),
+        IndexConfig(
+            name="diskann_r32_ib400",
+            index_type="diskann",
+            build_params={"max_neighbors": 32, "l_value_ib": 400},
+            search_param_name="diskann.l_value_is",
+            search_values=[10, 20, 30, 50, 75, 100, 150, 200, 300, 400],
+        ),
+        IndexConfig(
+            name="diskann_r64_ib400",
+            index_type="diskann",
+            build_params={"max_neighbors": 64, "l_value_ib": 400},
+            search_param_name="diskann.l_value_is",
+            search_values=[10, 20, 30, 50, 75, 100, 150, 200, 300, 400],
+        ),
     ])
 
     # ─── Output ───
@@ -323,7 +337,8 @@ def _download_file(ds: dict, local_dir: str, filename: str) -> str:
         )
         fs.get(s3_path, local_path)
     except Exception as e:
-        https_url = (f"https://{ds['s3_bucket']}.s3.us-west-2.amazonaws.com/"
+        # Use direct CDN URL (assets.zilliz.com fronts S3)
+        https_url = (f"https://{ds['s3_bucket']}/"
                      f"{ds['s3_prefix']}/{filename}")
         log(f"  s3fs failed ({e}), trying curl: {https_url}")
         result = subprocess.run(

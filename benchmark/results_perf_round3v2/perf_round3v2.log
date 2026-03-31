@@ -1,0 +1,369 @@
+[11:34:00] ========================================================================
+[11:34:00] Perf Profiling Round 3: pg_diskann Extension-Level Analysis
+[11:34:00] Output: results_perf_round3v2/
+[11:34:00] ========================================================================
+[11:34:00] 
+Loading queries + ground truth...
+[11:34:00]   1000 queries, dim=768, GT top-1000 neighbors
+[11:34:00] 
+General warmup...
+[11:34:01]   Done
+[11:34:01] ========================================================================
+[11:34:01] PHASE 1: Query Plan Verification
+[11:34:01] ========================================================================
+[11:34:01] 
+--- diskann_r32_sv150 ---
+[11:34:01]   Index isolation: only idx_diskann_r32 visible to planner
+[11:34:01]   Expected: idx_diskann_r32
+[11:34:01]   Actual:   {'idx_diskann_r32': 5}
+[11:34:01]   ✓ Index selection matches expected
+[11:34:01] 
+--- diskann_r32_sv400 ---
+[11:34:01]   Index isolation: only idx_diskann_r32 visible to planner
+[11:34:01]   Expected: idx_diskann_r32
+[11:34:01]   Actual:   {'idx_diskann_r32': 5}
+[11:34:01]   ✓ Index selection matches expected
+[11:34:01] 
+--- diskann_r64_sv75 ---
+[11:34:01]   Index isolation: only idx_diskann_r64 visible to planner
+[11:34:01]   Expected: idx_diskann_r64
+[11:34:01]   Actual:   {'idx_diskann_r64': 5}
+[11:34:01]   ✓ Index selection matches expected
+[11:34:01] 
+--- diskann_r64_sv200 ---
+[11:34:01]   Index isolation: only idx_diskann_r64 visible to planner
+[11:34:01]   Expected: idx_diskann_r64
+[11:34:01]   Actual:   {'idx_diskann_r64': 5}
+[11:34:01]   ✓ Index selection matches expected
+[11:34:01] 
+--- hnsw_m32_ef200 ---
+[11:34:01]   Index isolation: only idx_hnsw_m32 visible to planner
+[11:34:01]   Expected: idx_hnsw_m32
+[11:34:01]   Actual:   {'idx_hnsw_m32': 5}
+[11:34:01]   ✓ Index selection matches expected
+[11:34:01]   All indexes restored (indisvalid=true)
+[11:34:01] 
+Phase 1 saved to results_perf_round3v2/phase1_plan_verification.json
+[11:34:01] ========================================================================
+[11:34:01] PHASE 2: CPU Time Decomposition by Extension Category
+[11:34:01] ========================================================================
+[11:34:01] 
+--- diskann_r32_sv150 (~0.992) ---
+[11:34:01]   Index isolation: only idx_diskann_r32 visible to planner
+[11:34:01]   Backend PID: 1142413
+[11:34:02]   Warmup complete (200 queries)
+[11:34:02]   Starting perf record: cpu-clock @ 999Hz for 30s
+[11:34:33]   5076 queries, 169.2 QPS, mean lat: 5.52ms, p99: 6.97ms
+[11:34:36]   Category breakdown (total=27864864837):
+[11:34:36]     EXTENSION:  20,767,767,747 ( 74.5%)  ← actionable
+[11:34:36]     CORE:       5,868,868,863 ( 21.1%)
+[11:34:36]     PG:         1,039,039,038 (  3.7%)
+[11:34:36]     OTHER:      189,189,189 (  0.7%)
+[11:34:36]   Top EXTENSION subcategories:
+[11:34:36]     search_buffer_prefetch: 8,052,052,044 (28.9%)
+[11:34:36]     search_next_results: 4,837,837,833 (17.4%)
+[11:34:36]     search_buffer_read_data: 3,575,575,572 (12.8%)
+[11:34:36]     search_get_neighbors_logic: 2,054,054,052 (7.4%)
+[11:34:36]     search_buffer_release: 908,908,908 (3.3%)
+[11:34:36]     search_buffer_read_neighbors: 440,440,440 (1.6%)
+[11:34:36]     search_buffer_lwlock: 234,234,234 (0.8%)
+[11:34:36]     search_neighbor_list_realloc: 234,234,234 (0.8%)
+[11:34:36]     search_ffi_sigsetjmp: 157,157,157 (0.6%)
+[11:34:36]     search_ffi_thread_check: 81,081,081 (0.3%)
+[11:34:36] 
+--- diskann_r32_sv400 (~0.997) ---
+[11:34:36]   Index isolation: only idx_diskann_r32 visible to planner
+[11:34:36]   Backend PID: 1142500
+[11:34:39]   Warmup complete (200 queries)
+[11:34:39]   Starting perf record: cpu-clock @ 999Hz for 30s
+[11:35:10]   1932 queries, 64.4 QPS, mean lat: 15.11ms, p99: 20.41ms
+[11:35:13]   Category breakdown (total=28811811783):
+[11:35:13]     EXTENSION:  18,778,778,760 ( 65.2%)  ← actionable
+[11:35:13]     CORE:       9,564,564,555 ( 33.2%)
+[11:35:13]     PG:         407,407,407 (  1.4%)
+[11:35:13]     OTHER:      61,061,061 (  0.2%)
+[11:35:13]   Top EXTENSION subcategories:
+[11:35:13]     search_buffer_prefetch: 7,628,628,621 (26.5%)
+[11:35:13]     search_next_results: 4,197,197,193 (14.6%)
+[11:35:13]     search_buffer_read_data: 3,131,131,128 (10.9%)
+[11:35:13]     search_get_neighbors_logic: 1,752,752,751 (6.1%)
+[11:35:13]     search_buffer_release: 883,883,883 (3.1%)
+[11:35:13]     search_buffer_read_neighbors: 391,391,391 (1.4%)
+[11:35:13]     search_neighbor_list_realloc: 230,230,230 (0.8%)
+[11:35:13]     search_buffer_lwlock: 212,212,212 (0.7%)
+[11:35:13]     search_ffi_sigsetjmp: 139,139,139 (0.5%)
+[11:35:13]     search_ffi_thread_check: 82,082,082 (0.3%)
+[11:35:13] 
+--- diskann_r64_sv75 (~0.992) ---
+[11:35:13]   Index isolation: only idx_diskann_r64 visible to planner
+[11:35:13]   Backend PID: 1142587
+[11:35:14]   Warmup complete (200 queries)
+[11:35:14]   Starting perf record: cpu-clock @ 999Hz for 30s
+[11:35:46]   5027 queries, 167.6 QPS, mean lat: 5.57ms, p99: 7.82ms
+[11:35:48]   Category breakdown (total=27865865838):
+[11:35:48]     EXTENSION:  20,767,767,747 ( 74.5%)  ← actionable
+[11:35:48]     CORE:       5,904,904,899 ( 21.2%)
+[11:35:48]     PG:         1,010,010,009 (  3.6%)
+[11:35:48]     OTHER:      183,183,183 (  0.7%)
+[11:35:48]   Top EXTENSION subcategories:
+[11:35:48]     search_buffer_prefetch: 7,970,970,963 (28.6%)
+[11:35:48]     search_next_results: 5,165,165,160 (18.5%)
+[11:35:48]     search_buffer_read_data: 3,795,795,792 (13.6%)
+[11:35:48]     search_get_neighbors_logic: 1,792,792,791 (6.4%)
+[11:35:48]     search_buffer_release: 907,907,907 (3.3%)
+[11:35:48]     search_buffer_read_neighbors: 288,288,288 (1.0%)
+[11:35:48]     search_buffer_lwlock: 216,216,216 (0.8%)
+[11:35:48]     search_neighbor_list_realloc: 203,203,203 (0.7%)
+[11:35:48]     search_ffi_sigsetjmp: 146,146,146 (0.5%)
+[11:35:48]     search_ffi_thread_check: 108,108,108 (0.4%)
+[11:35:48] 
+--- diskann_r64_sv200 (~0.997) ---
+[11:35:48]   Index isolation: only idx_diskann_r64 visible to planner
+[11:35:48]   Backend PID: 1142629
+[11:35:51]   Warmup complete (200 queries)
+[11:35:51]   Starting perf record: cpu-clock @ 999Hz for 30s
+[11:36:22]   2063 queries, 68.7 QPS, mean lat: 14.13ms, p99: 21.04ms
+[11:36:25]   Category breakdown (total=28843843815):
+[11:36:25]     EXTENSION:  18,825,825,807 ( 65.3%)  ← actionable
+[11:36:25]     CORE:       9,472,472,463 ( 32.8%)
+[11:36:25]     PG:         458,458,458 (  1.6%)
+[11:36:25]     OTHER:      87,087,087 (  0.3%)
+[11:36:25]   Top EXTENSION subcategories:
+[11:36:25]     search_buffer_prefetch: 7,477,477,470 (25.9%)
+[11:36:25]     search_next_results: 4,447,447,443 (15.4%)
+[11:36:25]     search_buffer_read_data: 3,370,370,367 (11.7%)
+[11:36:25]     search_get_neighbors_logic: 1,737,737,736 (6.0%)
+[11:36:25]     search_buffer_release: 879,879,879 (3.1%)
+[11:36:25]     search_buffer_read_neighbors: 220,220,220 (0.8%)
+[11:36:25]     search_buffer_lwlock: 184,184,184 (0.6%)
+[11:36:25]     search_neighbor_list_realloc: 169,169,169 (0.6%)
+[11:36:25]     search_ffi_sigsetjmp: 145,145,145 (0.5%)
+[11:36:25]     search_ffi_thread_check: 70,070,070 (0.2%)
+[11:36:25] 
+--- hnsw_m32_ef200 (~0.997) ---
+[11:36:25]   Index isolation: only idx_hnsw_m32 visible to planner
+[11:36:25]   Backend PID: 1142741
+[11:36:27]   Warmup complete (200 queries)
+[11:36:27]   Starting perf record: cpu-clock @ 999Hz for 30s
+[11:36:58]   3819 queries, 127.3 QPS, mean lat: 7.46ms, p99: 10.59ms
+[11:37:00]   Category breakdown (total=28333333305):
+[11:37:00]     EXTENSION:         0 (  0.0%)  ← actionable
+[11:37:00]     CORE:              0 (  0.0%)
+[11:37:00]     PG:         28,199,199,171 ( 99.5%)
+[11:37:00]     OTHER:      134,134,134 (  0.5%)
+[11:37:00]   Top EXTENSION subcategories:
+[11:37:00] 
+Phase 2 saved to results_perf_round3v2/phase2_cpu_decomposition.json
+[11:37:00] ========================================================================
+[11:37:00] PHASE 3: Per-Node Buffer Accounting
+[11:37:00] ========================================================================
+[11:37:00] 
+--- diskann_r32_sv150 (~0.992) ---
+[11:37:00]   Index isolation: only idx_diskann_r32 visible to planner
+[11:37:02]     100/500 done...
+[11:37:03]     200/500 done...
+[11:37:04]     300/500 done...
+[11:37:05]     400/500 done...
+[11:37:06]     500/500 done...
+[11:37:06]   Recall: 0.9918
+[11:37:06]   Index used: {'idx_diskann_r32': 500}
+[11:37:06]   Total buffers/query: 4037 (index: 4037 [100%], reorder: 4037 [100%])
+[11:37:06]   Exec time: 5.35ms (index: 5.32ms, planning: 0.03ms)
+[11:37:06] 
+--- diskann_r32_sv400 (~0.997) ---
+[11:37:06]   Index isolation: only idx_diskann_r32 visible to planner
+[11:37:10]     100/500 done...
+[11:37:13]     200/500 done...
+[11:37:16]     300/500 done...
+[11:37:19]     400/500 done...
+[11:37:22]     500/500 done...
+[11:37:22]   Recall: 0.9960
+[11:37:22]   Index used: {'idx_diskann_r32': 500}
+[11:37:22]   Total buffers/query: 9105 (index: 9105 [100%], reorder: 9105 [100%])
+[11:37:22]   Exec time: 14.64ms (index: 14.61ms, planning: 0.03ms)
+[11:37:22] 
+--- diskann_r64_sv75 (~0.992) ---
+[11:37:22]   Index isolation: only idx_diskann_r64 visible to planner
+[11:37:23]     100/500 done...
+[11:37:24]     200/500 done...
+[11:37:25]     300/500 done...
+[11:37:26]     400/500 done...
+[11:37:28]     500/500 done...
+[11:37:28]   Recall: 0.9950
+[11:37:28]   Index used: {'idx_diskann_r64': 500}
+[11:37:28]   Total buffers/query: 4055 (index: 4055 [100%], reorder: 4055 [100%])
+[11:37:28]   Exec time: 5.26ms (index: 5.24ms, planning: 0.03ms)
+[11:37:28] 
+--- diskann_r64_sv200 (~0.997) ---
+[11:37:28]   Index isolation: only idx_diskann_r64 visible to planner
+[11:37:31]     100/500 done...
+[11:37:34]     200/500 done...
+[11:37:37]     300/500 done...
+[11:37:39]     400/500 done...
+[11:37:42]     500/500 done...
+[11:37:42]   Recall: 0.9986
+[11:37:42]   Index used: {'idx_diskann_r64': 500}
+[11:37:42]   Total buffers/query: 8603 (index: 8603 [100%], reorder: 8603 [100%])
+[11:37:42]   Exec time: 13.69ms (index: 13.67ms, planning: 0.03ms)
+[11:37:42] 
+--- hnsw_m32_ef200 (~0.997) ---
+[11:37:42]   Index isolation: only idx_hnsw_m32 visible to planner
+[11:37:44]     100/500 done...
+[11:37:46]     200/500 done...
+[11:37:47]     300/500 done...
+[11:37:49]     400/500 done...
+[11:37:50]     500/500 done...
+[11:37:50]   Recall: 0.9984
+[11:37:50]   Index used: {'idx_hnsw_m32': 500}
+[11:37:50]   Total buffers/query: 7067 (index: 7067 [100%], reorder: 7067 [100%])
+[11:37:50]   Exec time: 7.18ms (index: 7.17ms, planning: 0.03ms)
+[11:37:50] 
+Phase 3 saved to results_perf_round3v2/phase3_buffer_accounting.json
+[11:37:50] ========================================================================
+[11:37:50] PHASE 4: K-Variation Experiment (Per-Scan Fixed Cost)
+[11:37:50] ========================================================================
+[11:37:50] 
+--- diskann_r64_sv200 K-variation ---
+[11:37:50]   Index isolation: only idx_diskann_r64 visible to planner
+[11:37:56]   K= 1: lat=12.66ms, buf=8228 (idx=8228, reorder=0), recall=1.000, per-result: 12.658ms
+[11:38:01]   K= 5: lat=13.03ms, buf=8392 (idx=8392, reorder=0), recall=0.999, per-result: 2.606ms
+[11:38:07]   K=10: lat=13.62ms, buf=8598 (idx=8598, reorder=0), recall=0.998, per-result: 1.362ms
+[11:38:13]   K=25: lat=15.09ms, buf=9208 (idx=9208, reorder=0), recall=0.998, per-result: 0.603ms
+[11:38:20]   K=50: lat=17.70ms, buf=10219 (idx=10219, reorder=0), recall=0.997, per-result: 0.354ms
+[11:38:20]   Linear fit: latency = 12.55ms + 0.103ms × K
+[11:38:20]   Linear fit: buffers = 8190 + 40.6 × K
+[11:38:20]   Estimated fixed cost: 12.55ms (92% of K=10)
+[11:38:20] 
+--- diskann_r32_sv400 K-variation ---
+[11:38:20]   Index isolation: only idx_diskann_r32 visible to planner
+[11:38:26]   K= 1: lat=14.04ms, buf=8854 (idx=8854, reorder=0), recall=0.980, per-result: 14.041ms
+[11:38:32]   K= 5: lat=14.22ms, buf=8959 (idx=8959, reorder=0), recall=0.989, per-result: 2.844ms
+[11:38:38]   K=10: lat=14.68ms, buf=9092 (idx=9092, reorder=0), recall=0.993, per-result: 1.468ms
+[11:38:44]   K=25: lat=15.62ms, buf=9483 (idx=9483, reorder=0), recall=0.994, per-result: 0.625ms
+[11:38:51]   K=50: lat=16.96ms, buf=10131 (idx=10131, reorder=0), recall=0.994, per-result: 0.339ms
+[11:38:51]   Linear fit: latency = 14.01ms + 0.060ms × K
+[11:38:51]   Linear fit: buffers = 8829 + 26.1 × K
+[11:38:51]   Estimated fixed cost: 14.01ms (95% of K=10)
+[11:38:51] 
+Phase 4 saved to results_perf_round3v2/phase4_k_variation.json
+[11:38:51] ========================================================================
+[11:38:51] PHASE 5: Extension Function Hotspots (pg_diskann.so)
+[11:38:51] ========================================================================
+[11:38:51] 
+--- diskann_r32_sv150 ---
+[11:38:51]   Top pg_diskann.so functions (self time):
+[11:38:51]      17.2% ( 4798 samples) - <diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::d...
+[11:38:51]       8.4% ( 2344 samples) - <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataPro...
+[11:38:51]       6.0% ( 1667 samples) - <NeighborPriorityQueue<u32>>::insert
+[11:38:51]       1.6% (  433 samples) - <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>
+[11:38:51]       1.4% (  395 samples) - <hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert
+[11:38:51]       1.4% (  391 samples) - <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::...
+[11:38:51]       0.9% (  259 samples) - <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_...
+[11:38:51]       0.8% (  208 samples) - <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_...
+[11:38:51]       0.5% (  137 samples) - <core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>...
+[11:38:51]       0.4% (  123 samples) - <u32 as diskann_vector::contains::ContainsSimd>::contains_simd
+[11:38:51]       0.4% (  107 samples) - pgrx_pg_sys::submodules::thread_check::check_active_thread
+[11:38:51]       0.2% (   64 samples) - <pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>:...
+[11:38:51]       0.2% (   59 samples) - <pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop
+[11:38:51]       0.2% (   58 samples) - call_with_sigsetjmp<..>>
+[11:38:51]       0.2% (   46 samples) - <pg_diskann::storage::provider::PgNeighborAccessorPgIndexStore<f32>, NoQuanti...
+[11:38:52]   DSO breakdown:
+[11:38:52]      46.8% - postgres
+[11:38:52]      41.5% - pg_diskann.so
+[11:38:52]      10.5% - libc.so.6
+[11:38:52]       0.8% - [kernel.kallsyms]
+[11:38:52]       0.2% - ld-linux-x86-64.so.2
+[11:38:52]       0.1% - vector.so
+[11:38:52]       0.0% - [vdso]
+[11:38:52] 
+--- diskann_r32_sv400 ---
+[11:38:52]   Top pg_diskann.so functions (self time):
+[11:38:52]      14.5% ( 4179 samples) - <diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::d...
+[11:38:52]      10.2% ( 2945 samples) - <NeighborPriorityQueue<u32>>::insert
+[11:38:52]       6.7% ( 1936 samples) - <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataPro...
+[11:38:52]       1.4% (  395 samples) - <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>
+[11:38:52]       1.3% (  365 samples) - <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::...
+[11:38:52]       1.1% (  328 samples) - <hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert
+[11:38:52]       0.8% (  233 samples) - <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_...
+[11:38:52]       0.6% (  164 samples) - <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_...
+[11:38:52]       0.4% (  104 samples) - <core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>...
+[11:38:52]       0.4% (  104 samples) - pgrx_pg_sys::submodules::thread_check::check_active_thread
+[11:38:52]       0.3% (   91 samples) - <u32 as diskann_vector::contains::ContainsSimd>::contains_simd
+[11:38:52]       0.2% (   62 samples) - cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi...
+[11:38:52]       0.2% (   48 samples) - <pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop
+[11:38:52]       0.2% (   48 samples) - call_with_sigsetjmp<..>>
+[11:38:52]       0.2% (   46 samples) - <pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>:...
+[11:38:52]   DSO breakdown:
+[11:38:52]      40.4% - postgres
+[11:38:52]      39.6% - pg_diskann.so
+[11:38:52]      18.8% - libc.so.6
+[11:38:52]       1.0% - [kernel.kallsyms]
+[11:38:52]       0.1% - ld-linux-x86-64.so.2
+[11:38:52]       0.1% - vector.so
+[11:38:52]       0.0% - [vdso]
+[11:38:52]       0.0% - libm.so.6
+[11:38:52] 
+--- diskann_r64_sv75 ---
+[11:38:53]   Top pg_diskann.so functions (self time):
+[11:38:53]      18.4% ( 5125 samples) - <diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::d...
+[11:38:53]       8.0% ( 2224 samples) - <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataPro...
+[11:38:53]       5.9% ( 1653 samples) - <NeighborPriorityQueue<u32>>::insert
+[11:38:53]       1.5% (  418 samples) - <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>
+[11:38:53]       1.2% (  322 samples) - <hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert
+[11:38:53]       1.1% (  294 samples) - <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::...
+[11:38:53]       1.0% (  269 samples) - <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_...
+[11:38:53]       0.8% (  216 samples) - <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_...
+[11:38:53]       0.5% (  132 samples) - pgrx_pg_sys::submodules::thread_check::check_active_thread
+[11:38:53]       0.4% (  121 samples) - <u32 as diskann_vector::contains::ContainsSimd>::contains_simd
+[11:38:53]       0.4% (  120 samples) - <core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>...
+[11:38:53]       0.2% (   60 samples) - <pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>:...
+[11:38:53]       0.2% (   59 samples) - <pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop
+[11:38:53]       0.2% (   57 samples) - call_with_sigsetjmp<..>>
+[11:38:53]       0.2% (   51 samples) - __tls_get_addr@plt
+[11:38:53]   DSO breakdown:
+[11:38:53]      46.9% - postgres
+[11:38:53]      41.5% - pg_diskann.so
+[11:38:53]      10.8% - libc.so.6
+[11:38:53]       0.5% - [kernel.kallsyms]
+[11:38:53]       0.2% - ld-linux-x86-64.so.2
+[11:38:53]       0.1% - vector.so
+[11:38:53]       0.0% - libm.so.6
+[11:38:53]       0.0% - [vdso]
+[11:38:53] 
+--- diskann_r64_sv200 ---
+[11:38:53]   Top pg_diskann.so functions (self time):
+[11:38:53]      15.3% ( 4423 samples) - <diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::d...
+[11:38:53]      10.1% ( 2896 samples) - <NeighborPriorityQueue<u32>>::insert
+[11:38:53]       6.5% ( 1871 samples) - <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataPro...
+[11:38:53]       1.4% (  407 samples) - <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>
+[11:38:53]       1.1% (  329 samples) - <hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert
+[11:38:53]       1.0% (  299 samples) - <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::...
+[11:38:53]       0.7% (  200 samples) - <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_...
+[11:38:53]       0.6% (  173 samples) - <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_...
+[11:38:53]       0.5% (  135 samples) - <u32 as diskann_vector::contains::ContainsSimd>::contains_simd
+[11:38:53]       0.4% (  125 samples) - <core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>...
+[11:38:53]       0.3% (  100 samples) - pgrx_pg_sys::submodules::thread_check::check_active_thread
+[11:38:53]       0.2% (   62 samples) - <pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop
+[11:38:53]       0.2% (   50 samples) - cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi...
+[11:38:53]       0.2% (   45 samples) - <pg_diskann::storage::provider::PgNeighborAccessorPgIndexStore<f32>, NoQuanti...
+[11:38:53]       0.2% (   45 samples) - <pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>:...
+[11:38:54]   DSO breakdown:
+[11:38:54]      40.2% - postgres
+[11:38:54]      40.0% - pg_diskann.so
+[11:38:54]      18.8% - libc.so.6
+[11:38:54]       0.8% - [kernel.kallsyms]
+[11:38:54]       0.2% - ld-linux-x86-64.so.2
+[11:38:54]       0.1% - vector.so
+[11:38:54]       0.0% - [vdso]
+[11:38:54]       0.0% - libm.so.6
+[11:38:54] 
+Phase 5 saved to results_perf_round3v2/phase5_extension_hotspots.json
+[11:38:54]   All indexes restored (indisvalid=true)
+[11:38:54] ========================================================================
+[11:38:54] Generating Round 3 Report
+[11:38:54] ========================================================================
+[11:38:54] Report: results_perf_round3v2/round3_report.md
+[11:38:54] 
+========================================================================
+[11:38:54] Round 3v2 complete!
+[11:38:54] ========================================================================

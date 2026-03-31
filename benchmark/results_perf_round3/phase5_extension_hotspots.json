@@ -1,0 +1,161 @@
+{
+  "diskann_r32_sv150": {
+    "report_file": "results_perf_round3/perf_report_pg_diskann_diskann_r32_sv150.txt",
+    "top_functions": [],
+    "dso_breakdown": [
+      {
+        "percent": 47.68,
+        "samples": 13296,
+        "dso": ""
+      },
+      {
+        "percent": 40.51,
+        "samples": 11296,
+        "dso": ""
+      },
+      {
+        "percent": 10.5,
+        "samples": 2927,
+        "dso": ""
+      },
+      {
+        "percent": 1.03,
+        "samples": 286,
+        "dso": ""
+      },
+      {
+        "percent": 0.1,
+        "samples": 29,
+        "dso": ""
+      },
+      {
+        "percent": 0.02,
+        "samples": 6,
+        "dso": ""
+      }
+    ]
+  },
+  "diskann_r32_sv400": {
+    "report_file": "results_perf_round3/perf_report_pg_diskann_diskann_r32_sv400.txt",
+    "top_functions": [],
+    "dso_breakdown": [
+      {
+        "percent": 41.36,
+        "samples": 11909,
+        "dso": ""
+      },
+      {
+        "percent": 39.35,
+        "samples": 11329,
+        "dso": ""
+      },
+      {
+        "percent": 18.06,
+        "samples": 5201,
+        "dso": ""
+      },
+      {
+        "percent": 1.05,
+        "samples": 301,
+        "dso": ""
+      },
+      {
+        "percent": 0.03,
+        "samples": 8,
+        "dso": ""
+      },
+      {
+        "percent": 0.01,
+        "samples": 2,
+        "dso": ""
+      },
+      {
+        "percent": 0.0,
+        "samples": 1,
+        "dso": ""
+      }
+    ]
+  },
+  "diskann_r64_sv75": {
+    "report_file": "results_perf_round3/perf_report_pg_diskann_diskann_r64_sv75.txt",
+    "top_functions": [],
+    "dso_breakdown": [
+      {
+        "percent": 49.68,
+        "samples": 13153,
+        "dso": ""
+      },
+      {
+        "percent": 39.48,
+        "samples": 10451,
+        "dso": ""
+      },
+      {
+        "percent": 9.64,
+        "samples": 2553,
+        "dso": ""
+      },
+      {
+        "percent": 0.69,
+        "samples": 182,
+        "dso": ""
+      },
+      {
+        "percent": 0.23,
+        "samples": 62,
+        "dso": ""
+      },
+      {
+        "percent": 0.04,
+        "samples": 10,
+        "dso": ""
+      },
+      {
+        "percent": 0.03,
+        "samples": 7,
+        "dso": ""
+      }
+    ]
+  },
+  "diskann_r64_sv200": {
+    "report_file": "results_perf_round3/perf_report_pg_diskann_diskann_r64_sv200.txt",
+    "top_functions": [],
+    "dso_breakdown": [
+      {
+        "percent": 45.79,
+        "samples": 12952,
+        "dso": ""
+      },
+      {
+        "percent": 40.61,
+        "samples": 11487,
+        "dso": ""
+      },
+      {
+        "percent": 11.66,
+        "samples": 3298,
+        "dso": ""
+      },
+      {
+        "percent": 1.64,
+        "samples": 465,
+        "dso": ""
+      },
+      {
+        "percent": 0.11,
+        "samples": 30,
+        "dso": ""
+      },
+      {
+        "percent": 0.02,
+        "samples": 7,
+        "dso": ""
+      },
+      {
+        "percent": 0.01,
+        "samples": 2,
+        "dso": ""
+      }
+    ]
+  }
+}

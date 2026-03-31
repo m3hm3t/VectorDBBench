@@ -1,0 +1,905 @@
+{
+  "diskann_r32_sv150": {
+    "report_file": "results_perf_round3v2/perf_report_pg_diskann_diskann_r32_sv150.txt",
+    "top_functions": [
+      {
+        "percent": 17.24,
+        "samples": 4798,
+        "function": "<diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::distance::implementations::Specialize<768, diskann_vector::distance::implementations::Cosine>, diskann_wide::lifetime::Ref<[f32]>, diskann_wide::lifetime::Ref<[f32]>, f32>",
+        "simplified": "<diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::d..."
+      },
+      {
+        "percent": 8.42,
+        "samples": 2344,
+        "function": "<diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}",
+        "simplified": "<diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataPro..."
+      },
+      {
+        "percent": 5.99,
+        "samples": 1667,
+        "function": "<diskann::neighbor::queue::NeighborPriorityQueue<u32>>::insert",
+        "simplified": "<NeighborPriorityQueue<u32>>::insert"
+      },
+      {
+        "percent": 1.56,
+        "samples": 433,
+        "function": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>",
+        "simplified": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>"
+      },
+      {
+        "percent": 1.42,
+        "samples": 395,
+        "function": "<hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert",
+        "simplified": "<hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert"
+      },
+      {
+        "percent": 1.4,
+        "samples": 391,
+        "function": "<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors",
+        "simplified": "<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::..."
+      },
+      {
+        "percent": 0.93,
+        "samples": 259,
+        "function": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), std::hash::random::RandomState>::{closure#0}>",
+        "simplified": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_..."
+      },
+      {
+        "percent": 0.75,
+        "samples": 208,
+        "function": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), hashbrown::hasher::DefaultHashBuilder>::{closure#0}>",
+        "simplified": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_..."
+      },
+      {
+        "percent": 0.49,
+        "samples": 137,
+        "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+        "simplified": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>..."
+      },
+      {
+        "percent": 0.44,
+        "samples": 123,
+        "function": "<u32 as diskann_vector::contains::ContainsSimd>::contains_simd",
+        "simplified": "<u32 as diskann_vector::contains::ContainsSimd>::contains_simd"
+      },
+      {
+        "percent": 0.38,
+        "samples": 107,
+        "function": "pgrx_pg_sys::submodules::thread_check::check_active_thread",
+        "simplified": "pgrx_pg_sys::submodules::thread_check::check_active_thread"
+      },
+      {
+        "percent": 0.23,
+        "samples": 64,
+        "function": "<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer",
+        "simplified": "<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>:..."
+      },
+      {
+        "percent": 0.21,
+        "samples": 59,
+        "function": "<pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop",
+        "simplified": "<pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop"
+      },
+      {
+        "percent": 0.21,
+        "samples": 58,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<pgrx_pg_sys::include::pg17::PrefetchBufferResult, pgrx_pg_sys::include::pg17::PrefetchBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.17,
+        "samples": 46,
+        "function": "<pg_diskann::storage::provider::PgNeighborAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors",
+        "simplified": "<pg_diskann::storage::provider::PgNeighborAccessorPgIndexStore<f32>, NoQuanti..."
+      },
+      {
+        "percent": 0.15,
+        "samples": 43,
+        "function": "__tls_get_addr@plt",
+        "simplified": "__tls_get_addr@plt"
+      },
+      {
+        "percent": 0.15,
+        "samples": 42,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<pgrx_pg_sys::include::pg17::PrefetchBufferResult, pgrx_pg_sys::include::pg17::PrefetchBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.12,
+        "samples": 33,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::LockBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.1,
+        "samples": 27,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<i32, pgrx_pg_sys::include::pg17::ReadBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.09,
+        "samples": 24,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<bool, pgrx_pg_sys::include::pg17::IsTransactionState::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.08,
+        "samples": 23,
+        "function": "<hashbrown::raw::RawTableInner>::fallible_with_capacity::<alloc::alloc::Global>",
+        "simplified": "<hashbrown::raw::RawTableInner>::fallible_with_capacity::<alloc::alloc::Global>"
+      },
+      {
+        "percent": 0.08,
+        "samples": 23,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::UnlockReleaseBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.08,
+        "samples": 22,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<bool, pgrx_pg_sys::include::pg17::IsTransactionState::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.07,
+        "samples": 20,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::UnlockReleaseBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.06,
+        "samples": 16,
+        "function": "<alloc::raw_vec::RawVecInner>::finish_grow",
+        "simplified": "RawVecInner::finish_grow"
+      },
+      {
+        "percent": 0.06,
+        "samples": 16,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<i32, pgrx_pg_sys::include::pg17::ReadBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.05,
+        "samples": 14,
+        "function": "<alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<alloc::alloc::Global>",
+        "simplified": "<alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<alloc::all..."
+      },
+      {
+        "percent": 0.04,
+        "samples": 12,
+        "function": "<&mut pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors::{closure#0}",
+        "simplified": "<&mut pg_diskann::storage::provider::FullAccessorPgIndexStore<f32>, NoQuantiz..."
+      },
+      {
+        "percent": 0.04,
+        "samples": 12,
+        "function": "<alloc::raw_vec::RawVecInner>::finish_grow",
+        "simplified": "RawVecInner::finish_grow"
+      },
+      {
+        "percent": 0.04,
+        "samples": 11,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::LockBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      }
+    ],
+    "dso_breakdown": [
+      {
+        "percent": 46.82,
+        "samples": 13034,
+        "dso": "postgres"
+      },
+      {
+        "percent": 41.46,
+        "samples": 11541,
+        "dso": "pg_diskann.so"
+      },
+      {
+        "percent": 10.53,
+        "samples": 2930,
+        "dso": "libc.so.6"
+      },
+      {
+        "percent": 0.83,
+        "samples": 232,
+        "dso": "[kernel.kallsyms]"
+      },
+      {
+        "percent": 0.23,
+        "samples": 64,
+        "dso": "ld-linux-x86-64.so.2"
+      },
+      {
+        "percent": 0.11,
+        "samples": 31,
+        "dso": "vector.so"
+      },
+      {
+        "percent": 0.02,
+        "samples": 5,
+        "dso": "[vdso]"
+      }
+    ]
+  },
+  "diskann_r32_sv400": {
+    "report_file": "results_perf_round3v2/perf_report_pg_diskann_diskann_r32_sv400.txt",
+    "top_functions": [
+      {
+        "percent": 14.52,
+        "samples": 4179,
+        "function": "<diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::distance::implementations::Specialize<768, diskann_vector::distance::implementations::Cosine>, diskann_wide::lifetime::Ref<[f32]>, diskann_wide::lifetime::Ref<[f32]>, f32>",
+        "simplified": "<diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::d..."
+      },
+      {
+        "percent": 10.23,
+        "samples": 2945,
+        "function": "<diskann::neighbor::queue::NeighborPriorityQueue<u32>>::insert",
+        "simplified": "<NeighborPriorityQueue<u32>>::insert"
+      },
+      {
+        "percent": 6.73,
+        "samples": 1936,
+        "function": "<diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}",
+        "simplified": "<diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataPro..."
+      },
+      {
+        "percent": 1.37,
+        "samples": 395,
+        "function": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>",
+        "simplified": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>"
+      },
+      {
+        "percent": 1.27,
+        "samples": 365,
+        "function": "<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors",
+        "simplified": "<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::..."
+      },
+      {
+        "percent": 1.14,
+        "samples": 328,
+        "function": "<hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert",
+        "simplified": "<hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert"
+      },
+      {
+        "percent": 0.81,
+        "samples": 233,
+        "function": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), std::hash::random::RandomState>::{closure#0}>",
+        "simplified": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_..."
+      },
+      {
+        "percent": 0.57,
+        "samples": 164,
+        "function": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), hashbrown::hasher::DefaultHashBuilder>::{closure#0}>",
+        "simplified": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_..."
+      },
+      {
+        "percent": 0.36,
+        "samples": 104,
+        "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+        "simplified": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>..."
+      },
+      {
+        "percent": 0.36,
+        "samples": 104,
+        "function": "pgrx_pg_sys::submodules::thread_check::check_active_thread",
+        "simplified": "pgrx_pg_sys::submodules::thread_check::check_active_thread"
+      },
+      {
+        "percent": 0.32,
+        "samples": 91,
+        "function": "<u32 as diskann_vector::contains::ContainsSimd>::contains_simd",
+        "simplified": "<u32 as diskann_vector::contains::ContainsSimd>::contains_simd"
+      },
+      {
+        "percent": 0.22,
+        "samples": 62,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<pgrx_pg_sys::include::pg17::PrefetchBufferResult, pgrx_pg_sys::include::pg17::PrefetchBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.17,
+        "samples": 48,
+        "function": "<pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop",
+        "simplified": "<pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop"
+      },
+      {
+        "percent": 0.17,
+        "samples": 48,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<pgrx_pg_sys::include::pg17::PrefetchBufferResult, pgrx_pg_sys::include::pg17::PrefetchBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.16,
+        "samples": 46,
+        "function": "<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer",
+        "simplified": "<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>:..."
+      },
+      {
+        "percent": 0.11,
+        "samples": 32,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::LockBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.1,
+        "samples": 30,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<bool, pgrx_pg_sys::include::pg17::IsTransactionState::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.1,
+        "samples": 29,
+        "function": "<pg_diskann::storage::provider::PgNeighborAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors",
+        "simplified": "<pg_diskann::storage::provider::PgNeighborAccessorPgIndexStore<f32>, NoQuanti..."
+      },
+      {
+        "percent": 0.1,
+        "samples": 28,
+        "function": "__tls_get_addr@plt",
+        "simplified": "__tls_get_addr@plt"
+      },
+      {
+        "percent": 0.08,
+        "samples": 23,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::UnlockReleaseBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.08,
+        "samples": 23,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<i32, pgrx_pg_sys::include::pg17::ReadBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.07,
+        "samples": 21,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<i32, pgrx_pg_sys::include::pg17::ReadBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.07,
+        "samples": 19,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<bool, pgrx_pg_sys::include::pg17::IsTransactionState::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.06,
+        "samples": 18,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::UnlockReleaseBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.06,
+        "samples": 16,
+        "function": "<alloc::raw_vec::RawVec<u32>>::grow_one",
+        "simplified": "<alloc::raw_vec::RawVec<u32>>::grow_one"
+      },
+      {
+        "percent": 0.04,
+        "samples": 12,
+        "function": "<alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<alloc::alloc::Global>",
+        "simplified": "<alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<alloc::all..."
+      },
+      {
+        "percent": 0.04,
+        "samples": 11,
+        "function": "<hashbrown::raw::RawTableInner>::fallible_with_capacity::<alloc::alloc::Global>",
+        "simplified": "<hashbrown::raw::RawTableInner>::fallible_with_capacity::<alloc::alloc::Global>"
+      },
+      {
+        "percent": 0.03,
+        "samples": 10,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::LockBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.03,
+        "samples": 9,
+        "function": "<&mut pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors::{closure#0}",
+        "simplified": "<&mut pg_diskann::storage::provider::FullAccessorPgIndexStore<f32>, NoQuantiz..."
+      },
+      {
+        "percent": 0.03,
+        "samples": 9,
+        "function": "__rustc::__rust_dealloc",
+        "simplified": "__rustc::__rust_dealloc"
+      }
+    ],
+    "dso_breakdown": [
+      {
+        "percent": 40.4,
+        "samples": 11629,
+        "dso": "postgres"
+      },
+      {
+        "percent": 39.63,
+        "samples": 11407,
+        "dso": "pg_diskann.so"
+      },
+      {
+        "percent": 18.75,
+        "samples": 5396,
+        "dso": "libc.so.6"
+      },
+      {
+        "percent": 1.0,
+        "samples": 289,
+        "dso": "[kernel.kallsyms]"
+      },
+      {
+        "percent": 0.15,
+        "samples": 44,
+        "dso": "ld-linux-x86-64.so.2"
+      },
+      {
+        "percent": 0.05,
+        "samples": 13,
+        "dso": "vector.so"
+      },
+      {
+        "percent": 0.01,
+        "samples": 4,
+        "dso": "[vdso]"
+      },
+      {
+        "percent": 0.0,
+        "samples": 1,
+        "dso": "libm.so.6"
+      }
+    ]
+  },
+  "diskann_r64_sv75": {
+    "report_file": "results_perf_round3v2/perf_report_pg_diskann_diskann_r64_sv75.txt",
+    "top_functions": [
+      {
+        "percent": 18.41,
+        "samples": 5125,
+        "function": "<diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::distance::implementations::Specialize<768, diskann_vector::distance::implementations::Cosine>, diskann_wide::lifetime::Ref<[f32]>, diskann_wide::lifetime::Ref<[f32]>, f32>",
+        "simplified": "<diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::d..."
+      },
+      {
+        "percent": 7.99,
+        "samples": 2224,
+        "function": "<diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}",
+        "simplified": "<diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataPro..."
+      },
+      {
+        "percent": 5.94,
+        "samples": 1653,
+        "function": "<diskann::neighbor::queue::NeighborPriorityQueue<u32>>::insert",
+        "simplified": "<NeighborPriorityQueue<u32>>::insert"
+      },
+      {
+        "percent": 1.5,
+        "samples": 418,
+        "function": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>",
+        "simplified": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>"
+      },
+      {
+        "percent": 1.16,
+        "samples": 322,
+        "function": "<hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert",
+        "simplified": "<hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert"
+      },
+      {
+        "percent": 1.06,
+        "samples": 294,
+        "function": "<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors",
+        "simplified": "<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::..."
+      },
+      {
+        "percent": 0.97,
+        "samples": 269,
+        "function": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), std::hash::random::RandomState>::{closure#0}>",
+        "simplified": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_..."
+      },
+      {
+        "percent": 0.78,
+        "samples": 216,
+        "function": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), hashbrown::hasher::DefaultHashBuilder>::{closure#0}>",
+        "simplified": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_..."
+      },
+      {
+        "percent": 0.47,
+        "samples": 132,
+        "function": "pgrx_pg_sys::submodules::thread_check::check_active_thread",
+        "simplified": "pgrx_pg_sys::submodules::thread_check::check_active_thread"
+      },
+      {
+        "percent": 0.43,
+        "samples": 121,
+        "function": "<u32 as diskann_vector::contains::ContainsSimd>::contains_simd",
+        "simplified": "<u32 as diskann_vector::contains::ContainsSimd>::contains_simd"
+      },
+      {
+        "percent": 0.43,
+        "samples": 120,
+        "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+        "simplified": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>..."
+      },
+      {
+        "percent": 0.22,
+        "samples": 60,
+        "function": "<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer",
+        "simplified": "<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>:..."
+      },
+      {
+        "percent": 0.21,
+        "samples": 59,
+        "function": "<pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop",
+        "simplified": "<pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop"
+      },
+      {
+        "percent": 0.2,
+        "samples": 57,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<pgrx_pg_sys::include::pg17::PrefetchBufferResult, pgrx_pg_sys::include::pg17::PrefetchBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.18,
+        "samples": 51,
+        "function": "__tls_get_addr@plt",
+        "simplified": "__tls_get_addr@plt"
+      },
+      {
+        "percent": 0.17,
+        "samples": 48,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<pgrx_pg_sys::include::pg17::PrefetchBufferResult, pgrx_pg_sys::include::pg17::PrefetchBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.15,
+        "samples": 42,
+        "function": "<pg_diskann::storage::provider::PgNeighborAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors",
+        "simplified": "<pg_diskann::storage::provider::PgNeighborAccessorPgIndexStore<f32>, NoQuanti..."
+      },
+      {
+        "percent": 0.12,
+        "samples": 34,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<i32, pgrx_pg_sys::include::pg17::ReadBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.1,
+        "samples": 27,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<bool, pgrx_pg_sys::include::pg17::IsTransactionState::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.09,
+        "samples": 26,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<i32, pgrx_pg_sys::include::pg17::ReadBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.08,
+        "samples": 21,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::UnlockReleaseBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.07,
+        "samples": 20,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::UnlockReleaseBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.07,
+        "samples": 19,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::LockBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.06,
+        "samples": 16,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<bool, pgrx_pg_sys::include::pg17::IsTransactionState::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.05,
+        "samples": 15,
+        "function": "<hashbrown::raw::RawTableInner>::fallible_with_capacity::<alloc::alloc::Global>",
+        "simplified": "<hashbrown::raw::RawTableInner>::fallible_with_capacity::<alloc::alloc::Global>"
+      },
+      {
+        "percent": 0.05,
+        "samples": 13,
+        "function": "<alloc::raw_vec::RawVecInner>::finish_grow",
+        "simplified": "RawVecInner::finish_grow"
+      },
+      {
+        "percent": 0.04,
+        "samples": 11,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::LockBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.04,
+        "samples": 10,
+        "function": "<&mut pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors::{closure#0}",
+        "simplified": "<&mut pg_diskann::storage::provider::FullAccessorPgIndexStore<f32>, NoQuantiz..."
+      },
+      {
+        "percent": 0.04,
+        "samples": 10,
+        "function": "<alloc::raw_vec::RawVecInner>::finish_grow",
+        "simplified": "RawVecInner::finish_grow"
+      },
+      {
+        "percent": 0.03,
+        "samples": 8,
+        "function": "<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_ctid",
+        "simplified": "<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::..."
+      }
+    ],
+    "dso_breakdown": [
+      {
+        "percent": 46.9,
+        "samples": 13055,
+        "dso": "postgres"
+      },
+      {
+        "percent": 41.48,
+        "samples": 11547,
+        "dso": "pg_diskann.so"
+      },
+      {
+        "percent": 10.81,
+        "samples": 3008,
+        "dso": "libc.so.6"
+      },
+      {
+        "percent": 0.45,
+        "samples": 126,
+        "dso": "[kernel.kallsyms]"
+      },
+      {
+        "percent": 0.23,
+        "samples": 64,
+        "dso": "ld-linux-x86-64.so.2"
+      },
+      {
+        "percent": 0.12,
+        "samples": 33,
+        "dso": "vector.so"
+      },
+      {
+        "percent": 0.01,
+        "samples": 4,
+        "dso": "libm.so.6"
+      },
+      {
+        "percent": 0.0,
+        "samples": 1,
+        "dso": "[vdso]"
+      }
+    ]
+  },
+  "diskann_r64_sv200": {
+    "report_file": "results_perf_round3v2/perf_report_pg_diskann_diskann_r64_sv200.txt",
+    "top_functions": [
+      {
+        "percent": 15.35,
+        "samples": 4423,
+        "function": "<diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::distance::implementations::Specialize<768, diskann_vector::distance::implementations::Cosine>, diskann_wide::lifetime::Ref<[f32]>, diskann_wide::lifetime::Ref<[f32]>, f32>",
+        "simplified": "<diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::d..."
+      },
+      {
+        "percent": 10.05,
+        "samples": 2896,
+        "function": "<diskann::neighbor::queue::NeighborPriorityQueue<u32>>::insert",
+        "simplified": "<NeighborPriorityQueue<u32>>::insert"
+      },
+      {
+        "percent": 6.49,
+        "samples": 1871,
+        "function": "<diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}",
+        "simplified": "<diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataPro..."
+      },
+      {
+        "percent": 1.41,
+        "samples": 407,
+        "function": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>",
+        "simplified": "<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>"
+      },
+      {
+        "percent": 1.14,
+        "samples": 329,
+        "function": "<hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert",
+        "simplified": "<hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert"
+      },
+      {
+        "percent": 1.04,
+        "samples": 299,
+        "function": "<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors",
+        "simplified": "<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::..."
+      },
+      {
+        "percent": 0.69,
+        "samples": 200,
+        "function": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), std::hash::random::RandomState>::{closure#0}>",
+        "simplified": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_..."
+      },
+      {
+        "percent": 0.6,
+        "samples": 173,
+        "function": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), hashbrown::hasher::DefaultHashBuilder>::{closure#0}>",
+        "simplified": "<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_..."
+      },
+      {
+        "percent": 0.47,
+        "samples": 135,
+        "function": "<u32 as diskann_vector::contains::ContainsSimd>::contains_simd",
+        "simplified": "<u32 as diskann_vector::contains::ContainsSimd>::contains_simd"
+      },
+      {
+        "percent": 0.43,
+        "samples": 125,
+        "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+        "simplified": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>..."
+      },
+      {
+        "percent": 0.35,
+        "samples": 100,
+        "function": "pgrx_pg_sys::submodules::thread_check::check_active_thread",
+        "simplified": "pgrx_pg_sys::submodules::thread_check::check_active_thread"
+      },
+      {
+        "percent": 0.22,
+        "samples": 62,
+        "function": "<pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop",
+        "simplified": "<pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop"
+      },
+      {
+        "percent": 0.17,
+        "samples": 50,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<pgrx_pg_sys::include::pg17::PrefetchBufferResult, pgrx_pg_sys::include::pg17::PrefetchBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.16,
+        "samples": 45,
+        "function": "<pg_diskann::storage::provider::PgNeighborAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors",
+        "simplified": "<pg_diskann::storage::provider::PgNeighborAccessorPgIndexStore<f32>, NoQuanti..."
+      },
+      {
+        "percent": 0.16,
+        "samples": 45,
+        "function": "<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer",
+        "simplified": "<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>:..."
+      },
+      {
+        "percent": 0.12,
+        "samples": 35,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<pgrx_pg_sys::include::pg17::PrefetchBufferResult, pgrx_pg_sys::include::pg17::PrefetchBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.12,
+        "samples": 34,
+        "function": "__tls_get_addr@plt",
+        "simplified": "__tls_get_addr@plt"
+      },
+      {
+        "percent": 0.11,
+        "samples": 31,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<bool, pgrx_pg_sys::include::pg17::IsTransactionState::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.1,
+        "samples": 30,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::UnlockReleaseBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.1,
+        "samples": 29,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::LockBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.09,
+        "samples": 25,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<i32, pgrx_pg_sys::include::pg17::ReadBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "call_with_sigsetjmp<..>>"
+      },
+      {
+        "percent": 0.07,
+        "samples": 20,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<i32, pgrx_pg_sys::include::pg17::ReadBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.06,
+        "samples": 18,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<bool, pgrx_pg_sys::include::pg17::IsTransactionState::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.06,
+        "samples": 17,
+        "function": "<hashbrown::raw::RawTableInner>::fallible_with_capacity::<alloc::alloc::Global>",
+        "simplified": "<hashbrown::raw::RawTableInner>::fallible_with_capacity::<alloc::alloc::Global>"
+      },
+      {
+        "percent": 0.04,
+        "samples": 11,
+        "function": "__rustc::__rdl_realloc",
+        "simplified": "__rustc::__rdl_realloc"
+      },
+      {
+        "percent": 0.03,
+        "samples": 10,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::LockBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.03,
+        "samples": 9,
+        "function": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::UnlockReleaseBuffer::{closure#0}>::{closure#0}>",
+        "simplified": "cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pg_guard_ffi..."
+      },
+      {
+        "percent": 0.03,
+        "samples": 8,
+        "function": "<&mut pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors::{closure#0}",
+        "simplified": "<&mut pg_diskann::storage::provider::FullAccessorPgIndexStore<f32>, NoQuantiz..."
+      },
+      {
+        "percent": 0.02,
+        "samples": 7,
+        "function": "<alloc::raw_vec::RawVec<u32>>::grow_one",
+        "simplified": "<alloc::raw_vec::RawVec<u32>>::grow_one"
+      },
+      {
+        "percent": 0.02,
+        "samples": 7,
+        "function": "__rustc::__rust_alloc",
+        "simplified": "__rustc::__rust_alloc"
+      }
+    ],
+    "dso_breakdown": [
+      {
+        "percent": 40.19,
+        "samples": 11580,
+        "dso": "postgres"
+      },
+      {
+        "percent": 39.95,
+        "samples": 11511,
+        "dso": "pg_diskann.so"
+      },
+      {
+        "percent": 18.79,
+        "samples": 5413,
+        "dso": "libc.so.6"
+      },
+      {
+        "percent": 0.84,
+        "samples": 243,
+        "dso": "[kernel.kallsyms]"
+      },
+      {
+        "percent": 0.16,
+        "samples": 45,
+        "dso": "ld-linux-x86-64.so.2"
+      },
+      {
+        "percent": 0.06,
+        "samples": 18,
+        "dso": "vector.so"
+      },
+      {
+        "percent": 0.01,
+        "samples": 4,
+        "dso": "[vdso]"
+      },
+      {
+        "percent": 0.0,
+        "samples": 1,
+        "dso": "libm.so.6"
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "hnsw_m32_sv100": {
+    "index": "hnsw_m32",
+    "search_param": 100,
+    "band": "band_0.992",
+    "query_count": 1000,
+    "elapsed_s": 4.047161817550659,
+    "qps": 247.0867351197733,
+    "total_samples": 687,
+    "active_samples": 687,
+    "idle_samples": 0,
+    "wait_events": {
+      "Client:ClientRead": 31
+    }
+  },
+  "diskann_r32_sv150": {
+    "index": "diskann_r32",
+    "search_param": 150,
+    "band": "band_0.992",
+    "query_count": 1000,
+    "elapsed_s": 5.340953588485718,
+    "qps": 187.23248263303535,
+    "total_samples": 1011,
+    "active_samples": 1011,
+    "idle_samples": 0,
+    "wait_events": {
+      "Client:ClientRead": 40
+    }
+  },
+  "diskann_r64_sv75": {
+    "index": "diskann_r64",
+    "search_param": 75,
+    "band": "band_0.992",
+    "query_count": 1000,
+    "elapsed_s": 3.165262460708618,
+    "qps": 315.9295674255482,
+    "total_samples": 598,
+    "active_samples": 598,
+    "idle_samples": 0,
+    "wait_events": {
+      "Client:ClientRead": 36
+    }
+  },
+  "hnsw_m32_sv200": {
+    "index": "hnsw_m32",
+    "search_param": 200,
+    "band": "band_0.997",
+    "query_count": 1000,
+    "elapsed_s": 4.030613899230957,
+    "qps": 248.10116399161936,
+    "total_samples": 763,
+    "active_samples": 763,
+    "idle_samples": 0,
+    "wait_events": {
+      "Client:ClientRead": 40
+    }
+  },
+  "diskann_r32_sv400": {
+    "index": "diskann_r32",
+    "search_param": 400,
+    "band": "band_0.997",
+    "query_count": 1000,
+    "elapsed_s": 13.88071346282959,
+    "qps": 72.04240637038188,
+    "total_samples": 2637,
+    "active_samples": 2637,
+    "idle_samples": 0,
+    "wait_events": {
+      "Client:ClientRead": 62
+    }
+  },
+  "diskann_r64_sv200": {
+    "index": "diskann_r64",
+    "search_param": 200,
+    "band": "band_0.997",
+    "query_count": 1000,
+    "elapsed_s": 6.919046878814697,
+    "qps": 144.5285770590573,
+    "total_samples": 1311,
+    "active_samples": 1311,
+    "idle_samples": 0,
+    "wait_events": {
+      "Client:ClientRead": 32
+    }
+  }
+}

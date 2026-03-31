@@ -1,0 +1,35 @@
+{
+  "hnsw_m32_sv200": {
+    "index": "hnsw_m32",
+    "search_param": 200,
+    "band": "band_0.997",
+    "query_count": 7607,
+    "elapsed_s": 30.003625631332397,
+    "qps": 253.53602572804095,
+    "perf_data_file": "results_perf_round2/perf_pagefault_hnsw_m32_sv200.data",
+    "report_file": "results_perf_round2/perf_pagefault_report_hnsw_m32_sv200.txt",
+    "flamegraph_file": "results_perf_round2/flamegraph_pagefault_hnsw_m32_sv200.svg"
+  },
+  "diskann_r32_sv400": {
+    "index": "diskann_r32",
+    "search_param": 400,
+    "band": "band_0.997",
+    "query_count": 2144,
+    "elapsed_s": 30.00648808479309,
+    "qps": 71.45121394884436,
+    "perf_data_file": "results_perf_round2/perf_pagefault_diskann_r32_sv400.data",
+    "report_file": "results_perf_round2/perf_pagefault_report_diskann_r32_sv400.txt",
+    "flamegraph_file": "results_perf_round2/flamegraph_pagefault_diskann_r32_sv400.svg"
+  },
+  "diskann_r64_sv200": {
+    "index": "diskann_r64",
+    "search_param": 200,
+    "band": "band_0.997",
+    "query_count": 4371,
+    "elapsed_s": 30.00484824180603,
+    "qps": 145.67645751028482,
+    "perf_data_file": "results_perf_round2/perf_pagefault_diskann_r64_sv200.data",
+    "report_file": "results_perf_round2/perf_pagefault_report_diskann_r64_sv200.txt",
+    "flamegraph_file": "results_perf_round2/flamegraph_pagefault_diskann_r64_sv200.svg"
+  }
+}

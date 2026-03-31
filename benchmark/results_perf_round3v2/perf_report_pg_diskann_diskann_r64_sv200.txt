@@ -1,0 +1,310 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 28K of event 'cpu-clock'
+# Event count (approx.): 28843843815
+#
+# Overhead       Samples  Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  IPC   [IPC Coverage]
+# ........  ............  ......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................  ....................
+#
+    15.35%          4423  [.] <diskann_wide::arch::x86_64::v4::V4>::run_function_with_2::<diskann_vector::distance::implementations::Specialize<768, diskann_vector::distance::implementations::Cosine>, diskann_wide::lifetime::Ref<[f32]>, diskann_wide::lifetime::Ref<[f32]>, f32>                                                                                                                                                                                                                             -      -            
+            |
+            ---<pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+               pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+               pg_diskann::scan::amgettuple
+               index_getnext_tid
+               index_getnext_slot
+               IndexNextWithReorder
+               ExecScan
+               ExecLimit
+               standard_ExecutorRun
+               PortalRunSelect
+               PortalRun
+               exec_simple_query
+               PostgresMain
+               0x5b5feceddaa3
+               postmaster_child_launch
+               ServerLoop.isra.0
+               PostmasterMain
+               main
+               0x7ace3262a1ca
+               __libc_start_main
+               _start
+
+    10.05%          2896  [.] <diskann::neighbor::queue::NeighborPriorityQueue<u32>>::insert                                                                                                                                                                                                                                                                                                                                                                                                                      -      -            
+            |          
+             --10.01%--<diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+                       <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+                       pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+                       pg_diskann::scan::amgettuple
+                       index_getnext_tid
+                       index_getnext_slot
+                       IndexNextWithReorder
+                       ExecScan
+                       ExecLimit
+                       standard_ExecutorRun
+                       PortalRunSelect
+                       PortalRun
+                       exec_simple_query
+                       PostgresMain
+                       0x5b5feceddaa3
+                       postmaster_child_launch
+                       ServerLoop.isra.0
+                       PostmasterMain
+                       main
+                       0x7ace3262a1ca
+                       __libc_start_main
+                       _start
+
+     6.49%          1871  [.] <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}  -      -            
+            |
+            ---<pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+               pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+               pg_diskann::scan::amgettuple
+               index_getnext_tid
+               index_getnext_slot
+               IndexNextWithReorder
+               ExecScan
+               ExecLimit
+               standard_ExecutorRun
+               PortalRunSelect
+               PortalRun
+               exec_simple_query
+               PostgresMain
+               0x5b5feceddaa3
+               postmaster_child_launch
+               ServerLoop.isra.0
+               PostmasterMain
+               main
+               0x7ace3262a1ca
+               __libc_start_main
+               _start
+
+     1.41%           407  [.] <std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u32>                                                                                                                                                                                                                                                                                                                                                                                                       -      -            
+            |          
+            |--0.79%--<hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert
+            |          <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+            |          <pg_diskann::storage::provider::PgNeighborAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors
+            |          <&mut pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors::{closure#0}
+            |          <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+            |          <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |          pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+            |          pg_diskann::scan::amgettuple
+            |          index_getnext_tid
+            |          index_getnext_slot
+            |          IndexNextWithReorder
+            |          ExecScan
+            |          ExecLimit
+            |          standard_ExecutorRun
+            |          PortalRunSelect
+            |          PortalRun
+            |          exec_simple_query
+            |          PostgresMain
+            |          0x5b5feceddaa3
+            |          postmaster_child_launch
+            |          ServerLoop.isra.0
+            |          PostmasterMain
+            |          main
+            |          0x7ace3262a1ca
+            |          __libc_start_main
+            |          _start
+            |          
+             --0.56%--<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), std::hash::random::RandomState>::{closure#0}>
+                       <hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert
+                       <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+                       <pg_diskann::storage::provider::PgNeighborAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors
+                       <&mut pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors::{closure#0}
+                       <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+                       <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+                       pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+                       pg_diskann::scan::amgettuple
+                       index_getnext_tid
+                       index_getnext_slot
+                       IndexNextWithReorder
+                       ExecScan
+                       ExecLimit
+                       standard_ExecutorRun
+                       PortalRunSelect
+                       PortalRun
+                       exec_simple_query
+                       PostgresMain
+                       0x5b5feceddaa3
+                       postmaster_child_launch
+                       ServerLoop.isra.0
+                       PostmasterMain
+                       main
+                       0x7ace3262a1ca
+                       __libc_start_main
+                       _start
+
+     1.14%           329  [.] <hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert                                                                                                                                                                                                                                                                                                                                                                                                          -      -            
+            |          
+             --1.11%--<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+                       <pg_diskann::storage::provider::PgNeighborAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors
+                       <&mut pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors::{closure#0}
+                       <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+                       <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+                       pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+                       pg_diskann::scan::amgettuple
+                       index_getnext_tid
+                       index_getnext_slot
+                       IndexNextWithReorder
+                       ExecScan
+                       ExecLimit
+                       standard_ExecutorRun
+                       PortalRunSelect
+                       PortalRun
+                       exec_simple_query
+                       PostgresMain
+                       0x5b5feceddaa3
+                       postmaster_child_launch
+                       ServerLoop.isra.0
+                       PostmasterMain
+                       main
+                       0x7ace3262a1ca
+                       __libc_start_main
+                       _start
+
+     1.04%           299  [.] <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors                                                                                                                                                                                                                                                                                                                                                                -      -            
+            |          
+             --1.03%--<pg_diskann::storage::provider::PgNeighborAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors
+                       <&mut pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors::{closure#0}
+                       <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+                       <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+                       pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+                       pg_diskann::scan::amgettuple
+                       index_getnext_tid
+                       index_getnext_slot
+                       IndexNextWithReorder
+                       ExecScan
+                       ExecLimit
+                       standard_ExecutorRun
+                       PortalRunSelect
+                       PortalRun
+                       exec_simple_query
+                       PostgresMain
+                       0x5b5feceddaa3
+                       postmaster_child_launch
+                       ServerLoop.isra.0
+                       PostmasterMain
+                       main
+                       0x7ace3262a1ca
+                       __libc_start_main
+                       _start
+
+     0.69%           200  [.] <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), std::hash::random::RandomState>::{closure#0}>                                                                                                                                                                                                                                                                                                                                          -      -            
+            |          
+             --0.69%--<hashbrown::map::HashMap<u32, (), std::hash::random::RandomState>>::insert
+                       <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+                       <pg_diskann::storage::provider::PgNeighborAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors
+                       <&mut pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors::{closure#0}
+                       <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+                       <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+                       pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+                       pg_diskann::scan::amgettuple
+                       index_getnext_tid
+                       index_getnext_slot
+                       IndexNextWithReorder
+                       ExecScan
+                       ExecLimit
+                       standard_ExecutorRun
+                       PortalRunSelect
+                       PortalRun
+                       exec_simple_query
+                       PostgresMain
+                       0x5b5feceddaa3
+                       postmaster_child_launch
+                       ServerLoop.isra.0
+                       PostmasterMain
+                       main
+                       0x7ace3262a1ca
+                       __libc_start_main
+                       _start
+
+     0.60%           173  [.] <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), hashbrown::hasher::DefaultHashBuilder>::{closure#0}>                                                                                                                                                                                                                                                                                                                                   -      -            
+            |
+            ---<diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+               <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+               pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+               pg_diskann::scan::amgettuple
+               index_getnext_tid
+               index_getnext_slot
+               IndexNextWithReorder
+               ExecScan
+               ExecLimit
+               standard_ExecutorRun
+               PortalRunSelect
+               PortalRun
+               exec_simple_query
+               PostgresMain
+               0x5b5feceddaa3
+               postmaster_child_launch
+               ServerLoop.isra.0
+               PostmasterMain
+               main
+               0x7ace3262a1ca
+               __libc_start_main
+               _start
+
+     0.47%           135  [.] <u32 as diskann_vector::contains::ContainsSimd>::contains_simd                                                                                                                                                                                                                                                                                                                                                                                                                      -      -            
+     0.43%           125  [.] <core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write                                                                                                                                                                                                                                                                                                                                                                                                -      -            
+     0.35%           100  [.] pgrx_pg_sys::submodules::thread_check::check_active_thread                                                                                                                                                                                                                                                                                                                                                                                                                          -      -            
+     0.22%            62  [.] <pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop                                                                                                                                                                                                                                                                                                                                                                                                        -      -            
+     0.17%            50  [.] cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<pgrx_pg_sys::include::pg17::PrefetchBufferResult, pgrx_pg_sys::include::pg17::PrefetchBuffer::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                  -      -            
+     0.16%            45  [.] <pg_diskann::storage::provider::PgNeighborAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors                                                                                                                                                                                                                                                                          -      -            
+     0.16%            45  [.] <pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer                                                                                                                                                                                                                                                                                                                                                                                            -      -            
+     0.12%            35  [.] cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<pgrx_pg_sys::include::pg17::PrefetchBufferResult, pgrx_pg_sys::include::pg17::PrefetchBuffer::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                                       -      -            
+     0.12%            34  [.] __tls_get_addr@plt                                                                                                                                                                                                                                                                                                                                                                                                                                                                  -      -            
+     0.11%            31  [.] cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<bool, pgrx_pg_sys::include::pg17::IsTransactionState::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                                                                               -      -            
+     0.10%            30  [.] cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::UnlockReleaseBuffer::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                                                                                -      -            
+     0.10%            29  [.] cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::LockBuffer::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                                                                                         -      -            
+     0.09%            25  [.] cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<i32, pgrx_pg_sys::include::pg17::ReadBuffer::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                                                                                        -      -            
+     0.07%            20  [.] cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<i32, pgrx_pg_sys::include::pg17::ReadBuffer::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                                                                   -      -            
+     0.06%            18  [.] cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<bool, pgrx_pg_sys::include::pg17::IsTransactionState::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                                                          -      -            
+     0.06%            17  [.] <hashbrown::raw::RawTableInner>::fallible_with_capacity::<alloc::alloc::Global>                                                                                                                                                                                                                                                                                                                                                                                                     -      -            
+     0.04%            11  [.] __rustc::__rdl_realloc                                                                                                                                                                                                                                                                                                                                                                                                                                                              -      -            
+     0.03%            10  [.] cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::LockBuffer::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                                                                    -      -            
+     0.03%             9  [.] cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::UnlockReleaseBuffer::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                                                           -      -            
+     0.03%             8  [.] <&mut pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer> as diskann::provider::NeighborAccessor>::get_neighbors::{closure#0}                                                                                                                                                                                                                                                              -      -            
+     0.02%             7  [.] <alloc::raw_vec::RawVec<u32>>::grow_one                                                                                                                                                                                                                                                                                                                                                                                                                                             -      -            
+     0.02%             7  [.] __rustc::__rust_alloc                                                                                                                                                                                                                                                                                                                                                                                                                                                               -      -            
+     0.02%             6  [.] <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<alloc::alloc::Global>                                                                                                                                                                                                                                                                                                                                                                                            -      -            
+     0.02%             6  [.] <alloc::raw_vec::RawVecInner>::finish_grow                                                                                                                                                                                                                                                                                                                                                                                                                                          -      -            
+     0.02%             5  [.] __rustc::__rust_dealloc                                                                                                                                                                                                                                                                                                                                                                                                                                                             -      -            
+     0.01%             4  [.] __rustc::__rust_realloc                                                                                                                                                                                                                                                                                                                                                                                                                                                             -      -            
+     0.01%             3  [.] <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_ctid                                                                                                                                                                                                                                                                                                                                                                     -      -            
+     0.01%             2  [.] <alloc::raw_vec::RawVecInner>::finish_grow                                                                                                                                                                                                                                                                                                                                                                                                                                          -      -            
+     0.01%             2  [.] <diskann_providers::index::wrapped_async::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>> as pg_diskann::storage::ann_index::ANNIndex>::start_paged_search                                                                                                                                                                                                             -      -            
+     0.01%             2  [.] <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results                                                                                                                                                                              -      -            
+     0.01%             2  [.] <rand::rngs::thread::ThreadRng as core::default::Default>::default                                                                                                                                                                                                                                                                                                                                                                                                                  -      -            
+     0.01%             2  [.] <tokio::runtime::context::runtime::EnterRuntimeGuard as core::ops::drop::Drop>::drop                                                                                                                                                                                                                                                                                                                                                                                                -      -            
+     0.01%             2  [.] __rustc::__rdl_alloc                                                                                                                                                                                                                                                                                                                                                                                                                                                                -      -            
+     0.01%             2  [.] pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::filter_custom_scan::methods::filtered_vector_pathlist_hook::{closure#0}>, ()>                                                                                                                                                                                                                                                                                                  -      -            
+     0.01%             2  [.] std::thread::current::current                                                                                                                                                                                                                                                                                                                                                                                                                                                       -      -            
+     0.00%             1  [.] <&str as pgrx_pg_sys::cstr::AsPgCStr>::as_pg_cstr                                                                                                                                                                                                                                                                                                                                                                                                                                   -      -            
+     0.00%             1  [.] <alloc::sync::Arc<diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>>::drop_slow                                                                                                                                                                                                                                                                  -      -            
+     0.00%             1  [.] <alloc::sync::Arc<tokio::runtime::blocking::pool::Inner>>::drop_slow                                                                                                                                                                                                                                                                                                                                                                                                                -      -            
+     0.00%             1  [.] <diskann::graph::config::Config>::max_degree                                                                                                                                                                                                                                                                                                                                                                                                                                        -      -            
+     0.00%             1  [.] <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::filter_search_candidates::{closure#0}                                                                                                                                                                                                                                                        -      -            
+     0.00%             1  [.] <pg_diskann::pgvector::Vector>::from_datum                                                                                                                                                                                                                                                                                                                                                                                                                                          -      -            
+     0.00%             1  [.] <pg_diskann::storage::ann_index::ANNIndexBuilder>::build                                                                                                                                                                                                                                                                                                                                                                                                                            -      -            
+     0.00%             1  [.] <pg_diskann::storage::metadata::Metadata>::from::<pg_diskann::pgrx_extended::buffer::PgBuffer>                                                                                                                                                                                                                                                                                                                                                                                      -      -            
+     0.00%             1  [.] <str as core::fmt::Debug>::fmt                                                                                                                                                                                                                                                                                                                                                                                                                                                      -      -            
+     0.00%             1  [.] <tokio::runtime::park::CachedParkThread>::waker                                                                                                                                                                                                                                                                                                                                                                                                                                     -      -            
+     0.00%             1  [.] <tokio::task::coop::with_budget::ResetGuard as core::ops::drop::Drop>::drop                                                                                                                                                                                                                                                                                                                                                                                                         -      -            
+     0.00%             1  [.] __rustc::__rust_no_alloc_shim_is_unstable_v2                                                                                                                                                                                                                                                                                                                                                                                                                                        -      -            
+     0.00%             1  [.] cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<*mut core::ffi::c_void, pgrx_pg_sys::include::pg17::palloc0::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                                                                        -      -            
+     0.00%             1  [.] cee_scape::asm_based::call_with_sigsetjmp::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<*mut pgrx_pg_sys::include::pg17::String, pgrx_pg_sys::include::pg17::makeString::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                                                    -      -            
+     0.00%             1  [.] cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<(), pgrx_pg_sys::include::pg17::table_close::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                                                                   -      -            
+     0.00%             1  [.] cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust::<pgrx_pg_sys::submodules::ffi::pg_guard_ffi_boundary_impl<*mut pgrx_pg_sys::include::pg17::String, pgrx_pg_sys::include::pg17::makeString::{closure#0}>::{closure#0}>                                                                                                                                                                                                                                               -      -            
+     0.00%             1  [.] pg_diskann::amcostestimate                                                                                                                                                                                                                                                                                                                                                                                                                                                          -      -            
+     0.00%             1  [.] pg_diskann::scan::amrescan                                                                                                                                                                                                                                                                                                                                                                                                                                                          -      -            
+     0.00%             1  [.] pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amendscan::{closure#0}>, ()>                                                                                                                                                                                                                                                                                                                                             -      -            
+     0.00%             1  [.] tokio::runtime::scheduler::current_thread::shutdown2                                                                                                                                                                                                                                                                                                                                                                                                                                -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

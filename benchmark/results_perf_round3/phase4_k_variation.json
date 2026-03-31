@@ -1,0 +1,172 @@
+{
+  "diskann_r64_sv200": {
+    "k_results": {
+      "1": {
+        "k": 1,
+        "num_queries": 200,
+        "latency_mean_ms": 6.5693399999999995,
+        "latency_median_ms": 6.6899999999999995,
+        "latency_p99_ms": 8.293349999999998,
+        "latency_std_ms": 1.0008657874060836,
+        "buffer_mean": 4849.965,
+        "buffer_std": 778.008318576993,
+        "index_buffer_mean": 4849.965,
+        "reorder_buffer_mean": 0.0,
+        "recall": 0.97,
+        "latency_per_result_ms": 6.5693399999999995,
+        "buffer_per_result": 4849.965
+      },
+      "5": {
+        "k": 5,
+        "num_queries": 200,
+        "latency_mean_ms": 6.748795,
+        "latency_median_ms": 6.813000000000001,
+        "latency_p99_ms": 8.72237,
+        "latency_std_ms": 1.0232010178723434,
+        "buffer_mean": 4963.16,
+        "buffer_std": 791.2185945742175,
+        "index_buffer_mean": 4963.16,
+        "reorder_buffer_mean": 0.0,
+        "recall": 0.9840000000000001,
+        "latency_per_result_ms": 1.3497590000000002,
+        "buffer_per_result": 992.632
+      },
+      "10": {
+        "k": 10,
+        "num_queries": 200,
+        "latency_mean_ms": 6.99183,
+        "latency_median_ms": 7.0855,
+        "latency_p99_ms": 8.95477,
+        "latency_std_ms": 1.0646829392359023,
+        "buffer_mean": 5103.42,
+        "buffer_std": 808.2196753358581,
+        "index_buffer_mean": 5103.42,
+        "reorder_buffer_mean": 0.0,
+        "recall": 0.988,
+        "latency_per_result_ms": 0.699183,
+        "buffer_per_result": 510.342
+      },
+      "25": {
+        "k": 25,
+        "num_queries": 200,
+        "latency_mean_ms": 7.80598,
+        "latency_median_ms": 7.965999999999999,
+        "latency_p99_ms": 9.871469999999999,
+        "latency_std_ms": 1.1735404763364576,
+        "buffer_mean": 5515.38,
+        "buffer_std": 855.7876229532652,
+        "index_buffer_mean": 5515.38,
+        "reorder_buffer_mean": 0.0,
+        "recall": 0.987,
+        "latency_per_result_ms": 0.3122392,
+        "buffer_per_result": 220.61520000000002
+      },
+      "50": {
+        "k": 50,
+        "num_queries": 200,
+        "latency_mean_ms": 9.13543,
+        "latency_median_ms": 9.217,
+        "latency_p99_ms": 11.74016,
+        "latency_std_ms": 1.4112299582633583,
+        "buffer_mean": 6206.095,
+        "buffer_std": 935.8096633263625,
+        "index_buffer_mean": 6206.095,
+        "reorder_buffer_mean": 0.0,
+        "recall": 0.9869,
+        "latency_per_result_ms": 0.1827086,
+        "buffer_per_result": 124.12190000000001
+      }
+    },
+    "linear_fit": {
+      "latency_fixed_ms": 6.489632826686732,
+      "latency_marginal_ms_per_k": 0.05278253699523447,
+      "buffer_fixed": 4824.590475921745,
+      "buffer_marginal_per_k": 27.63810571858539
+    }
+  },
+  "diskann_r32_sv400": {
+    "k_results": {
+      "1": {
+        "k": 1,
+        "num_queries": 200,
+        "latency_mean_ms": 14.142624999999999,
+        "latency_median_ms": 14.2745,
+        "latency_p99_ms": 19.08467,
+        "latency_std_ms": 2.612517149106394,
+        "buffer_mean": 8853.995,
+        "buffer_std": 1407.7277488829295,
+        "index_buffer_mean": 8853.995,
+        "reorder_buffer_mean": 0.0,
+        "recall": 0.98,
+        "latency_per_result_ms": 14.142624999999999,
+        "buffer_per_result": 8853.995
+      },
+      "5": {
+        "k": 5,
+        "num_queries": 200,
+        "latency_mean_ms": 14.28598,
+        "latency_median_ms": 14.4245,
+        "latency_p99_ms": 19.268399999999996,
+        "latency_std_ms": 2.6027459537188795,
+        "buffer_mean": 8958.63,
+        "buffer_std": 1417.882739545129,
+        "index_buffer_mean": 8958.63,
+        "reorder_buffer_mean": 0.0,
+        "recall": 0.9890000000000001,
+        "latency_per_result_ms": 2.857196,
+        "buffer_per_result": 1791.7259999999999
+      },
+      "10": {
+        "k": 10,
+        "num_queries": 200,
+        "latency_mean_ms": 14.450529999999999,
+        "latency_median_ms": 14.608,
+        "latency_p99_ms": 19.266929999999995,
+        "latency_std_ms": 2.6159612743884417,
+        "buffer_mean": 9091.535,
+        "buffer_std": 1435.2832712656411,
+        "index_buffer_mean": 9091.535,
+        "reorder_buffer_mean": 0.0,
+        "recall": 0.9925,
+        "latency_per_result_ms": 1.445053,
+        "buffer_per_result": 909.1535
+      },
+      "25": {
+        "k": 25,
+        "num_queries": 200,
+        "latency_mean_ms": 15.50345,
+        "latency_median_ms": 15.697,
+        "latency_p99_ms": 21.032069999999997,
+        "latency_std_ms": 2.8736795746046564,
+        "buffer_mean": 9482.885,
+        "buffer_std": 1483.3201042846415,
+        "index_buffer_mean": 9482.885,
+        "reorder_buffer_mean": 0.0,
+        "recall": 0.9938000000000001,
+        "latency_per_result_ms": 0.6201380000000001,
+        "buffer_per_result": 379.3154
+      },
+      "50": {
+        "k": 50,
+        "num_queries": 200,
+        "latency_mean_ms": 16.873165,
+        "latency_median_ms": 17.094,
+        "latency_p99_ms": 22.554249999999996,
+        "latency_std_ms": 3.0962160111618506,
+        "buffer_mean": 10131.3,
+        "buffer_std": 1557.674555226476,
+        "index_buffer_mean": 10131.3,
+        "reorder_buffer_mean": 0.0,
+        "recall": 0.9936,
+        "latency_per_result_ms": 0.3374633,
+        "buffer_per_result": 202.62599999999998
+      }
+    },
+    "linear_fit": {
+      "latency_fixed_ms": 14.005030307875591,
+      "latency_marginal_ms_per_k": 0.05747910396287938,
+      "buffer_fixed": 8829.317052294957,
+      "buffer_marginal_per_k": 26.06329382994732
+    }
+  }
+}

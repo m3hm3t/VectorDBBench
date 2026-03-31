@@ -1,0 +1,244 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 5K of event 'page-faults'
+# Event count (approx.): 161943
+#
+# Overhead       Samples  Command   Shared Object     Symbol                                                                                                                                                 IPC   [IPC Coverage]
+# ........  ............  ........  ................  .....................................................................................................................................................  ....................
+#
+    44.22%          2220  postgres  libc.so.6         [.] 0x00000000001a16d2                                                                                                                                 -      -            
+            |
+            ---0x7ace327a16d2
+               realloc
+               <alloc::raw_vec::RawVecInner>::finish_grow
+               <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<alloc::alloc::Global>
+               <diskann::neighbor::queue::NeighborPriorityQueue<u32>>::insert
+               <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+               <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+               pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+               pg_diskann::scan::amgettuple
+               index_getnext_tid
+               index_getnext_slot
+               IndexNextWithReorder
+               ExecScan
+               ExecLimit
+               standard_ExecutorRun
+               PortalRunSelect
+               PortalRun
+               exec_simple_query
+               PostgresMain
+               0x5b5feceddaa3
+               postmaster_child_launch
+               ServerLoop.isra.0
+               PostmasterMain
+               main
+               0x7ace3262a1ca
+               __libc_start_main
+               _start
+
+    22.92%          1387  postgres  pg_diskann.so     [.] <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), hashbrown::hasher::DefaultHashBuilder>::{closure#0}>  -      -            
+            |
+            ---<hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), hashbrown::hasher::DefaultHashBuilder>::{closure#0}>
+               <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+               <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+               pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+               pg_diskann::scan::amgettuple
+               index_getnext_tid
+               index_getnext_slot
+               IndexNextWithReorder
+               ExecScan
+               ExecLimit
+               standard_ExecutorRun
+               PortalRunSelect
+               PortalRun
+               exec_simple_query
+               PostgresMain
+               0x5b5feceddaa3
+               postmaster_child_launch
+               ServerLoop.isra.0
+               PostmasterMain
+               main
+               0x7ace3262a1ca
+               __libc_start_main
+               _start
+
+    12.15%           660  postgres  libc.so.6         [.] 0x00000000001a1648                                                                                                                                 -      -            
+            |
+            ---0x7ace327a1648
+               <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+               <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+               pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+               pg_diskann::scan::amgettuple
+               index_getnext_tid
+               index_getnext_slot
+               IndexNextWithReorder
+               ExecScan
+               ExecLimit
+               standard_ExecutorRun
+               PortalRunSelect
+               PortalRun
+               exec_simple_query
+               PostgresMain
+               0x5b5feceddaa3
+               postmaster_child_launch
+               ServerLoop.isra.0
+               PostmasterMain
+               main
+               0x7ace3262a1ca
+               __libc_start_main
+               _start
+
+    10.29%           397  postgres  libc.so.6         [.] 0x00000000000ac51a                                                                                                                                 -      -            
+            |
+            ---0x7ace326ac51a
+               |          
+               |--5.23%--0x7ace326ad045
+               |          realloc
+               |          <alloc::raw_vec::RawVecInner>::finish_grow
+               |          <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<alloc::alloc::Global>
+               |          <diskann::neighbor::queue::NeighborPriorityQueue<u32>>::insert
+               |          <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+               |          <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+               |          pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+               |          pg_diskann::scan::amgettuple
+               |          index_getnext_tid
+               |          index_getnext_slot
+               |          IndexNextWithReorder
+               |          ExecScan
+               |          ExecLimit
+               |          standard_ExecutorRun
+               |          PortalRunSelect
+               |          PortalRun
+               |          exec_simple_query
+               |          PostgresMain
+               |          0x5b5feceddaa3
+               |          postmaster_child_launch
+               |          ServerLoop.isra.0
+               |          PostmasterMain
+               |          main
+               |          0x7ace3262a1ca
+               |          __libc_start_main
+               |          _start
+               |          
+                --5.06%--malloc
+                          |          
+                          |--4.11%--<hashbrown::raw::RawTableInner>::fallible_with_capacity::<allocator_api2::stable::alloc::global::Global>
+                          |          <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), hashbrown::hasher::DefaultHashBuilder>::{closure#0}>
+                          |          <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+                          |          <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+                          |          pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+                          |          pg_diskann::scan::amgettuple
+                          |          index_getnext_tid
+                          |          index_getnext_slot
+                          |          IndexNextWithReorder
+                          |          ExecScan
+                          |          ExecLimit
+                          |          standard_ExecutorRun
+                          |          PortalRunSelect
+                          |          PortalRun
+                          |          exec_simple_query
+                          |          PostgresMain
+                          |          0x5b5feceddaa3
+                          |          postmaster_child_launch
+                          |          ServerLoop.isra.0
+                          |          PostmasterMain
+                          |          main
+                          |          0x7ace3262a1ca
+                          |          __libc_start_main
+                          |          _start
+                          |          
+                           --0.95%--AllocSetAllocLarge
+                                     btbeginscan
+                                     index_beginscan_internal
+                                     index_beginscan
+                                     systable_beginscan_ordered
+                                     heap_fetch_toast_slice
+                                     toast_fetch_datum
+                                     detoast_attr
+                                     cosine_distance
+                                     ExecInterpExpr
+                                     ExecScan
+                                     ExecLimit
+                                     standard_ExecutorRun
+                                     PortalRunSelect
+                                     PortalRun
+                                     exec_simple_query
+                                     PostgresMain
+                                     0x5b5feceddaa3
+                                     postmaster_child_launch
+                                     ServerLoop.isra.0
+                                     PostmasterMain
+                                     main
+                                     0x7ace3262a1ca
+                                     __libc_start_main
+                                     _start
+
+     6.51%           198  postgres  libc.so.6         [.] 0x00000000000ac76d                                                                                                                                 -      -            
+            |
+            ---0x7ace326ac76d
+               0x7ace326ad045
+               realloc
+               <alloc::raw_vec::RawVecInner>::finish_grow
+               <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<alloc::alloc::Global>
+               <diskann::neighbor::queue::NeighborPriorityQueue<u32>>::insert
+               <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+               <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+               pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+               pg_diskann::scan::amgettuple
+               index_getnext_tid
+               index_getnext_slot
+               IndexNextWithReorder
+               ExecScan
+               ExecLimit
+               standard_ExecutorRun
+               PortalRunSelect
+               PortalRun
+               exec_simple_query
+               PostgresMain
+               0x5b5feceddaa3
+               postmaster_child_launch
+               ServerLoop.isra.0
+               PostmasterMain
+               main
+               0x7ace3262a1ca
+               __libc_start_main
+               _start
+
+     3.59%           390  postgres  libc.so.6         [.] 0x00000000001a1bfa                                                                                                                                 -      -            
+            |
+            ---0x7ace327a1bfa
+               <hashbrown::raw::RawTable<(u32, ())>>::reserve_rehash::<hashbrown::map::make_hasher<u32, (), hashbrown::hasher::DefaultHashBuilder>::{closure#0}>
+               <diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>>>::search_internal::<pg_diskann::storage::provider::FullAccessor<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, [f32], diskann::graph::search::record::NoopSearchRecord, diskann::neighbor::queue::NeighborPriorityQueue<u32>>::{closure#0}
+               <pg_diskann::storage::ann_index::ANNSearchState<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<f32>, pg_diskann::storage::provider::NoQuantizer>, pg_diskann::storage::common::FullPrecision> as pg_diskann::storage::ann_index::ANNPager>::next_results
+               pgrx_pg_sys::submodules::panic::run_guarded::<core::panic::unwind_safe::AssertUnwindSafe<pg_diskann::scan::amgettuple::{closure#0}>, bool>
+               pg_diskann::scan::amgettuple
+               index_getnext_tid
+               index_getnext_slot
+               IndexNextWithReorder
+               ExecScan
+               ExecLimit
+               standard_ExecutorRun
+               PortalRunSelect
+               PortalRun
+               exec_simple_query
+               PostgresMain
+               0x5b5feceddaa3
+               postmaster_child_launch
+               ServerLoop.isra.0
+               PostmasterMain
+               main
+               0x7ace3262a1ca
+               __libc_start_main
+               _start
+
+     0.20%            12  postgres  libc.so.6         [.] 0x00000000001a14af                                                                                                                                 -      -            
+     0.10%            20  postgres  postgres          [.] btbeginscan                                                                                                                                        -      -            
+     0.02%             5  postgres  libc.so.6         [.] 0x00000000001a1420                                                                                                                                 -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

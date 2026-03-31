@@ -1,0 +1,324 @@
+---
+- name: Set up the test environment
+  hosts: all
+  vars_prompt:
+    - name: git_username
+      prompt: "Enter your Azure DevOps (git) username (e.g., <git_username>@microsoft.com)"
+      private: false
+      default: "mehmetyilmaz"
+    - name: msrustup_pat
+      prompt: "Enter your Azure DevOps PAT for msdata (package: read, code: read)"
+      private: true
+    - name: sas_token
+      prompt: "Enter your Azure Storage SAS token for the postgresqlaisa/datasets container (press Enter to skip)"
+      private: true
+      default: ""
+    - name: pg_versions
+      prompt: "Enter the PostgreSQL versions to install (comma-separated)"
+      private: false
+      default: "17.7"
+    - name: pgenv_version
+      prompt: "Enter the pgenv version to install"
+      private: false
+      default: "1.4.1"
+    - name: pgrx_version
+      prompt: "Enter the cargo-pgrx version to install"
+      private: false
+      default: "=0.16.1"
+    - name: pgvector_version
+      prompt: "Enter the pgvector version to install"
+      private: false
+      default: "0.8.1"
+    - name: pg_diskann_branch
+      prompt: "Enter the pg_diskann branch to clone"
+      private: false
+      default: "main"
+
+  tasks:
+    - name: Update system packages
+      become: true
+      ansible.builtin.apt:
+        autoclean: true
+        autoremove: true
+        update_cache: true
+        upgrade: dist
+
+    - name: Install system dependencies
+      become: true
+      ansible.builtin.apt:
+        name:
+          - bison
+          - build-essential
+          - bzip2
+          - ccache
+          - clang-16
+          - cpanminus
+          - curl
+          - flex
+          - gcc
+          - git
+          - gpg
+          - htop
+          - jq
+          - libclang-16-dev
+          - libicu-dev
+          - liblz4-dev
+          - libreadline-dev
+          - libssl-dev
+          - libxml2-dev
+          - libxml2-utils
+          - libxslt-dev
+          - locales
+          - perl
+          - libipc-run-perl
+          - pkg-config
+          - python3-pip
+          - python3-venv
+          - tmux
+          - unzip
+          - uuid-dev
+          - libossp-uuid-dev
+          - vim
+          - xsltproc
+          - zlib1g-dev
+          - libzstd-dev
+        state: latest # noqa: package-latest
+        autoremove: true
+        autoclean: true
+        update_cache: true
+
+    - name: Install uv and necessary Python tools
+      ansible.builtin.shell: |
+        set -euo pipefail
+        python3 -m venv {{ ansible_env.HOME }}/.uv
+        source {{ ansible_env.HOME }}/.uv/bin/activate
+        python3 -m pip install --upgrade pip setuptools uv
+        uv tool install --with pip azure-cli~=2.0 --prerelease allow
+        uv tool install ssh-import-id~=5.0
+        printf 'if [ -d "$HOME/.uv/bin" ] ; then\n  PATH="$HOME/.uv/bin:$PATH"\nfi\n' >> {{ ansible_env.HOME }}/.bashrc
+        printf 'if [ -d "$HOME/.uv/bin" ] ; then\n  PATH="$HOME/.uv/bin:$PATH"\nfi\n' >> {{ ansible_env.HOME }}/.profile
+      args:
+        creates: "{{ ansible_env.HOME }}/.uv/bin/uv"
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Install the OSS Rust toolchain
+      ansible.builtin.shell: |
+        set -euo pipefail
+        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
+          sh -s -- --default-toolchain {{ item }} --component clippy,rustfmt -y
+      args:
+        creates: "{{ ansible_env.HOME }}/.rustup/toolchains/{{ item }}-x86_64-unknown-linux-gnu/bin/cargo"
+        executable: /bin/bash
+      changed_when: true
+      environment:
+        CARGO_HOME: "{{ ansible_env.HOME }}/.cargo"
+        RUSTUP_HOME: "{{ ansible_env.HOME }}/.rustup"
+      loop:
+        - stable
+        - nightly
+
+    - name: Copy msrustup installation script
+      ansible.builtin.copy:
+        src: ../.devcontainer/local-features/msrustup/install-msrustup.sh
+        dest: "{{ ansible_env.HOME }}/msrustup.sh"
+        mode: "0o644"
+
+    - name: Run msrustup installation script
+      ansible.builtin.shell: |
+        set -euo pipefail
+        bash msrustup.sh
+        ./msrustup toolchain install ms-stable
+        # ms-prod-1.92 is required by rust-toolchain.toml for AVX512 support (diskann-wide crate)
+        ./msrustup toolchain install ms-prod-1.92
+        ${CARGO_HOME}/bin/rustup default ms-prod-1.92
+        rm -f msrustup msrustup.sh
+      args:
+        creates: "{{ ansible_env.HOME }}/.msrustup/config.toml"
+        executable: /bin/bash
+      changed_when: true
+      environment:
+        CARGO_HOME: "{{ ansible_env.HOME }}/.cargo"
+        MSRUSTUP_PAT: "{{ msrustup_pat }}"
+        MSRUSTUP_FEED_URL: "https://msdata.pkgs.visualstudio.com/5603b9e3-ece0-4518-b9c8-1a36054d9970/_packaging/RustTools/nuget/v3/index.json"
+
+    - name: Install and configure pgenv
+      ansible.builtin.shell: |
+        set -euo pipefail
+        git clone https://github.com/theory/pgenv.git --branch v{{ pgenv_version | quote }} {{ ansible_env.HOME }}/.pgenv
+        {{ ansible_env.HOME }}/.pgenv/bin/pgenv config init
+        sed -E "s/PGENV_MAKE_OPTIONS=.*$/PGENV_MAKE_OPTIONS=([0]=\"-j$(nproc)\")/" -i {{ ansible_env.HOME }}/.pgenv/config/default.conf
+        sed -E "s/PGENV_CONFIGURE_OPTIONS=.*$/PGENV_CONFIGURE_OPTIONS=([0]=\"CFLAGS=-O2 -g -fno-omit-frame-pointer\" [1]=\"--with-zlib\" [2]=\"--with-zstd\" [3]=\"--with-openssl\" [4]=\"--with-libxml\" [5]=\"--with-uuid=ossp\" [6]=\"--with-icu\" [7]=\"--with-llvm\" [8]=\"--with-lz4\")/" -i {{ ansible_env.HOME }}/.pgenv/config/default.conf
+        sed -E "s/PGENV_INITDB_OPTIONS=.*$/PGENV_INITDB_OPTIONS=([0]=\"-U\" [1]=\"postgres\" [2]=\"--icu-locale\" [3]=\"en_US.UTF-8\" [4]=\"--encoding\" [5]=\"UNICODE\" [6]=\"--locale-provider\" [7]=\"icu\")/" -i {{ ansible_env.HOME }}/.pgenv/config/default.conf
+        printf 'if [ -d "$HOME/.pgenv/bin" ] ; then\n  PATH="$HOME/.pgenv/bin:$PATH"\nfi\n' >> {{ ansible_env.HOME }}/.bashrc
+        printf 'if [ -d "$HOME/.pgenv/bin" ] ; then\n  PATH="$HOME/.pgenv/bin:$PATH"\nfi\n' >> {{ ansible_env.HOME }}/.profile
+        printf 'if [ -d "$HOME/.pgenv/pgsql/bin" ] ; then\n  PATH="$HOME/.pgenv/pgsql/bin:$PATH"\nfi\n' >> {{ ansible_env.HOME }}/.bashrc
+        printf 'if [ -d "$HOME/.pgenv/pgsql/bin" ] ; then\n  PATH="$HOME/.pgenv/pgsql/bin:$PATH"\nfi\n' >> {{ ansible_env.HOME }}/.profile
+      args:
+        creates: "{{ ansible_env.HOME }}/.pgenv/config/default.conf"
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Build and install PostgreSQL
+      ansible.builtin.shell: |
+        set -euo pipefail
+        {{ ansible_env.HOME }}/.pgenv/bin/pgenv build {{ item | quote }}
+        {{ ansible_env.HOME }}/.pgenv/bin/pgenv switch {{ item | quote }}
+      args:
+        creates: "{{ ansible_env.HOME }}/.pgenv/pgsql-{{ item }}/bin/pg_config"
+        executable: /bin/bash
+      changed_when: true
+      environment:
+        CLANG: /usr/bin/clang-16
+        LLVM_CONFIG: /usr/bin/llvm-config-16
+      loop: "{{ pg_versions | split(',') }}"
+
+    - name: Install and initialize cargo-pgrx
+      ansible.builtin.shell: |
+        set -euo pipefail
+        $CARGO_HOME/bin/cargo install --locked cargo-pgrx@{{ pgrx_version | quote }}
+        $CARGO_HOME/bin/cargo pgrx init $(
+          for v in $(
+            {{ ansible_env.HOME }}/.pgenv/bin/pgenv versions | \
+              sed -nE 's/.*\s([0-9]+\.[0-9]+)\s.*/\1/p' --
+          ); do
+            printf '%s %s ' "--pg${v%%.*}" {{ ansible_env.HOME }}/.pgenv/pgsql-${v}/bin/pg_config;
+          done
+        )
+      args:
+        creates: "{{ ansible_env.HOME }}/.pgrx/config.toml"
+        executable: /bin/bash
+      changed_when: true
+      environment:
+        CARGO_HOME: "{{ ansible_env.HOME }}/.cargo"
+        PGRX_HOME: "{{ ansible_env.HOME }}/.pgrx"
+
+    - name: Pull pgvector
+      ansible.builtin.shell: |
+        set -euo pipefail
+        git clone https://github.com/pgvector/pgvector.git --branch v{{ pgvector_version | quote }} {{ ansible_env.HOME }}/pgvector
+      args:
+        creates: "{{ ansible_env.HOME }}/pgvector/Makefile"
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Build and install pgvector
+      ansible.builtin.shell: |
+        set -euo pipefail
+        make clean
+        make
+        make install
+      args:
+        chdir: "{{ ansible_env.HOME }}/pgvector"
+        creates: "{{ ansible_env.HOME }}/.pgenv/pgsql-{{ item }}/lib/vector.so"
+        executable: /bin/bash
+      changed_when: true
+      loop: "{{ pg_versions | split(',') }}"
+      environment:
+        CARGO_HOME: "{{ ansible_env.HOME }}/.cargo"
+        PG_CONFIG: "{{ ansible_env.HOME }}/.pgenv/pgsql-{{ item }}/bin/pg_config"
+
+    - name: Pull orcasql-pg_diskann
+      ansible.builtin.shell: |
+        set -euo pipefail
+        git config --global credential.username {{ git_username | quote }}
+        git config --global credential.helper '!f() { test "$1" = get && echo "password=$(echo $GIT_PASSWORD)"; }; f'
+        git clone --recurse-submodules --branch {{ pg_diskann_branch | quote }} \
+          https://msdata.visualstudio.com/DefaultCollection/Database%20Systems/_git/orcasql-pg_diskann
+      args:
+        creates: "{{ ansible_env.HOME }}/orcasql-pg_diskann/README.md"
+        executable: /bin/bash
+      changed_when: true
+      environment:
+        GIT_PASSWORD: "{{ msrustup_pat }}"
+
+    - name: Configure cargo registry credentials for non-interactive auth
+      ansible.builtin.shell: |
+        set -euo pipefail
+        # Encode PAT as Basic auth token for pgazureai registry
+        TOKEN=$(echo -n ":{{ msrustup_pat }}" | base64 -w0)
+        # Set cargo:token as the credential provider (msrustup requires interactive browser auth)
+        cat > $CARGO_HOME/config.toml << 'HEREDOC'
+        [registry]
+        global-credential-providers = ["cargo:token"]
+        HEREDOC
+        sed -i 's/^        //' $CARGO_HOME/config.toml
+        # Write credentials for pgazureai registry
+        cat > $CARGO_HOME/credentials.toml << EOF
+        [registry]
+        token = "Basic $TOKEN"
+
+        [registries.pgazureai]
+        token = "Basic $TOKEN"
+        EOF
+        sed -i 's/^        //' $CARGO_HOME/credentials.toml
+      args:
+        creates: "{{ ansible_env.HOME }}/.cargo/credentials.toml"
+        executable: /bin/bash
+      changed_when: true
+      environment:
+        CARGO_HOME: "{{ ansible_env.HOME }}/.cargo"
+
+    - name: Build and install pg_diskann
+      ansible.builtin.shell: |
+        set -euo pipefail
+        cd {{ ansible_env.HOME }}/orcasql-pg_diskann
+        # Verify ms-prod-1.92 toolchain is active (set by rust-toolchain.toml)
+        $CARGO_HOME/bin/rustup show active-toolchain
+        # Build in release mode
+        $CARGO_HOME/bin/cargo build --release 2>&1
+        # Install the extension into the PostgreSQL installation
+        $CARGO_HOME/bin/cargo pgrx install --release --pg-config=$PG_CONFIG 2>&1
+      args:
+        creates: "{{ ansible_env.HOME }}/.pgenv/pgsql-{{ item }}/lib/pg_diskann.so"
+        executable: /bin/bash
+      changed_when: true
+      loop: "{{ pg_versions | split(',') }}"
+      environment:
+        CARGO_HOME: "{{ ansible_env.HOME }}/.cargo"
+        RUSTUP_HOME: "{{ ansible_env.HOME }}/.rustup"
+        PG_CONFIG: "{{ ansible_env.HOME }}/.pgenv/pgsql-{{ item }}/bin/pg_config"
+        PGRX_HOME: "{{ ansible_env.HOME }}/.pgrx"
+        MSRUSTUP_PAT: "{{ msrustup_pat }}"
+
+    - name: Initialize PostgreSQL cluster and start server
+      ansible.builtin.shell: |
+        set -euo pipefail
+        export PATH="{{ ansible_env.HOME }}/.pgenv/bin:{{ ansible_env.HOME }}/.pgenv/pgsql/bin:$PATH"
+        pgenv switch "{{ item }}"
+        pgenv start
+        pg_isready
+      args:
+        creates: "{{ ansible_env.HOME }}/.pgenv/pgsql/data/PG_VERSION"
+        executable: /bin/bash
+      changed_when: true
+      loop: "{{ pg_versions | split(',') }}"
+
+    - name: Create vector and pg_diskann extensions
+      ansible.builtin.shell: |
+        set -euo pipefail
+        export PATH="{{ ansible_env.HOME }}/.pgenv/pgsql/bin:$PATH"
+        psql -U postgres -d postgres -c "CREATE EXTENSION IF NOT EXISTS vector;"
+        psql -U postgres -d postgres -c "CREATE EXTENSION IF NOT EXISTS pg_diskann;"
+        # Verify extensions are installed
+        psql -U postgres -d postgres -c "SELECT extname, extversion FROM pg_extension WHERE extname IN ('vector', 'pg_diskann');"
+      args:
+        executable: /bin/bash
+      changed_when: true
+      loop: "{{ pg_versions | split(',') }}"
+
+    - name: Pull datasets
+      ansible.builtin.shell: |
+        set -euo pipefail
+        install --mode 0644 .env.sample .env
+        sed -E "s/ACCOUNT='.*'/ACCOUNT='postgresqlaisa'/" -i .env
+        sed -E "s/TOKEN='.*'/TOKEN='{{ sas_token | regex_replace('&', '\&') }}'/" -i .env
+        $UV_HOME/bin/uv run --env-file .env dvc pull
+      args:
+        chdir: "{{ ansible_env.HOME }}/orcasql-pg_diskann/python"
+        creates: "{{ ansible_env.HOME }}/orcasql-pg_diskann/python/data/openaiv3.hdf5"
+        executable: /bin/bash
+      changed_when: true
+      environment:
+        UV_HOME: "{{ ansible_env.HOME }}/.uv"
+      when: sas_token | length > 0

@@ -1,0 +1,116 @@
+[10:42:08] ========================================================================
+[10:42:08] Perf Profiling Round 3: pg_diskann Extension-Level Analysis
+[10:42:08] Output: results_perf_batchprefetch/
+[10:42:08] ========================================================================
+[10:42:08] 
+Loading queries + ground truth...
+[10:42:08]   1000 queries, dim=768, GT top-1000 neighbors
+[10:42:08] 
+General warmup...
+[10:42:09]   Done
+[10:42:09] ========================================================================
+[10:42:09] PHASE 2: CPU Time Decomposition by Extension Category
+[10:42:09] ========================================================================
+[10:42:09] 
+--- diskann_r32_sv150 (~0.992) ---
+[10:42:09]   Index isolation: only idx_diskann_r32 visible to planner
+[10:42:09]   Backend PID: 2192681
+[10:42:10]   Warmup complete (200 queries)
+[10:42:10]   Starting perf record: cpu-clock @ 999Hz for 30s
+[10:42:42]   5998 queries, 199.9 QPS, mean lat: 4.60ms, p99: 5.97ms
+[10:42:44]   Category breakdown (total=27404404377):
+[10:42:44]     EXTENSION:  18,854,854,836 ( 68.8%)  ← actionable
+[10:42:44]     CORE:       7,061,061,054 ( 25.8%)
+[10:42:44]     PG:         1,249,249,248 (  4.6%)
+[10:42:44]     OTHER:      239,239,239 (  0.9%)
+[10:42:44]   Top EXTENSION subcategories:
+[10:42:44]     search_next_results: 6,039,039,033 (22.0%)
+[10:42:44]     search_get_neighbors_logic: 5,376,376,371 (19.6%)
+[10:42:44]     search_buffer_read_data: 4,141,141,137 (15.1%)
+[10:42:44]     search_buffer_release: 1,136,136,135 (4.1%)
+[10:42:44]     search_buffer_lwlock: 748,748,748 (2.7%)
+[10:42:44]     search_buffer_read_neighbors: 533,533,533 (1.9%)
+[10:42:44]     search_neighbor_list_realloc: 321,321,321 (1.2%)
+[10:42:44]     search_ffi_sigsetjmp: 181,181,181 (0.7%)
+[10:42:44]     pg_memctx_extension: 93,093,093 (0.3%)
+[10:42:44]     search_ffi_thread_check: 58,058,058 (0.2%)
+[10:42:44] 
+--- diskann_r32_sv400 (~0.997) ---
+[10:42:44]   Index isolation: only idx_diskann_r32 visible to planner
+[10:42:44]   Backend PID: 2192778
+[10:42:47]   Warmup complete (200 queries)
+[10:42:47]   Starting perf record: cpu-clock @ 999Hz for 30s
+[10:43:19]   2325 queries, 77.5 QPS, mean lat: 12.48ms, p99: 17.73ms
+[10:43:21]   Category breakdown (total=28609609581):
+[10:43:21]     EXTENSION:  16,457,457,441 ( 57.5%)  ← actionable
+[10:43:21]     CORE:       11,576,576,565 ( 40.5%)
+[10:43:21]     PG:         493,493,493 (  1.7%)
+[10:43:21]     OTHER:      82,082,082 (  0.3%)
+[10:43:21]   Top EXTENSION subcategories:
+[10:43:21]     search_next_results: 5,170,170,165 (18.1%)
+[10:43:21]     search_get_neighbors_logic: 4,888,888,884 (17.1%)
+[10:43:21]     search_buffer_read_data: 3,545,545,542 (12.4%)
+[10:43:21]     search_buffer_release: 1,069,069,068 (3.7%)
+[10:43:21]     search_buffer_lwlock: 634,634,634 (2.2%)
+[10:43:21]     search_buffer_read_neighbors: 465,465,465 (1.6%)
+[10:43:21]     search_neighbor_list_realloc: 304,304,304 (1.1%)
+[10:43:21]     search_ffi_sigsetjmp: 156,156,156 (0.5%)
+[10:43:21]     search_other_amgettuple: 61,061,061 (0.2%)
+[10:43:21]     pg_memctx_extension: 40,040,040 (0.1%)
+[10:43:21] 
+--- diskann_r64_sv75 (~0.992) ---
+[10:43:21]   Index isolation: only idx_diskann_r64 visible to planner
+[10:43:21]   Backend PID: 2192882
+[10:43:22]   Warmup complete (200 queries)
+[10:43:22]   Starting perf record: cpu-clock @ 999Hz for 30s
+[10:43:54]   6118 queries, 203.9 QPS, mean lat: 4.50ms, p99: 6.27ms
+[10:43:57]   Category breakdown (total=27389389362):
+[10:43:57]     EXTENSION:  18,636,636,618 ( 68.0%)  ← actionable
+[10:43:57]     CORE:       7,324,324,317 ( 26.7%)
+[10:43:57]     PG:         1,195,195,194 (  4.4%)
+[10:43:57]     OTHER:      233,233,233 (  0.9%)
+[10:43:57]   Top EXTENSION subcategories:
+[10:43:57]     search_next_results: 6,054,054,048 (22.1%)
+[10:43:57]     search_get_neighbors_logic: 5,453,453,448 (19.9%)
+[10:43:57]     search_buffer_read_data: 4,239,239,235 (15.5%)
+[10:43:57]     search_buffer_release: 1,133,133,132 (4.1%)
+[10:43:57]     search_buffer_lwlock: 780,780,780 (2.9%)
+[10:43:57]     search_buffer_read_neighbors: 273,273,273 (1.0%)
+[10:43:57]     search_neighbor_list_realloc: 200,200,200 (0.7%)
+[10:43:57]     search_ffi_sigsetjmp: 190,190,190 (0.7%)
+[10:43:57]     search_ffi_thread_check: 78,078,078 (0.3%)
+[10:43:57]     search_other_amgettuple: 54,054,054 (0.2%)
+[10:43:57] 
+--- diskann_r64_sv200 (~0.997) ---
+[10:43:57]   Index isolation: only idx_diskann_r64 visible to planner
+[10:43:57]   Backend PID: 2192927
+[10:43:59]   Warmup complete (200 queries)
+[10:43:59]   Starting perf record: cpu-clock @ 999Hz for 30s
+[10:44:31]   2452 queries, 81.7 QPS, mean lat: 11.81ms, p99: 18.36ms
+[10:44:34]   Category breakdown (total=28604604576):
+[10:44:34]     EXTENSION:  16,311,311,295 ( 57.0%)  ← actionable
+[10:44:34]     CORE:       11,683,683,672 ( 40.8%)
+[10:44:34]     PG:         517,517,517 (  1.8%)
+[10:44:34]     OTHER:      92,092,092 (  0.3%)
+[10:44:34]   Top EXTENSION subcategories:
+[10:44:34]     search_next_results: 5,235,235,230 (18.3%)
+[10:44:34]     search_get_neighbors_logic: 4,738,738,734 (16.6%)
+[10:44:34]     search_buffer_read_data: 3,812,812,809 (13.3%)
+[10:44:34]     search_buffer_release: 1,017,017,016 (3.6%)
+[10:44:34]     search_buffer_lwlock: 645,645,645 (2.3%)
+[10:44:34]     search_buffer_read_neighbors: 231,231,231 (0.8%)
+[10:44:34]     search_neighbor_list_realloc: 200,200,200 (0.7%)
+[10:44:34]     search_ffi_sigsetjmp: 149,149,149 (0.5%)
+[10:44:34]     pg_memctx_extension: 67,067,067 (0.2%)
+[10:44:34]     search_other_amgettuple: 60,060,060 (0.2%)
+[10:44:34] 
+Phase 2 saved to results_perf_batchprefetch/phase2_cpu_decomposition.json
+[10:44:34]   All indexes restored (indisvalid=true)
+[10:44:34] ========================================================================
+[10:44:34] Generating Round 3 Report
+[10:44:34] ========================================================================
+[10:44:34] Report: results_perf_batchprefetch/round3_report.md
+[10:44:34] 
+========================================================================
+[10:44:34] Round 3v2 complete!
+[10:44:34] ========================================================================

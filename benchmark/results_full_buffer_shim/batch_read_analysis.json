@@ -1,0 +1,332 @@
+{
+  "r32_sv100_batch_ON": {
+    "stat": {
+      "label": "r32_sv100_batch_ON",
+      "qps": 307.4416987961796,
+      "queries": 6149,
+      "elapsed_s": 20.000540018081665,
+      "p50_ms": 3.136834013275802,
+      "p99_ms": 4.0138671547174445,
+      "mean_ms": 3.1006678993561363,
+      "counters": {
+        "cpu-clock": 0,
+        "task-clock": 18846477692
+      }
+    },
+    "record": {
+      "label": "r32_sv100_batch_ON",
+      "qps": 306.88496172687206,
+      "queries": 9207,
+      "p50_ms": 3.1444019987247884,
+      "p99_ms": 3.988715407904239,
+      "total_samples": 28160160132,
+      "function_hits": {
+        "ReadBuffer": {
+          "count": 4611611607,
+          "pct": 16.37636854827243
+        },
+        "LockBuffer": {
+          "count": 753753753,
+          "pct": 2.6766671406227784
+        },
+        "UnlockReleaseBuffer": {
+          "count": 776776776,
+          "pct": 2.7584245698848284
+        },
+        "vec_alloc": {
+          "count": 23023023,
+          "pct": 0.08175742926205033
+        },
+        "PrefetchBuffer": {
+          "count": 33033033,
+          "pct": 0.11730413763685482
+        },
+        "batch_prefetch": {
+          "count": 3714714711,
+          "pct": 13.191383477889948
+        },
+        "batch_read_vectors": {
+          "count": 12663663651,
+          "pct": 44.970140764965166
+        },
+        "memcpy_in_shim": {
+          "count": 5005005,
+          "pct": 0.017773354187402248
+        }
+      }
+    }
+  },
+  "r32_sv100_batch_OFF": {
+    "stat": {
+      "label": "r32_sv100_batch_OFF",
+      "qps": 321.9636569754136,
+      "queries": 6440,
+      "elapsed_s": 20.002257585525513,
+      "p50_ms": 2.9924455157015473,
+      "p99_ms": 3.7923768727341667,
+      "mean_ms": 2.957308377730024,
+      "counters": {
+        "cpu-clock": 0,
+        "task-clock": 18874717863
+      }
+    },
+    "record": {
+      "label": "r32_sv100_batch_OFF",
+      "qps": 322.05789530748353,
+      "queries": 9662,
+      "p50_ms": 2.991963498061523,
+      "p99_ms": 3.7711806234437972,
+      "total_samples": 28107107079,
+      "function_hits": {
+        "ReadBuffer": {
+          "count": 4874874870,
+          "pct": 17.34392250436269
+        },
+        "LockBuffer": {
+          "count": 546546546,
+          "pct": 1.9445136935076035
+        },
+        "UnlockReleaseBuffer": {
+          "count": 593593593,
+          "pct": 2.111898571886463
+        },
+        "vec_alloc": {
+          "count": 14014014,
+          "pct": 0.04985932547455394
+        },
+        "PrefetchBuffer": {
+          "count": 44044044,
+          "pct": 0.15670073720574093
+        },
+        "batch_prefetch": {
+          "count": 3911911908,
+          "pct": 13.917874568182627
+        },
+        "memcpy_in_shim": {
+          "count": 4004004,
+          "pct": 0.014245521564158268
+        }
+      }
+    }
+  },
+  "r32_sv400_batch_ON": {
+    "stat": {
+      "label": "r32_sv400_batch_ON",
+      "qps": 83.77206501990793,
+      "queries": 1676,
+      "elapsed_s": 20.006669282913208,
+      "p50_ms": 11.942187004024163,
+      "p99_ms": 16.706943497410975,
+      "mean_ms": 11.77840037390852,
+      "counters": {
+        "cpu-clock": 0,
+        "task-clock": 19563934793
+      }
+    },
+    "record": {
+      "label": "r32_sv400_batch_ON",
+      "qps": 83.62739237737289,
+      "queries": 2509,
+      "p50_ms": 11.994701984804124,
+      "p99_ms": 16.598981260322034,
+      "total_samples": 29065065036,
+      "function_hits": {
+        "ReadBuffer": {
+          "count": 3987987984,
+          "pct": 13.720898195343711
+        },
+        "LockBuffer": {
+          "count": 565565565,
+          "pct": 1.9458603113376498
+        },
+        "UnlockReleaseBuffer": {
+          "count": 608608608,
+          "pct": 2.0939523350323737
+        },
+        "batch_read_vectors": {
+          "count": 10981981971,
+          "pct": 37.784130045460806
+        },
+        "vec_alloc": {
+          "count": 7007007,
+          "pct": 0.024108003857280617
+        },
+        "batch_prefetch": {
+          "count": 3230230227,
+          "pct": 11.113789778206366
+        },
+        "PrefetchBuffer": {
+          "count": 21021021,
+          "pct": 0.07232401157184186
+        },
+        "memcpy_in_shim": {
+          "count": 4004004,
+          "pct": 0.013776002204160353
+        }
+      }
+    }
+  },
+  "r32_sv400_batch_OFF": {
+    "stat": {
+      "label": "r32_sv400_batch_OFF",
+      "qps": 86.55791493512936,
+      "queries": 1732,
+      "elapsed_s": 20.009724140167236,
+      "p50_ms": 11.600845988141373,
+      "p99_ms": 16.16097301710397,
+      "mean_ms": 11.390924134500612,
+      "counters": {
+        "cpu-clock": 0,
+        "task-clock": 19458730769
+      }
+    },
+    "record": {
+      "label": "r32_sv400_batch_OFF",
+      "qps": 85.01178465786248,
+      "queries": 2551,
+      "p50_ms": 11.783494031988084,
+      "p99_ms": 16.494603478349745,
+      "total_samples": 29069069040,
+      "function_hits": {
+        "ReadBuffer": {
+          "count": 4117117113,
+          "pct": 14.163223140495868
+        },
+        "LockBuffer": {
+          "count": 511511511,
+          "pct": 1.7596418732782368
+        },
+        "UnlockReleaseBuffer": {
+          "count": 545545545,
+          "pct": 1.8767217630853994
+        },
+        "vec_alloc": {
+          "count": 7007007,
+          "pct": 0.024104683195592287
+        },
+        "batch_prefetch": {
+          "count": 3436436433,
+          "pct": 11.821625344352617
+        },
+        "PrefetchBuffer": {
+          "count": 33033033,
+          "pct": 0.11363636363636363
+        },
+        "memcpy_in_shim": {
+          "count": 3003003,
+          "pct": 0.010330578512396695
+        }
+      }
+    }
+  },
+  "r64_sv200_batch_ON": {
+    "stat": {
+      "label": "r64_sv200_batch_ON",
+      "qps": 89.47739227617629,
+      "queries": 1790,
+      "elapsed_s": 20.005053281784058,
+      "p50_ms": 11.131190520245582,
+      "p99_ms": 16.8413645774126,
+      "mean_ms": 11.014419971697302,
+      "counters": {
+        "cpu-clock": 0,
+        "task-clock": 19490347827
+      }
+    },
+    "record": {
+      "label": "r64_sv200_batch_ON",
+      "qps": 89.82300750570639,
+      "queries": 2695,
+      "p50_ms": 11.064242979045957,
+      "p99_ms": 16.830465493258085,
+      "total_samples": 29013012984,
+      "function_hits": {
+        "ReadBuffer": {
+          "count": 3663663660,
+          "pct": 12.627656638145185
+        },
+        "LockBuffer": {
+          "count": 644644644,
+          "pct": 2.2219155396080597
+        },
+        "UnlockReleaseBuffer": {
+          "count": 688688688,
+          "pct": 2.373723433618548
+        },
+        "batch_prefetch": {
+          "count": 3353353350,
+          "pct": 11.558101021253105
+        },
+        "batch_read_vectors": {
+          "count": 11120120109,
+          "pct": 38.32804305823903
+        },
+        "vec_alloc": {
+          "count": 5005005,
+          "pct": 0.017250897046646424
+        },
+        "PrefetchBuffer": {
+          "count": 28028028,
+          "pct": 0.09660502346121999
+        },
+        "memcpy_in_shim": {
+          "count": 2002002,
+          "pct": 0.00690035881865857
+        }
+      }
+    }
+  },
+  "r64_sv200_batch_OFF": {
+    "stat": {
+      "label": "r64_sv200_batch_OFF",
+      "qps": 92.1430414418276,
+      "queries": 1843,
+      "elapsed_s": 20.00151038169861,
+      "p50_ms": 10.781646997202188,
+      "p99_ms": 16.47218271973543,
+      "mean_ms": 10.69260135733149,
+      "counters": {
+        "cpu-clock": 0,
+        "task-clock": 19491032038
+      }
+    },
+    "record": {
+      "label": "r64_sv200_batch_OFF",
+      "qps": 91.45383774685804,
+      "queries": 2744,
+      "p50_ms": 10.8595474739559,
+      "p99_ms": 16.53907317377162,
+      "total_samples": 29019018990,
+      "function_hits": {
+        "ReadBuffer": {
+          "count": 4028028024,
+          "pct": 13.88064849948258
+        },
+        "LockBuffer": {
+          "count": 514514514,
+          "pct": 1.7730251810969302
+        },
+        "UnlockReleaseBuffer": {
+          "count": 562562562,
+          "pct": 1.9385995170748533
+        },
+        "vec_alloc": {
+          "count": 8008008,
+          "pct": 0.027595722662987238
+        },
+        "batch_prefetch": {
+          "count": 3571571568,
+          "pct": 12.307692307692308
+        },
+        "PrefetchBuffer": {
+          "count": 38038038,
+          "pct": 0.13107968264918937
+        },
+        "memcpy_in_shim": {
+          "count": 3003003,
+          "pct": 0.010348395998620214
+        }
+      }
+    }
+  }
+}

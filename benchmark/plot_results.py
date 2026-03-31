@@ -33,6 +33,7 @@ ALGO_STYLE = {
     "diskann_r64_pq":     {"color": "#9467bd", "marker": "v", "label": "DiskANN (R=64, PQ96, rerank)"},
     "diskann_r32_pq_ib400": {"color": "#e377c2", "marker": "P", "label": "DiskANN (R=32, L_ib=400, PQ96)"},
     "diskann_r32_ib400":  {"color": "#8c564b", "marker": "X", "label": "DiskANN (R=32, L_ib=400)"},
+    "diskann_r64_ib400":  {"color": "#17becf", "marker": "P", "label": "DiskANN (R=64, L_ib=400)"},
 }
 
 def style_for(name: str) -> dict:
@@ -40,6 +41,14 @@ def style_for(name: str) -> dict:
         "color": "#7f7f7f", "marker": "D",
         "label": name,
     })
+
+def _param_label(name: str, val) -> str:
+    """Return annotated label like 'ef=100' or 'L=150' based on index type."""
+    if "hnsw" in name:
+        return f"ef={val}"
+    elif "diskann" in name:
+        return f"L={val}"
+    return str(val)
 
 
 # ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -90,7 +99,7 @@ def extract_medians(idx_data: dict):
 def _base_figure() -> tuple:
     fig, ax = plt.subplots(figsize=(9, 6))
     ax.grid(True, alpha=0.3, linestyle="--")
-    ax.set_xlim(0.6, 1.005)
+    ax.set_xlim(0.85, 1.005)
     return fig, ax
 
 
@@ -197,12 +206,12 @@ def plot_recall_vs_qps(data: dict, outdir: str):
         ax.plot(m["recall"], m["qps"],
                 color=s["color"], marker=s["marker"], markersize=7,
                 linewidth=1.5, label=s["label"], zorder=3)
-        # Annotate the first and last points
-        for i in (0, -1):
-            ax.annotate(f'{m["param"][i]}',
+        # Annotate every point with its search parameter value
+        for i in range(len(m["param"])):
+            ax.annotate(_param_label(name, m["param"][i]),
                         (m["recall"][i], m["qps"][i]),
-                        fontsize=7, alpha=0.7, textcoords="offset points",
-                        xytext=(5, 5))
+                        fontsize=6, alpha=0.75, textcoords="offset points",
+                        xytext=(5, 5), color=s["color"])
 
     ax.legend(loc="lower right", fontsize=10)
     ax.yaxis.set_major_formatter(ScalarFormatter())
@@ -306,7 +315,7 @@ def _plot_recall_vs_latency(data: dict, outdir: str,
                 color=s["color"], marker=s["marker"], markersize=7,
                 linewidth=1.5, label=s["label"], zorder=3)
         for i in (0, -1):
-            ax.annotate(f'{m["param"][i]}',
+            ax.annotate(_param_label(name, m["param"][i]),
                         (m["recall"][i], m[metric_key][i]),
                         fontsize=7, alpha=0.7, textcoords="offset points",
                         xytext=(5, 5))
