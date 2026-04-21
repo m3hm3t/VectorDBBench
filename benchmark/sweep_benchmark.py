@@ -234,6 +234,81 @@ class BenchmarkConfig:
             search_param_name="diskann.l_value_is",
             search_values=[10, 20, 30, 50, 75, 100, 150, 200, 300, 400],
         ),
+        IndexConfig(
+            name="diskann_r32_no_prefetch",
+            index_type="diskann",
+            build_params={"max_neighbors": 32, "l_value_ib": 200},
+            search_param_name="diskann.l_value_is",
+            search_values=[10, 20, 30, 50, 75, 100, 150, 200, 300, 400],
+            extra_session_params={"diskann.enable_neighbor_prefetch": "off"},
+        ),
+        IndexConfig(
+            name="diskann_r64_no_prefetch",
+            index_type="diskann",
+            build_params={"max_neighbors": 64, "l_value_ib": 200},
+            search_param_name="diskann.l_value_is",
+            search_values=[10, 20, 30, 50, 75, 100, 150, 200, 300, 400],
+            extra_session_params={"diskann.enable_neighbor_prefetch": "off"},
+        ),
+        # ── c-hot-path optimizations ON (prefetch OFF) ──
+        IndexConfig(
+            name="diskann_r32_c_hot_path",
+            index_type="diskann",
+            build_params={"max_neighbors": 32, "l_value_ib": 200},
+            search_param_name="diskann.l_value_is",
+            search_values=[10, 20, 30, 50, 75, 100, 150, 200, 300, 400],
+            extra_session_params={
+                "diskann.enable_neighbor_prefetch": "off",
+                "diskann.enable_c_hot_path": "on",
+            },
+        ),
+        IndexConfig(
+            name="diskann_r64_c_hot_path",
+            index_type="diskann",
+            build_params={"max_neighbors": 64, "l_value_ib": 200},
+            search_param_name="diskann.l_value_is",
+            search_values=[10, 20, 30, 50, 75, 100, 150, 200, 300, 400],
+            extra_session_params={
+                "diskann.enable_neighbor_prefetch": "off",
+                "diskann.enable_c_hot_path": "on",
+            },
+        ),
+        # ── Spherical Quantized (SQ) with sq_bits=4 ──
+        IndexConfig(
+            name="diskann_r32_sq4",
+            index_type="diskann",
+            build_params={"max_neighbors": 32, "l_value_ib": 200,
+                          "spherical_quantized": "true", "sq_bits": 4},
+            search_param_name="diskann.l_value_is",
+            search_values=[10, 20, 30, 50, 75, 100, 150, 200, 300, 400],
+        ),
+        IndexConfig(
+            name="diskann_r64_sq4",
+            index_type="diskann",
+            build_params={"max_neighbors": 64, "l_value_ib": 200,
+                          "spherical_quantized": "true", "sq_bits": 4},
+            search_param_name="diskann.l_value_is",
+            search_values=[10, 20, 30, 50, 75, 100, 150, 200, 300, 400],
+        ),
+        # ── Spherical Quantized (SQ) with sq_bits=4, prefetch OFF ──
+        IndexConfig(
+            name="diskann_r32_sq4_np",
+            index_type="diskann",
+            build_params={"max_neighbors": 32, "l_value_ib": 200,
+                          "spherical_quantized": "true", "sq_bits": 4},
+            search_param_name="diskann.l_value_is",
+            search_values=[10, 20, 30, 50, 75, 100, 150, 200, 300, 400],
+            extra_session_params={"diskann.enable_neighbor_prefetch": "off"},
+        ),
+        IndexConfig(
+            name="diskann_r64_sq4_np",
+            index_type="diskann",
+            build_params={"max_neighbors": 64, "l_value_ib": 200,
+                          "spherical_quantized": "true", "sq_bits": 4},
+            search_param_name="diskann.l_value_is",
+            search_values=[10, 20, 30, 50, 75, 100, 150, 200, 300, 400],
+            extra_session_params={"diskann.enable_neighbor_prefetch": "off"},
+        ),
     ])
 
     # ─── Output ───
@@ -1456,6 +1531,7 @@ def run_one_dataset(ds: dict, cfg: BenchmarkConfig, args) -> str:
             "index_size_bytes":  idx_size,
             "index_size_mb":     round(idx_size / 1024**2, 1),
             "search_param_name": idx_cfg.search_param_name,
+            "extra_session_params": idx_cfg.extra_session_params,
             "reranking":         idx_cfg.reranking,
             "quantized_fetch_limit": idx_cfg.quantized_fetch_limit,
             "search_results":    search_results,

@@ -1,0 +1,3272 @@
+ Percent |	Source code & Disassembly of pg_diskann.so for cpu-clock (5930 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      00000000003bfa10 <diskann_wide::arch::x86_64::v4::V4::run_function_with_2>:
+    0.19 :   3bfa10: cmp    $0x300,%rsi
+    0.00 :   3bfa17: jne    3c0102 <diskann_wide::arch::x86_64::v4::V4::run_function_with_2+0x6f2>
+    0.00 :   3bfa1d: cmp    $0x300,%rcx
+    0.00 :   3bfa24: jne    3c0102 <diskann_wide::arch::x86_64::v4::V4::run_function_with_2+0x6f2>
+    0.00 :   3bfa2a: vxorps %xmm6,%xmm6,%xmm6
+    0.00 :   3bfa2e: vmovups (%rdi),%zmm2
+    0.00 :   3bfa34: vmovups 0x40(%rdi),%zmm5
+    0.00 :   3bfa3b: vmovups 0x80(%rdi),%zmm7
+    0.00 :   3bfa42: vmovups 0xc0(%rdi),%zmm8
+    0.00 :   3bfa49: vmovups (%rdx),%zmm0
+   13.49 :   3bfa4f: vmovups 0x40(%rdx),%zmm1
+    4.38 :   3bfa56: vmovups 0x80(%rdx),%zmm9
+    2.70 :   3bfa5d: vmovups 0xc0(%rdx),%zmm10
+    3.69 :   3bfa64: vmovaps %zmm0,%zmm3
+    0.02 :   3bfa6a: vfmadd213ps %zmm6,%zmm0,%zmm3
+    0.10 :   3bfa70: vfmadd213ps %zmm6,%zmm2,%zmm0
+    0.05 :   3bfa76: vfmadd213ps %zmm6,%zmm2,%zmm2
+    0.00 :   3bfa7c: vmovaps %zmm1,%zmm4
+    0.00 :   3bfa82: vfmadd213ps %zmm6,%zmm5,%zmm1
+    0.17 :   3bfa88: vfmadd213ps %zmm6,%zmm5,%zmm5
+    0.02 :   3bfa8e: vfmadd213ps %zmm6,%zmm4,%zmm4
+    0.07 :   3bfa94: vfmadd231ps %zmm7,%zmm7,%zmm2
+    0.00 :   3bfa9a: vfmadd231ps %zmm9,%zmm9,%zmm3
+    0.10 :   3bfaa0: vfmadd231ps %zmm9,%zmm7,%zmm0
+    0.08 :   3bfaa6: vfmadd231ps %zmm8,%zmm8,%zmm5
+    0.00 :   3bfaac: vfmadd231ps %zmm10,%zmm10,%zmm4
+    0.40 :   3bfab2: vfmadd231ps %zmm10,%zmm8,%zmm1
+    0.03 :   3bfab8: vmovups 0x100(%rdi),%zmm6
+    0.00 :   3bfabf: vmovups 0x100(%rdx),%zmm7
+    2.93 :   3bfac6: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.00 :   3bfacc: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.37 :   3bfad2: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.08 :   3bfad8: vmovups 0x140(%rdi),%zmm6
+    0.00 :   3bfadf: vmovups 0x140(%rdx),%zmm7
+    1.50 :   3bfae6: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.00 :   3bfaec: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.37 :   3bfaf2: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.03 :   3bfaf8: vmovups 0x180(%rdi),%zmm6
+    0.00 :   3bfaff: vmovups 0x180(%rdx),%zmm7
+    0.83 :   3bfb06: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.02 :   3bfb0c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.27 :   3bfb12: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.05 :   3bfb18: vmovups 0x1c0(%rdi),%zmm6
+    0.00 :   3bfb1f: vmovups 0x1c0(%rdx),%zmm7
+    1.94 :   3bfb26: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.02 :   3bfb2c: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.30 :   3bfb32: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.03 :   3bfb38: vmovups 0x200(%rdi),%zmm6
+    0.00 :   3bfb3f: vmovups 0x200(%rdx),%zmm7
+    2.07 :   3bfb46: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.03 :   3bfb4c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.44 :   3bfb52: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.02 :   3bfb58: vmovups 0x240(%rdi),%zmm6
+    0.02 :   3bfb5f: vmovups 0x240(%rdx),%zmm7
+    1.01 :   3bfb66: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.02 :   3bfb6c: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.39 :   3bfb72: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.17 :   3bfb78: vmovups 0x280(%rdi),%zmm6
+    0.02 :   3bfb7f: vmovups 0x280(%rdx),%zmm7
+    0.83 :   3bfb86: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.03 :   3bfb8c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.19 :   3bfb92: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.03 :   3bfb98: vmovups 0x2c0(%rdi),%zmm6
+    0.00 :   3bfb9f: vmovups 0x2c0(%rdx),%zmm7
+    1.74 :   3bfba6: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.02 :   3bfbac: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.25 :   3bfbb2: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.07 :   3bfbb8: vmovups 0x300(%rdi),%zmm6
+    0.00 :   3bfbbf: vmovups 0x300(%rdx),%zmm7
+    1.59 :   3bfbc6: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.02 :   3bfbcc: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.39 :   3bfbd2: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.05 :   3bfbd8: vmovups 0x340(%rdi),%zmm6
+    0.00 :   3bfbdf: vmovups 0x340(%rdx),%zmm7
+    0.74 :   3bfbe6: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.02 :   3bfbec: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.29 :   3bfbf2: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.05 :   3bfbf8: vmovups 0x380(%rdi),%zmm6
+    0.00 :   3bfbff: vmovups 0x380(%rdx),%zmm7
+    0.79 :   3bfc06: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.07 :   3bfc0c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.20 :   3bfc12: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.02 :   3bfc18: vmovups 0x3c0(%rdi),%zmm6
+    0.00 :   3bfc1f: vmovups 0x3c0(%rdx),%zmm7
+    2.39 :   3bfc26: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.00 :   3bfc2c: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.25 :   3bfc32: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.05 :   3bfc38: vmovups 0x400(%rdi),%zmm6
+    0.03 :   3bfc3f: vmovups 0x400(%rdx),%zmm7
+    0.76 :   3bfc46: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.05 :   3bfc4c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.19 :   3bfc52: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.05 :   3bfc58: vmovups 0x440(%rdi),%zmm6
+    0.02 :   3bfc5f: vmovups 0x440(%rdx),%zmm7
+    0.49 :   3bfc66: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.00 :   3bfc6c: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.22 :   3bfc72: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.05 :   3bfc78: vmovups 0x480(%rdi),%zmm6
+    0.02 :   3bfc7f: vmovups 0x480(%rdx),%zmm7
+    0.37 :   3bfc86: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.05 :   3bfc8c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.17 :   3bfc92: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.07 :   3bfc98: vmovups 0x4c0(%rdi),%zmm6
+    0.03 :   3bfc9f: vmovups 0x4c0(%rdx),%zmm7
+    0.96 :   3bfca6: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.08 :   3bfcac: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.20 :   3bfcb2: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.05 :   3bfcb8: vmovups 0x500(%rdi),%zmm6
+    0.05 :   3bfcbf: vmovups 0x500(%rdx),%zmm7
+    0.94 :   3bfcc6: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.07 :   3bfccc: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.20 :   3bfcd2: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.05 :   3bfcd8: vmovups 0x540(%rdi),%zmm6
+    0.03 :   3bfcdf: vmovups 0x540(%rdx),%zmm7
+    0.56 :   3bfce6: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.05 :   3bfcec: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.17 :   3bfcf2: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.07 :   3bfcf8: vmovups 0x580(%rdi),%zmm6
+    0.02 :   3bfcff: vmovups 0x580(%rdx),%zmm7
+    0.39 :   3bfd06: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.08 :   3bfd0c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.03 :   3bfd12: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.15 :   3bfd18: vmovups 0x5c0(%rdi),%zmm6
+    0.03 :   3bfd1f: vmovups 0x5c0(%rdx),%zmm7
+    0.81 :   3bfd26: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.08 :   3bfd2c: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.12 :   3bfd32: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.05 :   3bfd38: vmovups 0x600(%rdi),%zmm6
+    0.00 :   3bfd3f: vmovups 0x600(%rdx),%zmm7
+    0.91 :   3bfd46: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.07 :   3bfd4c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.13 :   3bfd52: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.02 :   3bfd58: vmovups 0x640(%rdi),%zmm6
+    0.00 :   3bfd5f: vmovups 0x640(%rdx),%zmm7
+    0.49 :   3bfd66: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.10 :   3bfd6c: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.12 :   3bfd72: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.00 :   3bfd78: vmovups 0x680(%rdi),%zmm6
+    0.07 :   3bfd7f: vmovups 0x680(%rdx),%zmm7
+    0.29 :   3bfd86: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.05 :   3bfd8c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.13 :   3bfd92: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.05 :   3bfd98: vmovups 0x6c0(%rdi),%zmm6
+    0.03 :   3bfd9f: vmovups 0x6c0(%rdx),%zmm7
+    0.73 :   3bfda6: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.03 :   3bfdac: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.08 :   3bfdb2: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.08 :   3bfdb8: vmovups 0x700(%rdi),%zmm6
+    0.00 :   3bfdbf: vmovups 0x700(%rdx),%zmm7
+    0.69 :   3bfdc6: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.03 :   3bfdcc: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.20 :   3bfdd2: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.08 :   3bfdd8: vmovups 0x740(%rdi),%zmm6
+    0.02 :   3bfddf: vmovups 0x740(%rdx),%zmm7
+    0.35 :   3bfde6: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.07 :   3bfdec: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.17 :   3bfdf2: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.05 :   3bfdf8: vmovups 0x780(%rdi),%zmm6
+    0.03 :   3bfdff: vmovups 0x780(%rdx),%zmm7
+    0.51 :   3bfe06: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.07 :   3bfe0c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.15 :   3bfe12: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.12 :   3bfe18: vmovups 0x7c0(%rdi),%zmm6
+    0.00 :   3bfe1f: vmovups 0x7c0(%rdx),%zmm7
+    0.69 :   3bfe26: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.03 :   3bfe2c: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.17 :   3bfe32: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.08 :   3bfe38: vmovups 0x800(%rdi),%zmm6
+    0.03 :   3bfe3f: vmovups 0x800(%rdx),%zmm7
+    0.78 :   3bfe46: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.10 :   3bfe4c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.27 :   3bfe52: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.03 :   3bfe58: vmovups 0x840(%rdi),%zmm6
+    0.02 :   3bfe5f: vmovups 0x840(%rdx),%zmm7
+    0.35 :   3bfe66: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.05 :   3bfe6c: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.29 :   3bfe72: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.03 :   3bfe78: vmovups 0x880(%rdi),%zmm6
+    0.00 :   3bfe7f: vmovups 0x880(%rdx),%zmm7
+    0.37 :   3bfe86: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.07 :   3bfe8c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.17 :   3bfe92: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.05 :   3bfe98: vmovups 0x8c0(%rdi),%zmm6
+    0.03 :   3bfe9f: vmovups 0x8c0(%rdx),%zmm7
+    1.03 :   3bfea6: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.08 :   3bfeac: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.12 :   3bfeb2: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.05 :   3bfeb8: vmovups 0x900(%rdi),%zmm6
+    0.03 :   3bfebf: vmovups 0x900(%rdx),%zmm7
+    0.89 :   3bfec6: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.02 :   3bfecc: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.20 :   3bfed2: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.07 :   3bfed8: vmovups 0x940(%rdi),%zmm6
+    0.00 :   3bfedf: vmovups 0x940(%rdx),%zmm7
+    0.84 :   3bfee6: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.02 :   3bfeec: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.20 :   3bfef2: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.10 :   3bfef8: vmovups 0x980(%rdi),%zmm6
+    0.00 :   3bfeff: vmovups 0x980(%rdx),%zmm7
+    0.64 :   3bff06: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.05 :   3bff0c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.15 :   3bff12: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.05 :   3bff18: vmovups 0x9c0(%rdi),%zmm6
+    0.02 :   3bff1f: vmovups 0x9c0(%rdx),%zmm7
+    1.60 :   3bff26: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.05 :   3bff2c: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.27 :   3bff32: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.03 :   3bff38: vmovups 0xa00(%rdi),%zmm6
+    0.00 :   3bff3f: vmovups 0xa00(%rdx),%zmm7
+    1.70 :   3bff46: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.03 :   3bff4c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.34 :   3bff52: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.05 :   3bff58: vmovups 0xa40(%rdi),%zmm6
+    0.00 :   3bff5f: vmovups 0xa40(%rdx),%zmm7
+    1.11 :   3bff66: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.03 :   3bff6c: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.24 :   3bff72: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.07 :   3bff78: vmovups 0xa80(%rdi),%zmm6
+    0.00 :   3bff7f: vmovups 0xa80(%rdx),%zmm7
+    1.06 :   3bff86: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.12 :   3bff8c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.19 :   3bff92: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.08 :   3bff98: vmovups 0xac0(%rdi),%zmm6
+    0.00 :   3bff9f: vmovups 0xac0(%rdx),%zmm7
+    2.11 :   3bffa6: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.00 :   3bffac: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.35 :   3bffb2: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.05 :   3bffb8: vmovups 0xb00(%rdi),%zmm6
+    0.00 :   3bffbf: vmovups 0xb00(%rdx),%zmm7
+    2.48 :   3bffc6: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.00 :   3bffcc: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.25 :   3bffd2: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.05 :   3bffd8: vmovups 0xb40(%rdi),%zmm6
+    0.00 :   3bffdf: vmovups 0xb40(%rdx),%zmm7
+    1.96 :   3bffe6: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.03 :   3bffec: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.32 :   3bfff2: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.00 :   3bfff8: vmovups 0xb80(%rdi),%zmm6
+    0.00 :   3bffff: vmovups 0xb80(%rdx),%zmm7
+    1.62 :   3c0006: vfmadd231ps %zmm6,%zmm6,%zmm2
+    0.00 :   3c000c: vfmadd231ps %zmm7,%zmm7,%zmm3
+    0.32 :   3c0012: vfmadd231ps %zmm7,%zmm6,%zmm0
+    0.10 :   3c0018: vmovups 0xbc0(%rdi),%zmm6
+    0.03 :   3c001f: vmovups 0xbc0(%rdx),%zmm7
+    2.77 :   3c0026: vfmadd231ps %zmm6,%zmm6,%zmm5
+    0.05 :   3c002c: vaddps %zmm5,%zmm2,%zmm2
+    0.00 :   3c0032: vfmadd231ps %zmm7,%zmm7,%zmm4
+    0.47 :   3c0038: vaddps %zmm4,%zmm3,%zmm3
+    0.47 :   3c003e: vfmadd231ps %zmm7,%zmm6,%zmm1
+    0.05 :   3c0044: vaddps %zmm1,%zmm0,%zmm4
+    0.10 :   3c004a: vextractf64x4 $0x1,%zmm2,%ymm0
+    0.00 :   3c0051: vaddps %ymm0,%ymm2,%ymm0
+    0.00 :   3c0055: vextractf128 $0x1,%ymm0,%xmm1
+    0.00 :   3c005b: vaddps %xmm1,%xmm0,%xmm0
+    0.00 :   3c005f: vshufpd $0x1,%xmm0,%xmm0,%xmm1
+    0.02 :   3c0064: vaddps %xmm1,%xmm0,%xmm0
+    0.10 :   3c0068: vextractf64x4 $0x1,%zmm3,%ymm1
+    0.34 :   3c006f: vaddps %ymm1,%ymm3,%ymm1
+    0.61 :   3c0073: vextractf128 $0x1,%ymm1,%xmm2
+    0.47 :   3c0079: vaddps %xmm2,%xmm1,%xmm1
+    0.61 :   3c007d: vshufpd $0x1,%xmm1,%xmm1,%xmm2
+    0.19 :   3c0082: vaddps %xmm2,%xmm1,%xmm1
+    0.54 :   3c0086: vhaddps %xmm1,%xmm0,%xmm1
+    0.49 :   3c008a: vshufps $0xe8,%xmm1,%xmm1,%xmm0
+    0.17 :   3c008f: vsqrtps %xmm0,%xmm0
+    1.91 :   3c0093: vmovshdup %xmm0,%xmm2
+    0.17 :   3c0097: vmulss %xmm2,%xmm0,%xmm0
+    0.52 :   3c009b: vextractf64x4 $0x1,%zmm4,%ymm2
+    0.00 :   3c00a2: vaddps %ymm2,%ymm4,%ymm2
+    0.00 :   3c00a6: vextractf128 $0x1,%ymm2,%xmm3
+    0.00 :   3c00ac: vaddps %xmm3,%xmm2,%xmm2
+    0.02 :   3c00b0: vshufpd $0x1,%xmm2,%xmm2,%xmm3
+    0.00 :   3c00b5: vaddps %xmm3,%xmm2,%xmm2
+    0.00 :   3c00b9: vmovshdup %xmm2,%xmm3
+    0.00 :   3c00bd: vaddss %xmm3,%xmm2,%xmm2
+    0.12 :   3c00c1: vmovss -0x364e01(%rip),%xmm4        # 5b2c8 <GCC_except_table365+0x644>
+    0.00 :   3c00c9: vucomiss %xmm1,%xmm4
+    0.00 :   3c00cd: vxorps %xmm3,%xmm3,%xmm3
+    0.00 :   3c00d1: ja     3c00f2 <diskann_wide::arch::x86_64::v4::V4::run_function_with_2+0x6e2>
+    0.00 :   3c00d3: vshufpd $0x1,%xmm1,%xmm1,%xmm1
+    0.00 :   3c00d8: vucomiss %xmm1,%xmm4
+    0.00 :   3c00dc: ja     3c00f2 <diskann_wide::arch::x86_64::v4::V4::run_function_with_2+0x6e2>
+    0.00 :   3c00de: vdivss %xmm0,%xmm2,%xmm0
+    1.32 :   3c00e2: vminss -0x364ef2(%rip),%xmm0,%xmm0        # 5b1f8 <GCC_except_table365+0x574>
+    0.49 :   3c00ea: vmaxss -0x364ec2(%rip),%xmm0,%xmm3        # 5b230 <GCC_except_table365+0x5ac>
+    0.40 :   3c00f2: vmovss -0x364f02(%rip),%xmm0        # 5b1f8 <GCC_except_table365+0x574>
+    0.00 :   3c00fa: vsubss %xmm3,%xmm0,%xmm0
+    0.51 :   3c00fe: vzeroupper
+    0.00 :   3c0101: ret
+    0.00 :   3c0102: push   %rbp
+    0.00 :   3c0103: mov    %rsp,%rbp
+    0.00 :   3c0106: mov    $0x300,%r8d
+    0.00 :   3c010c: call   *0x6f5fe(%rip)        # 42f710 <_DYNAMIC+0x1c40>
+ Percent |	Source code & Disassembly of pg_diskann.so for cpu-clock (2828 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000150b20 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}>:
+    0.00 :   150b20: push   %rbp
+    0.00 :   150b21: mov    %rsp,%rbp
+    0.00 :   150b24: push   %r15
+    0.00 :   150b26: push   %r14
+    0.00 :   150b28: push   %r13
+    0.00 :   150b2a: push   %r12
+    0.00 :   150b2c: push   %rbx
+    0.00 :   150b2d: sub    $0xb8,%rsp
+    0.00 :   150b34: mov    %rsi,%r13
+    0.00 :   150b37: mov    %rdi,-0xa8(%rbp)
+    0.00 :   150b3e: movzbl 0x50(%rsi),%eax
+    0.00 :   150b42: lea    -0xf4bdd(%rip),%rcx        # 5bf6c <GCC_except_table365+0x12e8>
+    0.00 :   150b49: movslq (%rcx,%rax,4),%rax
+    0.00 :   150b4d: add    %rcx,%rax
+    0.00 :   150b50: mov    %rsi,-0x30(%rbp)
+    0.00 :   150b54: jmp    *%rax
+    0.00 :   150b56: cmpb   $0x0,0x0(%r13)
+    0.00 :   150b5b: mov    $0x1,%eax
+    0.00 :   150b60: je     150b66 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x46>
+    0.00 :   150b62: mov    0x8(%r13),%rax
+    0.00 :   150b66: mov    %rax,0x48(%r13)
+    0.00 :   150b6a: mov    0x10(%r13),%rax
+    0.00 :   150b6e: cmpq   $0x0,0xd8(%rax)
+    0.00 :   150b76: jne    150f52 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x432>
+    0.00 :   150b7c: mov    0x18(%r13),%rax
+    0.00 :   150b80: mov    0x20(%r13),%rcx
+    0.00 :   150b84: lea    (%rax,%rcx,4),%rcx
+    0.00 :   150b88: mov    %rax,0x98(%r13)
+    0.00 :   150b8f: mov    %rcx,0xa0(%r13)
+    0.00 :   150b96: jmp    150d03 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x1e3>
+    0.00 :   150b9b: mov    0x60(%r13),%rsi
+    0.00 :   150b9f: movabs $0x8000000000000001,%rdx
+    0.00 :   150ba9: lea    0x5(%rdx),%rax
+    0.00 :   150bad: mov    %rax,0x60(%r13)
+    0.00 :   150bb1: cmp    %rax,%rsi
+    0.00 :   150bb4: jne    150dd4 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x2b4>
+    0.00 :   150bba: lea    0x60(%r13),%rbx
+    0.00 :   150bbe: lea    -0xecb49(%rip),%rdi        # 6407c <pg_diskann::Pg_magic_func::MY_MAGIC+0x1a8c>
+    0.00 :   150bc5: lea    0x2d3fdc(%rip),%rdx        # 424ba8 <__frame_dummy_init_array_entry+0x2dd0>
+    0.00 :   150bcc: mov    $0x1f,%esi
+    0.00 :   150bd1: call   *0x2dd301(%rip)        # 42ded8 <_DYNAMIC+0x408>
+    0.00 :   150bd7: jmp    151a14 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xef4>
+    0.00 :   150bdc: lea    0xc9(%r13),%rax
+    0.00 :   150be3: mov    %rax,-0x40(%rbp)
+    0.00 :   150be7: movzbl 0xc9(%r13),%eax
+    0.00 :   150bef: lea    0x70(%r13),%rcx
+    0.00 :   150bf3: mov    %rcx,-0x50(%rbp)
+    0.00 :   150bf7: lea    -0xf4c7e(%rip),%rcx        # 5bf80 <GCC_except_table365+0x12fc>
+    0.00 :   150bfe: movslq (%rcx,%rax,4),%rax
+    0.00 :   150c02: add    %rcx,%rax
+    0.00 :   150c05: jmp    *%rax
+    0.00 :   150c07: jmp    1511c8 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x6a8>
+    0.00 :   150c0c: jmp    151245 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x725>
+    0.00 :   150c11: movzbl 0xd0(%r13),%ebx
+    0.00 :   150c19: movb   $0x4,0xd0(%r13)
+    0.00 :   150c21: cmp    $0x3,%ebx
+    0.00 :   150c24: je     150c4e <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x12e>
+    0.00 :   150c26: cmp    $0x4,%ebx
+    0.00 :   150c29: je     150c64 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x144>
+    0.00 :   150c2b: mov    0xd8(%r13),%r15
+    0.00 :   150c32: movzbl 0xd1(%r13),%r14d
+    0.00 :   150c3a: movzwl 0xd2(%r13),%r12d
+    0.00 :   150c42: mov    0xd4(%r13),%edx
+    0.00 :   150c49: jmp    151044 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x524>
+    0.00 :   150c4e: mov    0x70(%r13),%rax
+    0.00 :   150c52: mov    0x78(%r13),%rcx
+    0.00 :   150c56: cmp    %rcx,%rax
+    0.00 :   150c59: jne    151210 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x6f0>
+    0.00 :   150c5f: jmp    15188b <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xd6b>
+    0.00 :   150c64: lea    -0xec147(%rip),%rdi        # 64b24 <pg_diskann::Pg_magic_func::MY_MAGIC+0x2534>
+    0.00 :   150c6b: lea    0x2d543e(%rip),%rdx        # 4260b0 <__frame_dummy_init_array_entry+0x42d8>
+    0.00 :   150c72: mov    $0x1d,%esi
+    0.00 :   150c77: call   *0x2dd25b(%rip)        # 42ded8 <_DYNAMIC+0x408>
+    0.00 :   150c7d: jmp    151a14 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xef4>
+    0.00 :   150c82: lea    0x2d4f0f(%rip),%rdi        # 425b98 <__frame_dummy_init_array_entry+0x3dc0>
+    0.00 :   150c89: call   *0x2ddaf9(%rip)        # 42e788 <_DYNAMIC+0xcb8>
+    0.00 :   150c8f: lea    0x2d4f02(%rip),%rdi        # 425b98 <__frame_dummy_init_array_entry+0x3dc0>
+    0.00 :   150c96: call   *0x2ddaf4(%rip)        # 42e790 <_DYNAMIC+0xcc0>
+    0.00 :   150c9c: lea    0x2d4e05(%rip),%rdi        # 425aa8 <__frame_dummy_init_array_entry+0x3cd0>
+    0.00 :   150ca3: call   *0x2ddadf(%rip)        # 42e788 <_DYNAMIC+0xcb8>
+    0.00 :   150ca9: jmp    151a14 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xef4>
+    0.00 :   150cae: lea    0x2d4df3(%rip),%rdi        # 425aa8 <__frame_dummy_init_array_entry+0x3cd0>
+    0.00 :   150cb5: call   *0x2ddad5(%rip)        # 42e790 <_DYNAMIC+0xcc0>
+    0.00 :   150cbb: jmp    151a14 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xef4>
+    0.00 :   150cc0: mov    %rax,%r14
+    0.00 :   150cc3: mov    -0x30(%rbp),%r13
+    0.00 :   150cc7: jmp    151aac <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf8c>
+    0.00 :   150ccc: mov    %rax,%r14
+    0.00 :   150ccf: movzbl 0xd0(%r13),%eax
+    0.00 :   150cd7: add    $0xfd,%al
+    0.00 :   150cd9: cmp    $0x2,%al
+    0.00 :   150cdb: jb     151a83 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf63>
+    0.00 :   150ce1: lea    0xd8(%r13),%rdi
+    0.00 :   150ce8: call   *0x2dd0ea(%rip)        # 42ddd8 <_DYNAMIC+0x308>
+    0.00 :   150cee: jmp    151a83 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf63>
+    0.00 :   150cf3: mov    %rax,%r14
+    0.00 :   150cf6: mov    %rbx,%rdi
+    0.00 :   150cf9: call   13b5d0 <core::ptr::drop_in_place<core::future::ready::Ready<core::result::Result<pg_diskann::storage::common::VectorWrapper,diskann::error::ann_error::ANNError>>>>
+    0.00 :   150cfe: jmp    151037 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x517>
+    0.00 :   150d03: cmp    %rcx,%rax
+    0.00 :   150d06: je     150f52 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x432>
+    0.00 :   150d0c: lea    0x4(%rax),%rcx
+    0.00 :   150d10: mov    %rcx,0x98(%r13)
+    0.00 :   150d17: mov    %rax,0x58(%r13)
+    0.00 :   150d1b: mov    $0xc0,%edi
+    0.00 :   150d20: add    0x10(%r13),%rdi
+    0.00 :   150d24: mov    (%rax),%esi
+    0.00 :   150d26: call   171660 <hashbrown::map::HashMap<K,V,S,A>::insert>
+    0.00 :   150d2b: mov    0x28(%r13),%rax
+    0.00 :   150d2f: mov    (%rax),%rdi
+    0.00 :   150d32: mov    0xa8(%rdi),%r11
+    0.00 :   150d39: test   %r11,%r11
+    0.00 :   150d3c: je     151003 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x4e3>
+    0.00 :   150d42: mov    0x90(%rdi),%r10
+    0.00 :   150d49: test   %r10,%r10
+    0.00 :   150d4c: je     150ffa <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x4da>
+    0.00 :   150d52: mov    0x58(%r13),%rax
+    0.00 :   150d56: mov    (%rax),%ebx
+    0.00 :   150d58: mov    0x58(%rdi),%r9d
+    0.00 :   150d5c: mov    0x70(%rdi),%r8d
+    0.00 :   150d60: mov    0x88(%rdi),%esi
+    0.00 :   150d66: xor    %ecx,%ecx
+    0.00 :   150d68: cmp    %r11,%rbx
+    0.00 :   150d6b: jb     150d78 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x258>
+    0.00 :   150d6d: mov    %ebx,%eax
+    0.00 :   150d6f: xor    %edx,%edx
+    0.00 :   150d71: div    %r11d
+    0.00 :   150d74: mov    %eax,%ecx
+    0.00 :   150d76: mov    %edx,%ebx
+    0.00 :   150d78: xor    %eax,%eax
+    0.00 :   150d7a: cmp    %r10,%rbx
+    0.00 :   150d7d: jb     150d88 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x268>
+    0.00 :   150d7f: mov    %ebx,%eax
+    0.00 :   150d81: xor    %edx,%edx
+    0.00 :   150d83: div    %r10d
+    0.00 :   150d86: mov    %edx,%ebx
+    0.00 :   150d88: mov    0x98(%rdi),%r14
+    0.00 :   150d8f: imul   0xdc(%rdi),%ecx
+    0.00 :   150d96: add    %r9d,%r8d
+    0.00 :   150d99: add    %eax,%esi
+    0.00 :   150d9b: add    %r8d,%esi
+    0.00 :   150d9e: add    0xd8(%rdi),%esi
+    0.00 :   150da4: add    %ecx,%esi
+    0.00 :   150da6: call   *0x2dd664(%rip)        # 42e410 <_DYNAMIC+0x940>
+    0.00 :   150dac: imul   %r14,%rbx
+    0.00 :   150db0: add    %rbx,%r14
+    0.00 :   150db3: mov    %rbx,0x68(%r13)
+    0.00 :   150db7: mov    %r14,0x70(%r13)
+    0.00 :   150dbb: mov    %eax,0x78(%r13)
+    0.00 :   150dbf: movabs $0x8000000000000001,%rdx
+    0.00 :   150dc9: lea    0x5(%rdx),%rax
+    0.00 :   150dcd: mov    %rax,0x60(%r13)
+    0.00 :   150dd1: mov    %rdx,%rsi
+    0.00 :   150dd4: movzbl 0x68(%r13),%ebx
+    0.00 :   150dd9: movzbl 0x69(%r13),%r14d
+    0.00 :   150dde: movzwl 0x6a(%r13),%edi
+    0.00 :   150de3: mov    0x6c(%r13),%r15d
+    0.00 :   150de7: mov    0x70(%r13),%rcx
+    0.00 :   150deb: lea    0x4(%rdx),%rax
+    0.00 :   150def: cmp    %rax,%rsi
+    0.00 :   150df2: je     151977 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xe57>
+    0.00 :   150df8: vmovdqu 0x78(%r13),%ymm0
+    0.00 :   150dfe: vmovdqu %ymm0,-0x80(%rbp)
+    0.00 :   150e03: mov    %rsi,-0x98(%rbp)
+    0.00 :   150e0a: mov    %bl,-0x90(%rbp)
+    0.00 :   150e10: mov    %r14b,-0x8f(%rbp)
+    0.00 :   150e17: mov    %di,-0x8e(%rbp)
+    0.00 :   150e1e: mov    %r15d,-0x8c(%rbp)
+    0.00 :   150e25: mov    %rcx,-0x88(%rbp)
+    0.00 :   150e2c: lea    (%rdx,%rsi,1),%rax
+    0.00 :   150e30: add    $0xfffffffffffffffe,%rax
+    0.00 :   150e34: lea    -0x1(%rdx),%rdi
+    0.00 :   150e38: cmp    %rdi,%rsi
+    0.00 :   150e3b: mov    $0x2,%edx
+    0.00 :   150e40: cmova  %rax,%rdx
+    0.00 :   150e44: mov    0x30(%r13),%rax
+    0.00 :   150e48: lea    -0xf4ebb(%rip),%r8        # 5bf94 <GCC_except_table365+0x1310>
+    0.00 :   150e4f: movslq (%r8,%rdx,4),%rdx
+    0.00 :   150e53: add    %r8,%rdx
+    0.00 :   150e56: jmp    *%rdx
+    0.00 :   150e58: movslq -0x80(%rbp),%rdx
+    0.00 :   150e5c: test   %rdx,%rdx
+    0.00 :   150e5f: js     150f24 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x404>
+    0.00 :   150e65: mov    0x2dcfe4(%rip),%rsi        # 42de50 <BufferBlocks@Base>
+    0.00 :   150e6c: mov    (%rsi),%rsi
+    0.00 :   150e6f: shl    $0xd,%rdx
+    0.00 :   150e73: add    %rdx,%rsi
+    0.00 :   150e76: add    $0xffffffffffffe000,%rsi
+    0.00 :   150e7d: test   %rsi,%rsi
+    0.00 :   150e80: je     150f3d <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x41d>
+    0.00 :   150e86: movzwl 0xc(%rsi),%edx
+    0.00 :   150e8a: add    $0xffffffffffffffe8,%rdx
+    0.00 :   150e8e: mov    -0x90(%rbp),%rdi
+    0.00 :   150e95: cmp    %rcx,%rdi
+    0.00 :   150e98: ja     150fdf <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x4bf>
+    0.00 :   150e9e: cmp    %rcx,%rdx
+    0.00 :   150ea1: jb     150fdf <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x4bf>
+    0.00 :   150ea7: sub    %rdi,%rcx
+    0.00 :   150eaa: lea    (%rsi,%rdi,1),%rdx
+    0.00 :   150eae: add    $0x18,%rdx
+    0.00 :   150eb2: shr    $0x2,%rcx
+    0.00 :   150eb6: jmp    150edf <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x3bf>
+    0.00 :   150eb8: mov    -0x90(%rbp),%rdx
+    0.00 :   150ebf: cmp    %rdi,%rsi
+    0.00 :   150ec2: jne    150edf <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x3bf>
+    0.00 :   150ec4: movswq 0x4(%rdx),%rcx
+    0.00 :   150ec9: add    $0x8,%rdx
+    0.00 :   150ecd: jmp    150edf <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x3bf>
+    0.00 :   150ecf: mov    -0x90(%rbp),%rdx
+    0.00 :   150ed6: jmp    150edf <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x3bf>
+    0.00 :   150ed8: mov    %rcx,%rdx
+    0.00 :   150edb: mov    -0x80(%rbp),%rcx
+    0.00 :   150edf: mov    (%rax),%rdi
+    0.00 :   150ee2: mov    0x8(%rax),%rsi
+    0.00 :   150ee6: vzeroupper
+    0.00 :   150ee9: call   *0x10(%rax)
+    0.00 :   150eec: mov    0x10(%r13),%rdi
+    0.00 :   150ef0: mov    0x58(%r13),%rax
+    0.00 :   150ef4: mov    (%rax),%esi
+    0.00 :   150ef6: call   162470 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert>
+    0.00 :   150efb: mov    0x10(%r13),%rax
+    0.00 :   150eff: incl   0xec(%rax)
+    0.00 :   150f05: lea    -0x98(%rbp),%rdi
+    0.00 :   150f0c: call   13f1b0 <core::ptr::drop_in_place<pg_diskann::storage::common::VectorWrapper>>
+    0.00 :   150f11: mov    0x98(%r13),%rax
+    0.00 :   150f18: mov    0xa0(%r13),%rcx
+    0.00 :   150f1f: jmp    150d03 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x1e3>
+    0.00 :   150f24: mov    0x2dcf2d(%rip),%rsi        # 42de58 <LocalBufferBlockPointers@Base>
+    0.00 :   150f2b: mov    (%rsi),%rsi
+    0.00 :   150f2e: not    %edx
+    0.00 :   150f30: mov    (%rsi,%rdx,8),%rsi
+    0.00 :   150f34: test   %rsi,%rsi
+    0.00 :   150f37: jne    150e86 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x366>
+    0.00 :   150f3d: lea    0x2d1364(%rip),%rdi        # 4222a8 <__frame_dummy_init_array_entry+0x4d0>
+    0.00 :   150f44: vzeroupper
+    0.00 :   150f47: call   *0x2dcea3(%rip)        # 42ddf0 <_DYNAMIC+0x320>
+    0.00 :   150f4d: jmp    151a14 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xef4>
+    0.00 :   150f52: mov    $0x220,%edi
+    0.00 :   150f57: add    0x38(%r13),%rdi
+    0.00 :   150f5b: call   *0x2dd57f(%rip)        # 42e4e0 <_DYNAMIC+0xa10>
+    0.00 :   150f61: mov    %rax,%r14
+    0.00 :   150f64: movabs $0x2000000000000000,%rax
+    0.00 :   150f6e: lea    0x0(,%r14,8),%rbx
+    0.00 :   150f76: dec    %rax
+    0.00 :   150f79: cmp    %rax,%r14
+    0.00 :   150f7c: seta   %al
+    0.00 :   150f7f: movabs $0x8000000000000001,%rcx
+    0.00 :   150f89: add    $0xfffffffffffffffb,%rcx
+    0.00 :   150f8d: cmp    %rcx,%rbx
+    0.00 :   150f90: seta   %cl
+    0.00 :   150f93: or     %al,%cl
+    0.00 :   150f95: je     150fab <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x48b>
+    0.00 :   150f97: xor    %r15d,%r15d
+    0.00 :   150f9a: mov    %r15,%rdi
+    0.00 :   150f9d: mov    %rbx,%rsi
+    0.00 :   150fa0: call   *0x2dce6a(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   150fa6: jmp    151a14 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xef4>
+    0.00 :   150fab: call   *0x2dce4f(%rip)        # 42de00 <_DYNAMIC+0x330>
+    0.00 :   150fb1: mov    $0x4,%r15d
+    0.00 :   150fb7: mov    $0x4,%esi
+    0.00 :   150fbc: mov    %rbx,%rdi
+    0.00 :   150fbf: call   *0x2dce43(%rip)        # 42de08 <_DYNAMIC+0x338>
+    0.00 :   150fc5: test   %rax,%rax
+    0.00 :   150fc8: je     150f9a <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x47a>
+    0.00 :   150fca: mov    %r14,0x58(%r13)
+    0.00 :   150fce: mov    %rax,0x60(%r13)
+    0.00 :   150fd2: movq   $0x0,0x68(%r13)
+    0.00 :   150fda: jmp    151065 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x545>
+    0.00 :   150fdf: lea    0x2d0f4a(%rip),%rax        # 421f30 <__frame_dummy_init_array_entry+0x158>
+    0.00 :   150fe6: mov    %rcx,%rsi
+    0.00 :   150fe9: mov    %rax,%rcx
+    0.00 :   150fec: vzeroupper
+    0.00 :   150fef: call   *0x2dd1b3(%rip)        # 42e1a8 <_DYNAMIC+0x6d8>
+    0.00 :   150ff5: jmp    151a14 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xef4>
+    0.00 :   150ffa: lea    0x2d2f57(%rip),%rdi        # 423f58 <__frame_dummy_init_array_entry+0x2180>
+    0.00 :   151001: jmp    15100a <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x4ea>
+    0.00 :   151003: lea    0x2d2f36(%rip),%rdi        # 423f40 <__frame_dummy_init_array_entry+0x2168>
+    0.00 :   15100a: mov    -0x30(%rbp),%r13
+    0.00 :   15100e: call   *0x2dd1cc(%rip)        # 42e1e0 <_DYNAMIC+0x710>
+    0.00 :   151014: jmp    151a14 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xef4>
+    0.00 :   151019: jmp    151023 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x503>
+    0.00 :   15101b: jmp    151023 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x503>
+    0.00 :   15101d: jmp    151034 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x514>
+    0.00 :   15101f: jmp    151034 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x514>
+    0.00 :   151021: jmp    151034 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x514>
+    0.00 :   151023: mov    %rax,%r14
+    0.00 :   151026: lea    -0x98(%rbp),%rdi
+    0.00 :   15102d: call   13f1b0 <core::ptr::drop_in_place<pg_diskann::storage::common::VectorWrapper>>
+    0.00 :   151032: jmp    151037 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x517>
+    0.00 :   151034: mov    %rax,%r14
+    0.00 :   151037: movb   $0x2,0x50(%r13)
+    0.00 :   15103c: mov    %r14,%rdi
+    0.00 :   15103f: call   420c30 <_Unwind_Resume@plt>
+    0.00 :   151044: mov    -0x30(%rbp),%r13
+    0.00 :   151048: mov    0x90(%r13),%rsi
+    0.00 :   15104f: mov    %r12w,-0x32(%rbp)
+    0.00 :   151054: mov    %edx,-0x38(%rbp)
+    0.00 :   151057: test   %rsi,%rsi
+    0.00 :   15105a: jne    151899 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xd79>
+    0.00 :   151060: jmp    1518af <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xd8f>
+    0.00 :   151065: mov    0x10(%r13),%rax
+    0.00 :   151069: mov    0x30(%rax),%rcx
+    0.00 :   15106d: mov    0x48(%rax),%rdx
+    0.00 :   151071: cmp    %rdx,%rcx
+    0.04 :   151074: cmovb  %rcx,%rdx
+    0.00 :   151078: cmp    %rdx,0x40(%rax)
+    0.00 :   15107c: jae    151946 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xe26>
+    0.04 :   151082: movq   $0x0,0x80(%rax)
+    0.00 :   15108d: mov    0x10(%r13),%rax
+    0.00 :   151091: mov    0x30(%rax),%rdx
+    0.00 :   151095: mov    0x40(%rax),%rcx
+    0.00 :   151099: mov    0x48(%rax),%rsi
+    0.00 :   15109d: cmp    %rsi,%rdx
+    0.00 :   1510a0: cmovb  %rdx,%rsi
+    0.00 :   1510a4: cmp    %rsi,%rcx
+    0.00 :   1510a7: jae    15115a <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x63a>
+    0.00 :   1510ad: lea    0x40(%rax),%rsi
+    0.00 :   1510b1: mov    0x2dd580(%rip),%rbx        # 42e638 <_DYNAMIC+0xb68>
+    0.07 :   1510b8: jmp    1510f2 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x5d2>
+    0.00 :   1510ba: nopw   0x0(%rax,%rax,1)
+    0.00 :   1510c0: mov    0x78(%r14),%rax
+    0.07 :   1510c4: mov    %r12d,(%rax,%r15,4)
+    0.00 :   1510c8: inc    %r15
+    0.00 :   1510cb: mov    %r15,0x80(%r14)
+    0.00 :   1510d2: mov    0x10(%r13),%rax
+    0.00 :   1510d6: lea    0x40(%rax),%rsi
+    0.00 :   1510da: mov    0x30(%rax),%rdx
+    0.00 :   1510de: mov    0x40(%rax),%rcx
+    0.00 :   1510e2: mov    0x48(%rax),%rdi
+    0.00 :   1510e6: cmp    %rdi,%rdx
+    0.00 :   1510e9: cmovb  %rdx,%rdi
+    0.00 :   1510ed: cmp    %rdi,%rcx
+    0.00 :   1510f0: jae    15115a <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x63a>
+    0.04 :   1510f2: mov    0x80(%rax),%rdi
+    0.00 :   1510f9: cmp    0x48(%r13),%rdi
+    0.00 :   1510fd: jae    15115a <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x63a>
+    0.00 :   1510ff: cmp    0x38(%rax),%rdx
+    0.00 :   151103: ja     1519cf <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xeaf>
+    0.04 :   151109: mov    0x8(%rax),%rax
+    0.07 :   15110d: movb   $0x1,0x4(%rax,%rcx,8)
+    0.00 :   151112: lea    0x1(%rcx),%r8
+    0.00 :   151116: cs nopw 0x0(%rax,%rax,1)
+    0.00 :   151120: mov    %r8,%rdi
+    0.18 :   151123: cmp    %rdx,%r8
+    0.00 :   151126: jae    151133 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x613>
+    0.04 :   151128: lea    0x1(%rdi),%r8
+    0.04 :   15112c: cmpb   $0x0,0x4(%rax,%rdi,8)
+    0.18 :   151131: jne    151120 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x600>
+    0.04 :   151133: mov    %rdi,(%rsi)
+    0.04 :   151136: mov    (%rax,%rcx,8),%r12d
+    0.00 :   15113a: mov    0x10(%r13),%r14
+    0.04 :   15113e: mov    0x80(%r14),%r15
+    0.00 :   151145: cmp    0x70(%r14),%r15
+    0.00 :   151149: jne    1510c0 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x5a0>
+    0.00 :   15114f: lea    0x70(%r14),%rdi
+    0.00 :   151153: call   *%rbx
+    0.00 :   151155: jmp    1510c0 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x5a0>
+    0.00 :   15115a: lea    0x58(%r13),%rcx
+    0.00 :   15115e: movq   $0x0,0x68(%r13)
+    0.00 :   151166: mov    0x78(%rax),%rdx
+    0.00 :   15116a: mov    0x80(%rax),%rsi
+    0.04 :   151171: lea    (%rdx,%rsi,4),%rsi
+    0.00 :   151175: mov    0x28(%r13),%rdi
+    0.00 :   151179: mov    0x30(%r13),%r8
+    0.00 :   15117d: add    $0xc0,%rax
+    0.00 :   151183: mov    %rdx,0x80(%r13)
+    0.00 :   15118a: mov    %rsi,0x88(%r13)
+    0.00 :   151191: mov    %rdi,0xa8(%r13)
+    0.00 :   151198: mov    %rax,0xb0(%r13)
+    0.00 :   15119f: mov    %r8,0xb8(%r13)
+    0.00 :   1511a6: mov    %rcx,0xc0(%r13)
+    0.00 :   1511ad: lea    0xc9(%r13),%rax
+    0.00 :   1511b4: mov    %rax,-0x40(%rbp)
+    0.00 :   1511b8: movb   $0x0,0xc9(%r13)
+    0.00 :   1511c0: lea    0x70(%r13),%rax
+    0.00 :   1511c4: mov    %rax,-0x50(%rbp)
+    0.00 :   1511c8: movq   $0x0,0x90(%r13)
+    0.00 :   1511d3: movq   $0x4,0x98(%r13)
+    0.00 :   1511de: movq   $0x0,0xa0(%r13)
+    0.00 :   1511e9: movb   $0x0,0xc8(%r13)
+    0.00 :   1511f1: mov    0x80(%r13),%rax
+    0.00 :   1511f8: mov    0x88(%r13),%rcx
+    0.00 :   1511ff: mov    %rax,0x70(%r13)
+    0.00 :   151203: mov    %rcx,0x78(%r13)
+    0.00 :   151207: cmp    %rcx,%rax
+    0.00 :   15120a: je     15188b <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xd6b>
+    0.00 :   151210: lea    0x4(%rax),%rcx
+    0.00 :   151214: mov    %rcx,0x70(%r13)
+    0.00 :   151218: mov    (%rax),%eax
+    0.07 :   15121a: mov    0xa8(%r13),%rcx
+    0.00 :   151221: lea    0x90(%r13),%rdx
+    0.00 :   151228: mov    %rcx,0xd0(%r13)
+    0.00 :   15122f: mov    %rdx,0xd8(%r13)
+    0.00 :   151236: mov    %eax,0xf8(%r13)
+    0.00 :   15123d: movb   $0x0,0xfc(%r13)
+    0.00 :   151245: lea    0xd0(%r13),%r14
+    0.00 :   15124c: lea    -0x98(%rbp),%rdi
+    0.00 :   151253: mov    %r14,%rsi
+    0.00 :   151256: call   14b020 <<&mut T as diskann::provider::NeighborAccessor>::get_neighbors::{{closure}}>
+    0.00 :   15125b: movzbl -0x98(%rbp),%ebx
+    0.00 :   151262: cmp    $0x4,%bl
+    0.00 :   151265: je     1519a8 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xe88>
+    0.00 :   15126b: mov    %r14,-0xc8(%rbp)
+    0.00 :   151272: movzbl -0x97(%rbp),%r14d
+    0.00 :   15127a: movzwl -0x96(%rbp),%r12d
+    0.04 :   151282: mov    -0x94(%rbp),%edx
+    0.00 :   151288: mov    -0x90(%rbp),%r15
+    0.00 :   15128f: cmpb   $0x3,0xfc(%r13)
+    0.00 :   151297: jne    1512ba <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x79a>
+    0.00 :   151299: movzbl 0xe8(%r13),%eax
+    0.00 :   1512a1: add    $0xfd,%al
+    0.00 :   1512a3: cmp    $0x2,%al
+    0.00 :   1512a5: jb     1512ba <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x79a>
+    0.00 :   1512a7: lea    0xf0(%r13),%rdi
+    0.00 :   1512ae: mov    %edx,-0x48(%rbp)
+    0.00 :   1512b1: call   *0x2dcb21(%rip)        # 42ddd8 <_DYNAMIC+0x308>
+    0.00 :   1512b7: mov    -0x48(%rbp),%edx
+    0.00 :   1512ba: cmp    $0x3,%bl
+    0.00 :   1512bd: jne    151044 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x524>
+    0.00 :   1512c3: mov    -0x30(%rbp),%rax
+    0.00 :   1512c7: mov    0xa0(%rax),%rax
+    0.00 :   1512ce: test   %rax,%rax
+    0.00 :   1512d1: je     15186c <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xd4c>
+    0.04 :   1512d7: mov    -0x30(%rbp),%rcx
+    0.00 :   1512db: mov    0xb0(%rcx),%r13
+    0.00 :   1512e2: mov    0x98(%rcx),%r12
+    0.00 :   1512e9: cmpq   $0x0,0x18(%r13)
+    0.00 :   1512ee: je     1513ac <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x88c>
+    0.00 :   1512f4: mov    0x2dd605(%rip),%rcx        # 42e900 <_DYNAMIC+0xe30>
+    0.00 :   1512fb: mov    (%rcx),%rsi
+    0.00 :   1512fe: mov    0x20(%r13),%rdi
+    0.00 :   151302: mov    0x0(%r13),%r8
+    0.00 :   151306: mov    0x8(%r13),%r9
+    0.00 :   15130a: xor    %ecx,%ecx
+    0.00 :   15130c: vpcmpeqd %xmm0,%xmm0,%xmm0
+    0.00 :   151310: mov    (%r12,%rcx,4),%r10d
+    0.00 :   151314: mov    %r10,%rdx
+    0.00 :   151317: xor    %rdi,%rdx
+    0.04 :   15131a: mulx   %rsi,%r11,%rdx
+    0.04 :   15131f: xor    %r11,%rdx
+    0.00 :   151322: mov    %rdx,%r11
+    0.04 :   151325: shr    $0x39,%r11
+    0.04 :   151329: vmovd  %r11d,%xmm1
+    0.00 :   15132e: vpbroadcastb %xmm1,%xmm1
+    0.00 :   151333: xor    %r11d,%r11d
+    0.07 :   151336: and    %r9,%rdx
+    0.07 :   151339: vmovdqu (%r8,%rdx,1),%xmm2
+    0.39 :   15133f: vpcmpeqb %xmm1,%xmm2,%xmm3
+    0.14 :   151343: vpmovmskb %xmm3,%ebx
+    0.00 :   151347: test   %ebx,%ebx
+    0.00 :   151349: je     151380 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x860>
+    0.07 :   15134b: xor    %r14d,%r14d
+    0.07 :   15134e: tzcnt  %ebx,%r14d
+    0.00 :   151353: add    %rdx,%r14
+    0.00 :   151356: and    %r9,%r14
+    0.04 :   151359: shl    $0x2,%r14
+    0.04 :   15135d: mov    %r8,%r15
+    0.00 :   151360: sub    %r14,%r15
+    0.04 :   151363: cmp    -0x4(%r15),%r10d
+    0.00 :   151367: je     1513c0 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x8a0>
+    0.00 :   151369: lea    -0x1(%rbx),%r14d
+    0.00 :   15136d: and    %bx,%r14w
+    0.00 :   151371: mov    %r14d,%ebx
+    0.00 :   151374: jne    15134b <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x82b>
+    0.00 :   151376: cs nopw 0x0(%rax,%rax,1)
+    0.11 :   151380: vpcmpeqb %xmm0,%xmm2,%xmm2
+    0.07 :   151384: vpmovmskb %xmm2,%ebx
+    0.00 :   151388: test   %ebx,%ebx
+    0.00 :   15138a: jne    1513a0 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x880>
+    0.04 :   15138c: add    %r11,%rdx
+    0.04 :   15138f: add    $0x10,%rdx
+    0.00 :   151393: add    $0x10,%r11
+    0.00 :   151397: jmp    151336 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x816>
+    0.00 :   151399: nopl   0x0(%rax)
+    0.00 :   1513a0: inc    %rcx
+    0.00 :   1513a3: cmp    %rax,%rcx
+    0.00 :   1513a6: jne    151310 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x7f0>
+    0.00 :   1513ac: lea    (%r12,%rax,4),%rax
+    0.00 :   1513b0: mov    %rax,-0xb0(%rbp)
+    0.00 :   1513b7: mov    -0x30(%rbp),%rdx
+    0.00 :   1513bb: jmp    1514f5 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x9d5>
+    0.04 :   1513c0: lea    0x1(%rcx),%rsi
+    0.04 :   1513c4: cmp    %rax,%rsi
+    0.00 :   1513c7: jae    1514cb <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x9ab>
+    0.00 :   1513cd: vpcmpeqd %xmm0,%xmm0,%xmm0
+    0.00 :   1513d1: mov    %r13,%rbx
+    0.00 :   1513d4: jmp    15145b <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x93b>
+    0.00 :   1513d9: nopl   0x0(%rax)
+    0.28 :   1513e0: and    %r9,%rdx
+    0.07 :   1513e3: vmovdqu (%r8,%rdx,1),%xmm2
+    1.38 :   1513e9: vpcmpeqb %xmm1,%xmm2,%xmm3
+    0.95 :   1513ed: vpmovmskb %xmm3,%r11d
+    0.21 :   1513f1: test   %r11d,%r11d
+    0.00 :   1513f4: je     151430 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x910>
+    0.21 :   1513f6: xor    %ebx,%ebx
+    0.50 :   1513f8: tzcnt  %r11d,%ebx
+    0.42 :   1513fd: add    %rdx,%rbx
+    0.18 :   151400: and    %r9,%rbx
+    0.92 :   151403: shl    $0x2,%rbx
+    0.11 :   151407: mov    %r8,%r14
+    0.04 :   15140a: sub    %rbx,%r14
+    0.21 :   15140d: cmp    -0x4(%r14),%edi
+    0.00 :   151411: je     151450 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x930>
+    0.57 :   151413: lea    -0x1(%r11),%ebx
+    0.18 :   151417: and    %r11w,%bx
+    0.00 :   15141b: mov    %ebx,%r11d
+    0.00 :   15141e: mov    %r13,%rbx
+    0.00 :   151421: jne    1513f6 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x8d6>
+    0.04 :   151423: data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.39 :   151430: vpcmpeqb %xmm0,%xmm2,%xmm2
+    1.06 :   151434: vpmovmskb %xmm2,%r11d
+    0.00 :   151438: test   %r11d,%r11d
+    0.00 :   15143b: jne    1514a0 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x980>
+    0.14 :   15143d: add    %r10,%rdx
+    0.35 :   151440: add    $0x10,%rdx
+    0.00 :   151444: add    $0x10,%r10
+    0.00 :   151448: jmp    1513e0 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x8c0>
+    0.00 :   15144a: nopw   0x0(%rax,%rax,1)
+    1.70 :   151450: mov    %r13,%rbx
+    0.00 :   151453: inc    %rsi
+    0.04 :   151456: cmp    %rax,%rsi
+    0.00 :   151459: je     1514af <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x98f>
+    0.04 :   15145b: mov    (%r12,%rsi,4),%edi
+    0.14 :   15145f: cmpq   $0x0,0x18(%rbx)
+    0.32 :   151464: je     1514a0 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x980>
+    0.18 :   151466: mov    0x20(%rbx),%rdx
+    0.07 :   15146a: xor    %rdi,%rdx
+    0.42 :   15146d: mov    0x2dd48c(%rip),%r8        # 42e900 <_DYNAMIC+0xe30>
+    0.07 :   151474: mulx   (%r8),%r8,%rdx
+    0.28 :   151479: xor    %r8,%rdx
+    0.14 :   15147c: mov    %rdx,%r10
+    0.11 :   15147f: shr    $0x39,%r10
+    0.21 :   151483: mov    (%rbx),%r8
+    0.11 :   151486: mov    0x8(%rbx),%r9
+    0.57 :   15148a: vmovd  %r10d,%xmm1
+    0.28 :   15148f: vpbroadcastb %xmm1,%xmm1
+    0.21 :   151494: xor    %r10d,%r10d
+    0.14 :   151497: jmp    1513e0 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x8c0>
+    0.00 :   15149c: nopl   0x0(%rax)
+    0.21 :   1514a0: mov    %edi,(%r12,%rcx,4)
+    0.14 :   1514a4: inc    %rcx
+    0.07 :   1514a7: inc    %rsi
+    0.00 :   1514aa: cmp    %rax,%rsi
+    0.00 :   1514ad: jne    15145b <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x93b>
+    0.00 :   1514af: mov    -0x30(%rbp),%rax
+    0.28 :   1514b3: mov    0x98(%rax),%r12
+    0.00 :   1514ba: mov    %rcx,0xa0(%rax)
+    0.00 :   1514c1: test   %rcx,%rcx
+    0.00 :   1514c4: jne    1514df <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x9bf>
+    0.00 :   1514c6: jmp    15186c <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xd4c>
+    0.00 :   1514cb: mov    -0x30(%rbp),%rax
+    0.00 :   1514cf: mov    %rcx,0xa0(%rax)
+    0.00 :   1514d6: test   %rcx,%rcx
+    0.00 :   1514d9: je     15186c <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xd4c>
+    0.04 :   1514df: lea    (%r12,%rcx,4),%rax
+    0.00 :   1514e3: mov    %rax,-0xb0(%rbp)
+    0.04 :   1514ea: mov    -0x30(%rbp),%rdx
+    0.00 :   1514ee: mov    0xb0(%rdx),%r13
+    0.00 :   1514f5: mov    0xa8(%rdx),%rax
+    0.00 :   1514fc: mov    0xb8(%rdx),%rcx
+    0.00 :   151503: mov    (%rax),%r14
+    0.04 :   151506: mov    (%rcx),%rax
+    0.04 :   151509: mov    %rax,-0xe0(%rbp)
+    0.04 :   151510: mov    0x8(%rcx),%rax
+    0.00 :   151514: mov    %rax,-0xd8(%rbp)
+    0.00 :   15151b: mov    0x10(%rcx),%rax
+    0.00 :   15151f: mov    %rax,-0xd0(%rbp)
+    0.00 :   151526: mov    0xc0(%rdx),%rax
+    0.00 :   15152d: mov    %rax,-0x58(%rbp)
+    0.00 :   151531: mov    %r13,-0xb8(%rbp)
+    0.00 :   151538: lea    0x20(%r13),%rax
+    0.00 :   15153c: mov    %rax,-0xc0(%rbp)
+    0.00 :   151543: lea    0x2d29f6(%rip),%rax        # 423f40 <__frame_dummy_init_array_entry+0x2168>
+    0.00 :   15154a: mov    %rax,-0xa0(%rbp)
+    0.00 :   151551: mov    -0xb8(%rbp),%r13
+    0.00 :   151558: nopl   0x0(%rax,%rax,1)
+    0.00 :   151560: mov    0xa8(%r14),%rcx
+    0.07 :   151567: test   %rcx,%rcx
+    0.00 :   15156a: je     151a07 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xee7>
+    0.11 :   151570: mov    0x90(%r14),%r9
+    0.00 :   151577: test   %r9,%r9
+    0.00 :   15157a: je     1519f9 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xed9>
+    0.04 :   151580: mov    %r12,-0x48(%rbp)
+    0.00 :   151584: mov    (%r12),%r15d
+    0.00 :   151588: mov    0x58(%r14),%r8d
+    0.07 :   15158c: mov    0x70(%r14),%edi
+    0.00 :   151590: mov    0x88(%r14),%esi
+    0.04 :   151597: cmp    %rcx,%r15
+    0.00 :   15159a: jb     1515c0 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xaa0>
+    0.18 :   15159c: mov    %r15d,%eax
+    0.00 :   15159f: xor    %edx,%edx
+    0.07 :   1515a1: div    %ecx
+    0.21 :   1515a3: mov    %edx,%r12d
+    0.04 :   1515a6: mov    %eax,%ecx
+    0.07 :   1515a8: cmp    %r9,%r12
+    0.00 :   1515ab: jae    1515ca <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xaaa>
+    0.00 :   1515ad: xor    %eax,%eax
+    0.00 :   1515af: jmp    1515d5 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xab5>
+    0.00 :   1515b1: data16 data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   1515c0: xor    %ecx,%ecx
+    0.00 :   1515c2: mov    %r15,%r12
+    0.00 :   1515c5: cmp    %r9,%r12
+    0.00 :   1515c8: jb     1515ad <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xa8d>
+    0.04 :   1515ca: mov    %r12d,%eax
+    0.00 :   1515cd: xor    %edx,%edx
+    0.04 :   1515cf: div    %r9d
+    0.14 :   1515d2: mov    %edx,%r12d
+    0.11 :   1515d5: mov    0x98(%r14),%rbx
+    0.00 :   1515dc: imul   0xdc(%r14),%ecx
+    0.00 :   1515e4: add    %r8d,%edi
+    0.04 :   1515e7: add    %eax,%esi
+    0.00 :   1515e9: add    %edi,%esi
+    0.04 :   1515eb: add    0xd8(%r14),%esi
+    0.00 :   1515f2: add    %ecx,%esi
+    0.00 :   1515f4: mov    %r14,%rdi
+    0.21 :   1515f7: call   *0x2dce13(%rip)        # 42e410 <_DYNAMIC+0x940>
+    0.04 :   1515fd: imul   %rbx,%r12
+    0.00 :   151601: lea    (%r12,%rbx,1),%rsi
+    0.00 :   151605: movabs $0x8000000000000001,%rcx
+    0.14 :   15160f: mov    %rcx,-0x98(%rbp)
+    0.00 :   151616: mov    %r12,-0x90(%rbp)
+    0.00 :   15161d: mov    %rsi,-0x88(%rbp)
+    0.00 :   151624: mov    %eax,-0x80(%rbp)
+    0.04 :   151627: test   %eax,%eax
+    0.00 :   151629: js     151650 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xb30>
+    0.00 :   15162b: mov    0x2dc81e(%rip),%rcx        # 42de50 <BufferBlocks@Base>
+    0.00 :   151632: mov    (%rcx),%rcx
+    0.00 :   151635: mov    %eax,%eax
+    0.25 :   151637: shl    $0xd,%rax
+    0.00 :   15163b: add    %rcx,%rax
+    0.00 :   15163e: add    $0xffffffffffffe000,%rax
+    0.00 :   151644: test   %rax,%rax
+    0.00 :   151647: jne    151669 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xb49>
+    0.00 :   151649: jmp    1519ea <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xeca>
+    0.00 :   15164e: xchg   %ax,%ax
+    0.00 :   151650: mov    0x2dc801(%rip),%rcx        # 42de58 <LocalBufferBlockPointers@Base>
+    0.00 :   151657: mov    (%rcx),%rcx
+    0.00 :   15165a: not    %eax
+    0.00 :   15165c: mov    (%rcx,%rax,8),%rax
+    0.00 :   151660: test   %rax,%rax
+    0.00 :   151663: je     1519ea <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xeca>
+    0.11 :   151669: movzwl 0xc(%rax),%edx
+   76.20 :   15166d: add    $0xffffffffffffffe8,%rdx
+    0.60 :   151671: cmp    %r12,%rsi
+    0.00 :   151674: jb     1519bd <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xe9d>
+    0.00 :   15167a: cmp    %rdx,%rsi
+    0.00 :   15167d: ja     1519bd <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xe9d>
+    0.04 :   151683: lea    (%rax,%r12,1),%rdx
+    0.00 :   151687: add    $0x18,%rdx
+    0.00 :   15168b: shr    $0x2,%rbx
+    0.00 :   15168f: mov    -0xe0(%rbp),%rdi
+    0.00 :   151696: mov    -0xd8(%rbp),%rsi
+    0.00 :   15169d: mov    %rbx,%rcx
+    0.35 :   1516a0: call   *-0xd0(%rbp)
+    0.00 :   1516a6: vmovd  %xmm0,-0x5c(%rbp)
+    0.35 :   1516ab: mov    0x20(%r13),%rdx
+    0.00 :   1516af: xor    %r15,%rdx
+    0.00 :   1516b2: mov    0x2dd247(%rip),%rax        # 42e900 <_DYNAMIC+0xe30>
+    0.00 :   1516b9: mulx   (%rax),%r12,%rbx
+    0.00 :   1516be: cmpq   $0x0,0x10(%r13)
+    0.00 :   1516c3: je     151838 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xd18>
+    0.00 :   1516c9: addq   $0x4,-0x48(%rbp)
+    0.35 :   1516ce: xor    %r12,%rbx
+    0.00 :   1516d1: mov    0x0(%r13),%rax
+    0.00 :   1516d5: mov    0x8(%r13),%rdx
+    0.00 :   1516d9: mov    %rbx,%rcx
+    0.00 :   1516dc: shr    $0x39,%rcx
+    0.00 :   1516e0: vmovd  %ecx,%xmm0
+    0.04 :   1516e4: vpbroadcastb %xmm0,%xmm0
+    0.14 :   1516e9: xor    %r8d,%r8d
+    0.00 :   1516ec: xor    %edi,%edi
+    0.11 :   1516ee: and    %rdx,%rbx
+    0.00 :   1516f1: vmovdqu (%rax,%rbx,1),%xmm1
+    0.04 :   1516f6: vpcmpeqb %xmm0,%xmm1,%xmm2
+    0.00 :   1516fa: vpmovmskb %xmm2,%r9d
+    0.00 :   1516fe: test   %r9d,%r9d
+    0.00 :   151701: je     151740 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xc20>
+    0.00 :   151703: xor    %r10d,%r10d
+    0.00 :   151706: tzcnt  %r9d,%r10d
+    0.00 :   15170b: add    %rbx,%r10
+    0.00 :   15170e: and    %rdx,%r10
+    0.00 :   151711: shl    $0x2,%r10
+    0.00 :   151715: mov    %rax,%r11
+    0.00 :   151718: sub    %r10,%r11
+    0.00 :   15171b: cmp    -0x4(%r11),%r15d
+    0.00 :   15171f: je     151819 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xcf9>
+    0.04 :   151725: lea    -0x1(%r9),%r10d
+    0.00 :   151729: and    %r9w,%r10w
+    0.00 :   15172d: mov    %r10d,%r9d
+    0.00 :   151730: jne    151703 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xbe3>
+    0.04 :   151732: data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   151740: cmp    $0x1,%r8
+    0.00 :   151744: je     151758 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xc38>
+    0.35 :   151746: vpmovmskb %xmm1,%esi
+    0.00 :   15174a: test   %esi,%esi
+    0.00 :   15174c: je     151771 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xc51>
+    0.04 :   15174e: tzcnt  %esi,%esi
+    0.04 :   151752: add    %rbx,%rsi
+    0.00 :   151755: and    %rdx,%rsi
+    0.00 :   151758: vpcmpeqd %xmm2,%xmm2,%xmm2
+    0.00 :   15175c: vpcmpeqb %xmm2,%xmm1,%xmm1
+    0.00 :   151760: vpmovmskb %xmm1,%r8d
+    0.21 :   151764: test   %r8d,%r8d
+    0.00 :   151767: jne    151790 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xc70>
+    0.00 :   151769: mov    $0x1,%r8d
+    0.00 :   15176f: jmp    151774 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xc54>
+    0.00 :   151771: xor    %r8d,%r8d
+    0.00 :   151774: add    %rdi,%rbx
+    0.00 :   151777: add    $0x10,%rbx
+    0.00 :   15177b: add    $0x10,%rdi
+    0.00 :   15177f: jmp    1516ee <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xbce>
+    0.00 :   151784: data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.07 :   151790: movzbl (%rax,%rsi,1),%edi
+    0.00 :   151794: test   %dil,%dil
+    0.00 :   151797: jns    151857 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xd37>
+    0.00 :   15179d: and    $0x1,%dil
+    0.04 :   1517a1: movzbl %dil,%edi
+    0.11 :   1517a5: lea    -0x10(%rsi),%r8
+    0.00 :   1517a9: and    %rdx,%r8
+    0.00 :   1517ac: mov    %cl,(%rax,%rsi,1)
+    0.25 :   1517af: mov    %cl,0x10(%rax,%r8,1)
+    0.00 :   1517b4: mov    -0xb8(%rbp),%rcx
+    0.11 :   1517bb: vmovdqu 0x10(%rcx),%xmm0
+    0.00 :   1517c0: vpbroadcastd -0xf65dd(%rip),%xmm1        # 5b1ec <GCC_except_table365+0x568>
+    0.00 :   1517c9: vpinsrq $0x0,%rdi,%xmm1,%xmm1
+    0.00 :   1517cf: vpsubq %xmm1,%xmm0,%xmm0
+    0.00 :   1517d3: vmovdqu %xmm0,0x10(%rcx)
+    0.14 :   1517d8: shl    $0x2,%rsi
+    0.00 :   1517dc: neg    %rsi
+    0.04 :   1517df: mov    %r15d,-0x4(%rax,%rsi,1)
+    0.00 :   1517e4: mov    -0x58(%rbp),%rax
+    0.00 :   1517e8: mov    0x10(%rax),%rbx
+    0.00 :   1517ec: cmp    (%rax),%rbx
+    0.00 :   1517ef: jne    1517fb <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xcdb>
+    0.00 :   1517f1: mov    -0x58(%rbp),%rdi
+    0.00 :   1517f5: call   *0x2dd14d(%rip)        # 42e948 <_DYNAMIC+0xe78>
+    0.04 :   1517fb: mov    -0x58(%rbp),%rcx
+    0.00 :   1517ff: mov    0x8(%rcx),%rax
+    0.25 :   151803: mov    %r15d,(%rax,%rbx,8)
+    0.04 :   151807: vmovd  -0x5c(%rbp),%xmm0
+    0.04 :   15180c: vmovd  %xmm0,0x4(%rax,%rbx,8)
+    0.00 :   151812: inc    %rbx
+    0.00 :   151815: mov    %rbx,0x10(%rcx)
+    0.00 :   151819: lea    -0x98(%rbp),%rdi
+    0.04 :   151820: call   13f1b0 <core::ptr::drop_in_place<pg_diskann::storage::common::VectorWrapper>>
+    0.04 :   151825: mov    -0x48(%rbp),%r12
+    0.00 :   151829: cmp    -0xb0(%rbp),%r12
+    0.00 :   151830: jne    151560 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xa40>
+    0.00 :   151836: jmp    15186c <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xd4c>
+    0.00 :   151838: mov    $0x1,%esi
+    0.04 :   15183d: mov    %r13,%rdi
+    0.00 :   151840: mov    -0xc0(%rbp),%rdx
+    0.00 :   151847: mov    $0x1,%ecx
+    0.00 :   15184c: call   *0x2dd10e(%rip)        # 42e960 <_DYNAMIC+0xe90>
+    0.00 :   151852: jmp    1516c9 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xba9>
+    0.00 :   151857: vmovdqa (%rax),%xmm0
+    0.00 :   15185b: vpmovmskb %xmm0,%esi
+    0.00 :   15185f: tzcnt  %esi,%esi
+    0.00 :   151863: movzbl (%rax,%rsi,1),%edi
+    0.00 :   151867: jmp    15179d <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xc7d>
+    0.00 :   15186c: mov    -0xc8(%rbp),%rax
+    0.04 :   151873: movb   $0x4,(%rax)
+    0.04 :   151876: mov    -0x30(%rbp),%r13
+    0.00 :   15187a: mov    0x70(%r13),%rax
+    0.00 :   15187e: mov    0x78(%r13),%rcx
+    0.00 :   151882: cmp    %rcx,%rax
+    0.00 :   151885: jne    151210 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x6f0>
+    0.00 :   15188b: mov    0x90(%r13),%rsi
+    0.00 :   151892: mov    $0x3,%bl
+    0.00 :   151894: test   %rsi,%rsi
+    0.00 :   151897: je     1518af <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xd8f>
+    0.00 :   151899: mov    0x98(%r13),%rdi
+    0.00 :   1518a0: shl    $0x2,%rsi
+    0.00 :   1518a4: mov    $0x4,%edx
+    0.00 :   1518a9: call   *0x2dc581(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   1518af: mov    -0x40(%rbp),%rax
+    0.00 :   1518b3: movb   $0x1,(%rax)
+    0.00 :   1518b6: mov    -0x50(%rbp),%rdi
+    0.00 :   1518ba: call   13fa10 <core::ptr::drop_in_place<<pg_diskann::storage::provider::QuantAccessor<pg_diskann::storage::index_store::PgIndexStore<u8>> as diskann::graph::glue::ExpandBeam<[f32]>>::expand_beam<core::iter::adapters::copied::Copied<core::slice::iter::Iter<u32>>,diskann::graph::glue::NotInMut<u32>,diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<u8>,pg_diskann::storage::provider::ProductQuantizer>>::start_paged_search_with_init_ids<pg_diskann::storage::common::Quantized,[f32]>::{{closure}}::{{closure}}>::{{closure}}>>
+    0.00 :   1518bf: cmp    $0x3,%bl
+    0.00 :   1518c2: jne    15191d <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xdfd>
+    0.00 :   1518c4: mov    0x10(%r13),%rbx
+    0.00 :   1518c8: mov    0x68(%r13),%rcx
+    0.00 :   1518cc: xor    %eax,%eax
+    0.04 :   1518ce: test   %rcx,%rcx
+    0.00 :   1518d1: je     151902 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xde2>
+    0.00 :   1518d3: mov    0x60(%r13),%r14
+    0.00 :   1518d7: lea    (%r14,%rcx,8),%r15
+    0.00 :   1518db: nopl   0x0(%rax,%rax,1)
+    0.14 :   1518e0: mov    (%r14),%esi
+    0.18 :   1518e3: vmovd  0x4(%r14),%xmm0
+    0.11 :   1518e9: mov    %rbx,%rdi
+    0.04 :   1518ec: call   162470 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert>
+    0.04 :   1518f1: add    $0x8,%r14
+    0.00 :   1518f5: cmp    %r15,%r14
+    0.00 :   1518f8: jne    1518e0 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xdc0>
+    0.07 :   1518fa: mov    0x10(%r13),%rbx
+    0.21 :   1518fe: mov    0x68(%r13),%rax
+    0.00 :   151902: add    %eax,0xec(%rbx)
+    0.07 :   151908: mov    0x10(%r13),%rax
+    0.00 :   15190c: mov    0x80(%rax),%ecx
+    0.28 :   151912: add    %ecx,0xe8(%rax)
+    0.04 :   151918: jmp    151065 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x545>
+    0.00 :   15191d: mov    0x58(%r13),%rsi
+    0.00 :   151921: test   %rsi,%rsi
+    0.00 :   151924: je     151939 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xe19>
+    0.00 :   151926: mov    0x60(%r13),%rdi
+    0.00 :   15192a: shl    $0x3,%rsi
+    0.00 :   15192e: mov    $0x4,%edx
+    0.00 :   151933: call   *0x2dc4f7(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   151939: mov    %r15,%rcx
+    0.00 :   15193c: mov    -0x38(%rbp),%r15d
+    0.00 :   151940: movzwl -0x32(%rbp),%edi
+    0.00 :   151944: jmp    151977 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xe57>
+    0.00 :   151946: mov    0xe8(%rax),%ecx
+    0.00 :   15194c: mov    0xec(%rax),%r15d
+    0.00 :   151953: mov    0x58(%r13),%rsi
+    0.00 :   151957: mov    $0x3,%bl
+    0.00 :   151959: test   %rsi,%rsi
+    0.00 :   15195c: je     151977 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xe57>
+    0.00 :   15195e: mov    0x60(%r13),%rdi
+    0.00 :   151962: shl    $0x3,%rsi
+    0.00 :   151966: mov    $0x4,%edx
+    0.00 :   15196b: mov    %rcx,%r14
+    0.00 :   15196e: call   *0x2dc4bc(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   151974: mov    %r14,%rcx
+    0.00 :   151977: mov    -0xa8(%rbp),%rax
+    0.00 :   15197e: mov    %bl,(%rax)
+    0.00 :   151980: mov    %r14b,0x1(%rax)
+    0.00 :   151984: mov    %di,0x2(%rax)
+    0.00 :   151988: mov    %r15d,0x4(%rax)
+    0.00 :   15198c: mov    %rcx,0x8(%rax)
+    0.00 :   151990: mov    $0x1,%al
+    0.00 :   151992: mov    %al,0x50(%r13)
+    0.00 :   151996: add    $0xb8,%rsp
+    0.00 :   15199d: pop    %rbx
+    0.00 :   15199e: pop    %r12
+    0.00 :   1519a0: pop    %r13
+    0.00 :   1519a2: pop    %r14
+    0.00 :   1519a4: pop    %r15
+    0.00 :   1519a6: pop    %rbp
+    0.00 :   1519a7: ret
+    0.00 :   1519a8: mov    -0x40(%rbp),%rax
+    0.00 :   1519ac: movb   $0x3,(%rax)
+    0.00 :   1519af: mov    -0xa8(%rbp),%rax
+    0.00 :   1519b6: movb   $0x4,(%rax)
+    0.00 :   1519b9: mov    $0x4,%al
+    0.00 :   1519bb: jmp    151992 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xe72>
+    0.00 :   1519bd: lea    0x2d056c(%rip),%rcx        # 421f30 <__frame_dummy_init_array_entry+0x158>
+    0.00 :   1519c4: mov    %r12,%rdi
+    0.00 :   1519c7: call   *0x2dc7db(%rip)        # 42e1a8 <_DYNAMIC+0x6d8>
+    0.00 :   1519cd: jmp    151a14 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xef4>
+    0.00 :   1519cf: lea    -0xed100(%rip),%rdi        # 648d6 <pg_diskann::Pg_magic_func::MY_MAGIC+0x22e6>
+    0.00 :   1519d6: lea    0x2d4373(%rip),%rdx        # 425d50 <__frame_dummy_init_array_entry+0x3f78>
+    0.00 :   1519dd: mov    $0x2c,%esi
+    0.00 :   1519e2: call   *0x2dc390(%rip)        # 42dd78 <_DYNAMIC+0x2a8>
+    0.00 :   1519e8: jmp    151a14 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xef4>
+    0.00 :   1519ea: lea    0x2d08b7(%rip),%rdi        # 4222a8 <__frame_dummy_init_array_entry+0x4d0>
+    0.00 :   1519f1: call   *0x2dc3f9(%rip)        # 42ddf0 <_DYNAMIC+0x320>
+    0.00 :   1519f7: jmp    151a14 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xef4>
+    0.00 :   1519f9: lea    0x2d2558(%rip),%rax        # 423f58 <__frame_dummy_init_array_entry+0x2180>
+    0.00 :   151a00: mov    %rax,-0xa0(%rbp)
+    0.00 :   151a07: mov    -0xa0(%rbp),%rdi
+    0.00 :   151a0e: call   *0x2dc7cc(%rip)        # 42e1e0 <_DYNAMIC+0x710>
+    0.00 :   151a14: ud2
+    0.00 :   151a16: mov    %rax,%r14
+    0.00 :   151a19: jmp    151a83 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf63>
+    0.00 :   151a1b: mov    %rax,%r14
+    0.00 :   151a1e: cmpb   $0x3,0xfc(%r13)
+    0.00 :   151a26: jne    151a39 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf19>
+    0.00 :   151a28: mov    -0x30(%rbp),%rax
+    0.00 :   151a2c: movzbl 0xe8(%rax),%eax
+    0.00 :   151a33: add    $0xfd,%al
+    0.00 :   151a35: cmp    $0x2,%al
+    0.00 :   151a37: jae    151a3f <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf1f>
+    0.00 :   151a39: mov    -0x30(%rbp),%r13
+    0.00 :   151a3d: jmp    151a83 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf63>
+    0.00 :   151a3f: mov    -0x30(%rbp),%r13
+    0.00 :   151a43: lea    0xf0(%r13),%rdi
+    0.00 :   151a4a: call   *0x2dc388(%rip)        # 42ddd8 <_DYNAMIC+0x308>
+    0.00 :   151a50: jmp    151a83 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf63>
+    0.00 :   151a52: jmp    151a6b <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf4b>
+    0.00 :   151a54: jmp    151a6b <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf4b>
+    0.00 :   151a56: jmp    151a70 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf50>
+    0.00 :   151a58: jmp    151a5a <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf3a>
+    0.00 :   151a5a: mov    %rax,%r14
+    0.00 :   151a5d: mov    -0x30(%rbp),%r13
+    0.00 :   151a61: jmp    151a83 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf63>
+    0.00 :   151a63: jmp    151a6b <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf4b>
+    0.00 :   151a65: call   *0x2dc475(%rip)        # 42dee0 <_DYNAMIC+0x410>
+    0.00 :   151a6b: mov    %rax,%r14
+    0.00 :   151a6e: jmp    151ab5 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf95>
+    0.00 :   151a70: mov    %rax,%r14
+    0.00 :   151a73: mov    -0x30(%rbp),%r13
+    0.00 :   151a77: lea    -0x98(%rbp),%rdi
+    0.00 :   151a7e: call   13f1b0 <core::ptr::drop_in_place<pg_diskann::storage::common::VectorWrapper>>
+    0.00 :   151a83: mov    0x90(%r13),%rsi
+    0.00 :   151a8a: test   %rsi,%rsi
+    0.00 :   151a8d: je     151aa5 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0xf85>
+    0.00 :   151a8f: mov    0x98(%r13),%rdi
+    0.00 :   151a96: shl    $0x2,%rsi
+    0.00 :   151a9a: mov    $0x4,%edx
+    0.00 :   151a9f: call   *0x2dc38b(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   151aa5: mov    -0x40(%rbp),%rax
+    0.00 :   151aa9: movb   $0x2,(%rax)
+    0.00 :   151aac: mov    -0x50(%rbp),%rdi
+    0.00 :   151ab0: call   13fa10 <core::ptr::drop_in_place<<pg_diskann::storage::provider::QuantAccessor<pg_diskann::storage::index_store::PgIndexStore<u8>> as diskann::graph::glue::ExpandBeam<[f32]>>::expand_beam<core::iter::adapters::copied::Copied<core::slice::iter::Iter<u32>>,diskann::graph::glue::NotInMut<u32>,diskann::graph::index::DiskANNIndex<pg_diskann::storage::provider::PgDataProvider<pg_diskann::storage::index_store::PgIndexStore<u8>,pg_diskann::storage::provider::ProductQuantizer>>::start_paged_search_with_init_ids<pg_diskann::storage::common::Quantized,[f32]>::{{closure}}::{{closure}}>::{{closure}}>>
+    0.00 :   151ab5: mov    0x58(%r13),%rsi
+    0.00 :   151ab9: test   %rsi,%rsi
+    0.00 :   151abc: je     151037 <diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}+0x517>
+    0.00 :   151ac2: mov    0x60(%r13),%rdi
+    0.00 :   151ac6: shl    $0x3,%rsi
+    0.00 :   151aca: mov    $0x4,%edx
+    0.00 :   151acf: call   *0x2dc35b(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   151ad5: movb   $0x2,0x50(%r13)
+    0.00 :   151ada: mov    %r14,%rdi
+    0.00 :   151add: call   420c30 <_Unwind_Resume@plt>
+    0.00 :   151ae2: call   *0x2dc3f8(%rip)        # 42dee0 <_DYNAMIC+0x410>
+    0.00 :   151ae8: call   *0x2dc3f2(%rip)        # 42dee0 <_DYNAMIC+0x410>
+ Percent |	Source code & Disassembly of pg_diskann.so for cpu-clock (2547 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000162470 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert>:
+    0.43 :   162470: push   %rbp
+    0.00 :   162471: mov    %rsp,%rbp
+    0.00 :   162474: push   %r15
+    0.00 :   162476: push   %r14
+    0.00 :   162478: push   %r13
+    0.00 :   16247a: push   %r12
+    0.04 :   16247c: push   %rbx
+    0.04 :   16247d: sub    $0x18,%rsp
+    0.27 :   162481: mov    %esi,%r14d
+    0.00 :   162484: mov    %rdi,%rbx
+    0.00 :   162487: mov    0x30(%rdi),%r15
+    0.04 :   16248b: mov    0x38(%rdi),%rax
+    0.08 :   16248f: cmpb   $0x0,0x50(%rdi)
+    0.12 :   162493: je     1624dd <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x6d>
+    0.00 :   162495: cmp    %rax,%r15
+    0.00 :   162498: jne    1624f6 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x86>
+    0.00 :   16249a: shr    $1,%r15
+    0.00 :   16249d: cmp    $0x1,%r15
+    0.00 :   1624a1: adc    $0x0,%r15
+    0.00 :   1624a5: mov    (%rbx),%rax
+    0.00 :   1624a8: mov    0x10(%rbx),%rsi
+    0.00 :   1624ac: sub    %rsi,%rax
+    0.00 :   1624af: cmp    %rax,%r15
+    0.00 :   1624b2: ja     162748 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x2d8>
+    0.04 :   1624b8: mov    0x18(%rbx),%rax
+    0.00 :   1624bc: mov    0x28(%rbx),%rsi
+    0.00 :   1624c0: sub    %rsi,%rax
+    0.00 :   1624c3: cmp    %rax,%r15
+    0.00 :   1624c6: ja     16276d <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x2fd>
+    0.00 :   1624cc: add    0x38(%rbx),%r15
+    0.00 :   1624d0: mov    %r15,0x38(%rbx)
+    0.00 :   1624d4: mov    %r15,%rax
+    0.00 :   1624d7: mov    0x30(%rbx),%r15
+    0.00 :   1624db: jmp    1624f6 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x86>
+    0.00 :   1624dd: cmp    %rax,%r15
+    0.00 :   1624e0: jne    1624f6 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x86>
+    0.00 :   1624e2: mov    0x20(%rbx),%rax
+    0.00 :   1624e6: vucomiss -0x4(%rax,%r15,4),%xmm0
+    0.00 :   1624ed: mov    %r15,%rax
+    0.00 :   1624f0: ja     1626ea <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x27a>
+    0.00 :   1624f6: test   %r15,%r15
+    0.39 :   1624f9: vmovaps %xmm0,-0x40(%rbp)
+    0.04 :   1624fe: je     162560 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0xf0>
+    0.00 :   162500: mov    0x20(%rbx),%rcx
+    0.00 :   162504: vbroadcastss %xmm0,%ymm0
+    0.08 :   162509: xor    %esi,%esi
+    0.00 :   16250b: nopl   0x0(%rax,%rax,1)
+    5.22 :   162510: mov    %rsi,%rdx
+    4.91 :   162513: add    $0x10,%rsi
+    4.95 :   162517: cmp    %r15,%rsi
+    0.00 :   16251a: ja     162571 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x101>
+    3.69 :   16251c: vmovups (%rcx,%rdx,4),%ymm1
+    3.49 :   162521: vcmpge_oqps %ymm0,%ymm1,%ymm1
+    4.71 :   162526: vmovmskps %ymm1,%edi
+    5.93 :   16252a: or     $0x100,%edi
+    8.64 :   162530: tzcnt  %edi,%edi
+   11.19 :   162534: vmovups -0x20(%rcx,%rsi,4),%ymm1
+    6.24 :   16253a: vcmpge_oqps %ymm0,%ymm1,%ymm1
+    5.61 :   16253f: vmovmskps %ymm1,%r8d
+    4.40 :   162543: or     $0x100,%r8d
+    4.55 :   16254a: tzcnt  %r8d,%r8d
+    6.79 :   16254f: cmp    $0x7,%r8b
+    0.00 :   162553: jbe    16257f <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x10f>
+    5.46 :   162555: cmp    $0x7,%dil
+    0.00 :   162559: ja     162510 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0xa0>
+    0.00 :   16255b: jmp    162636 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1c6>
+    0.00 :   162560: xor    %r12d,%r12d
+    0.00 :   162563: cmp    %rax,%r15
+    0.00 :   162566: je     162613 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1a3>
+    0.00 :   16256c: jmp    162642 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1d2>
+    0.00 :   162571: lea    0x8(%rdx),%rsi
+    0.00 :   162575: cmp    %r15,%rsi
+    0.00 :   162578: jbe    16259f <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x12f>
+    0.00 :   16257a: mov    %rdx,%rsi
+    0.00 :   16257d: jmp    1625bd <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x14d>
+    1.22 :   16257f: cmp    $0x8,%dil
+    0.00 :   162583: jb     162636 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1c6>
+    1.61 :   162589: movzbl %r8b,%ecx
+    0.79 :   16258d: lea    (%rcx,%rdx,1),%r12
+    0.67 :   162591: add    $0x8,%r12
+    0.00 :   162595: cmp    %rax,%r15
+    0.00 :   162598: je     162613 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1a3>
+    0.04 :   16259a: jmp    162642 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1d2>
+    0.04 :   16259f: vmovups (%rcx,%rdx,4),%ymm1
+    0.00 :   1625a4: vcmpge_oqps %ymm0,%ymm1,%ymm1
+    0.00 :   1625a9: vmovmskps %ymm1,%edi
+    0.04 :   1625ad: or     $0x100,%edi
+    0.00 :   1625b3: tzcnt  %edi,%edi
+    0.00 :   1625b7: cmp    $0x8,%dil
+    0.00 :   1625bb: jb     162636 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1c6>
+    0.00 :   1625bd: mov    %r15,%rdx
+    0.00 :   1625c0: mov    %r15,%r12
+    0.00 :   1625c3: sub    %rsi,%rdx
+    0.00 :   1625c6: jbe    16260e <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x19e>
+    0.00 :   1625c8: cmp    $0x8,%rdx
+    0.00 :   1625cc: mov    $0x8,%edi
+    0.00 :   1625d1: cmovb  %rdx,%rdi
+    0.00 :   1625d5: shl    $0x5,%edi
+    0.00 :   1625d8: lea    -0xfdcdb(%rip),%rdx        # 64904 <pg_diskann::Pg_magic_func::MY_MAGIC+0x2314>
+    0.00 :   1625df: vmovups (%rdi,%rdx,1),%ymm1
+    0.00 :   1625e4: vmaskmovps (%rcx,%rsi,4),%ymm1,%ymm1
+    0.00 :   1625ea: vcmpge_oqps %ymm0,%ymm1,%ymm0
+    0.00 :   1625ef: vmovmskps %ymm0,%ecx
+    0.00 :   1625f3: or     $0x100,%ecx
+    0.00 :   1625f9: tzcnt  %ecx,%ecx
+    0.00 :   1625fd: mov    %r15,%r12
+    0.00 :   162600: cmp    $0x7,%cl
+    0.00 :   162603: ja     16260e <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x19e>
+    0.00 :   162605: movzbl %cl,%ecx
+    0.00 :   162608: add    %rcx,%rsi
+    0.00 :   16260b: mov    %rsi,%r12
+    0.00 :   16260e: cmp    %rax,%r15
+    0.00 :   162611: jne    162642 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1d2>
+    0.00 :   162613: dec    %rax
+    0.00 :   162616: mov    0x10(%rbx),%r15
+    0.00 :   16261a: cmp    %r15,%rax
+    0.00 :   16261d: ja     162626 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1b6>
+    0.00 :   16261f: mov    %rax,0x10(%rbx)
+    0.00 :   162623: mov    %rax,%r15
+    0.00 :   162626: cmp    0x28(%rbx),%rax
+    0.00 :   16262a: ja     162630 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1c0>
+    0.00 :   16262c: mov    %rax,0x28(%rbx)
+    0.00 :   162630: mov    %rax,0x30(%rbx)
+    0.00 :   162634: jmp    162646 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1d6>
+    2.20 :   162636: movzbl %dil,%r12d
+    1.69 :   16263a: add    %rdx,%r12
+    0.00 :   16263d: cmp    %rax,%r15
+    0.00 :   162640: je     162613 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1a3>
+    0.16 :   162642: mov    0x10(%rbx),%r15
+    0.55 :   162646: cmp    %r12,%r15
+    0.00 :   162649: jb     16271c <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x2ac>
+    0.16 :   16264f: cmp    (%rbx),%r15
+    0.00 :   162652: je     1626fc <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x28c>
+    0.16 :   162658: lea    0x0(,%r12,8),%r13
+    0.08 :   162660: add    0x8(%rbx),%r13
+    0.08 :   162664: mov    %r15,%rdx
+    0.04 :   162667: sub    %r12,%rdx
+    0.00 :   16266a: jbe    162680 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x210>
+    0.00 :   16266c: lea    0x8(%r13),%rdi
+    0.04 :   162670: shl    $0x3,%rdx
+    0.04 :   162674: mov    %r13,%rsi
+    0.20 :   162677: vzeroupper
+    0.82 :   16267a: call   *0x2cc178(%rip)        # 42e7f8 <memmove@GLIBC_2.2.5>
+    0.39 :   162680: mov    %r14d,0x0(%r13)
+    0.04 :   162684: movb   $0x0,0x4(%r13)
+    0.00 :   162689: inc    %r15
+    0.00 :   16268c: mov    %r15,0x10(%rbx)
+    0.04 :   162690: mov    0x28(%rbx),%r14
+    0.00 :   162694: cmp    %r12,%r14
+    0.00 :   162697: jb     162732 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x2c2>
+    0.00 :   16269d: cmp    0x18(%rbx),%r14
+    0.00 :   1626a1: je     16270d <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x29d>
+    0.00 :   1626a3: lea    0x0(,%r12,4),%r15
+    0.08 :   1626ab: add    0x20(%rbx),%r15
+    0.04 :   1626af: mov    %r14,%rdx
+    0.00 :   1626b2: sub    %r12,%rdx
+    0.00 :   1626b5: jbe    1626cb <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x25b>
+    0.00 :   1626b7: lea    0x4(%r15),%rdi
+    0.04 :   1626bb: shl    $0x2,%rdx
+    0.00 :   1626bf: mov    %r15,%rsi
+    0.00 :   1626c2: vzeroupper
+    0.35 :   1626c5: call   *0x2cc12d(%rip)        # 42e7f8 <memmove@GLIBC_2.2.5>
+    0.00 :   1626cb: vmovaps -0x40(%rbp),%xmm0
+    0.00 :   1626d0: vmovss %xmm0,(%r15)
+    0.04 :   1626d5: inc    %r14
+    0.00 :   1626d8: mov    %r14,0x28(%rbx)
+    0.08 :   1626dc: incq   0x30(%rbx)
+    0.35 :   1626e0: cmp    0x40(%rbx),%r12
+    0.00 :   1626e4: jae    1626ea <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x27a>
+    0.00 :   1626e6: mov    %r12,0x40(%rbx)
+    0.16 :   1626ea: add    $0x18,%rsp
+    0.00 :   1626ee: pop    %rbx
+    0.04 :   1626ef: pop    %r12
+    0.04 :   1626f1: pop    %r13
+    0.00 :   1626f3: pop    %r14
+    0.04 :   1626f5: pop    %r15
+    0.00 :   1626f7: pop    %rbp
+    0.08 :   1626f8: vzeroupper
+    0.12 :   1626fb: ret
+    0.00 :   1626fc: mov    %rbx,%rdi
+    0.00 :   1626ff: vzeroupper
+    0.00 :   162702: call   *0x2cc240(%rip)        # 42e948 <_DYNAMIC+0xe78>
+    0.00 :   162708: jmp    162658 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x1e8>
+    0.00 :   16270d: lea    0x18(%rbx),%rdi
+    0.00 :   162711: vzeroupper
+    0.00 :   162714: call   *0x2cc1ae(%rip)        # 42e8c8 <_DYNAMIC+0xdf8>
+    0.00 :   16271a: jmp    1626a3 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x233>
+    0.00 :   16271c: lea    0x2c365d(%rip),%rdx        # 425d80 <__frame_dummy_init_array_entry+0x3fa8>
+    0.00 :   162723: mov    %r12,%rdi
+    0.00 :   162726: mov    %r15,%rsi
+    0.00 :   162729: vzeroupper
+    0.00 :   16272c: call   *0x2cc4e6(%rip)        # 42ec18 <_DYNAMIC+0x1148>
+    0.00 :   162732: lea    0x2c365f(%rip),%rdx        # 425d98 <__frame_dummy_init_array_entry+0x3fc0>
+    0.00 :   162739: mov    %r12,%rdi
+    0.00 :   16273c: mov    %r14,%rsi
+    0.00 :   16273f: vzeroupper
+    0.00 :   162742: call   *0x2cc4d0(%rip)        # 42ec18 <_DYNAMIC+0x1148>
+    0.08 :   162748: mov    $0x4,%ecx
+    0.04 :   16274d: mov    $0x8,%r8d
+    0.00 :   162753: mov    %rbx,%rdi
+    0.00 :   162756: mov    %r15,%rdx
+    0.00 :   162759: vmovaps %xmm0,-0x40(%rbp)
+    0.00 :   16275e: call   14aa80 <alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle>
+    0.00 :   162763: vmovaps -0x40(%rbp),%xmm0
+    0.00 :   162768: jmp    1624b8 <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x48>
+    0.00 :   16276d: lea    0x18(%rbx),%rdi
+    0.00 :   162771: mov    $0x4,%ecx
+    0.00 :   162776: mov    $0x4,%r8d
+    0.00 :   16277c: mov    %r15,%rdx
+    0.00 :   16277f: vmovaps %xmm0,-0x40(%rbp)
+    0.00 :   162784: call   14aa80 <alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle>
+    0.00 :   162789: vmovaps -0x40(%rbp),%xmm0
+    0.00 :   16278e: jmp    1624cc <diskann::neighbor::queue::NeighborPriorityQueue<I>::insert+0x5c>
+ Percent |	Source code & Disassembly of pg_diskann.so for cpu-clock (665 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000171b00 <hashbrown::map::HashMap<K,V,S,A>::insert>:
+    2.56 :   171b00: push   %rbp
+    0.00 :   171b01: mov    %rsp,%rbp
+    0.00 :   171b04: push   %r15
+    0.45 :   171b06: push   %r14
+    0.15 :   171b08: push   %rbx
+    0.00 :   171b09: push   %rax
+    0.00 :   171b0a: mov    %esi,%ebx
+    0.00 :   171b0c: mov    %rdi,%r14
+    1.20 :   171b0f: mov    %esi,-0x1c(%rbp)
+    0.00 :   171b12: mov    0x20(%rdi),%rdi
+    0.00 :   171b16: mov    0x28(%r14),%rsi
+    0.00 :   171b1a: lea    -0x1c(%rbp),%rdx
+    0.00 :   171b1e: call   140c40 <core::hash::BuildHasher::hash_one>
+    0.00 :   171b23: cmpq   $0x0,0x10(%r14)
+    0.15 :   171b28: je     171c3b <hashbrown::map::HashMap<K,V,S,A>::insert+0x13b>
+    0.15 :   171b2e: mov    (%r14),%rdx
+    1.20 :   171b31: mov    0x8(%r14),%rdi
+    0.60 :   171b35: mov    %rax,%rsi
+    1.35 :   171b38: shr    $0x39,%rsi
+    0.90 :   171b3c: vmovd  %esi,%xmm0
+    0.90 :   171b40: vpbroadcastb %xmm0,%xmm0
+    1.05 :   171b45: xor    %r10d,%r10d
+    0.15 :   171b48: vpcmpeqd %xmm1,%xmm1,%xmm1
+    0.00 :   171b4c: xor    %r9d,%r9d
+    1.35 :   171b4f: and    %rdi,%rax
+    0.30 :   171b52: vmovdqu (%rdx,%rax,1),%xmm2
+   20.60 :   171b57: vpcmpeqb %xmm0,%xmm2,%xmm3
+   10.83 :   171b5b: vpmovmskb %xmm3,%r11d
+    0.00 :   171b5f: test   %r11d,%r11d
+    0.00 :   171b62: je     171ba0 <hashbrown::map::HashMap<K,V,S,A>::insert+0xa0>
+    2.56 :   171b64: xor    %ecx,%ecx
+    4.06 :   171b66: tzcnt  %r11d,%ecx
+    0.45 :   171b6b: add    %rax,%rcx
+    0.60 :   171b6e: and    %rdi,%rcx
+    3.01 :   171b71: shl    $0x2,%rcx
+    0.15 :   171b75: mov    %rdx,%r15
+    0.60 :   171b78: sub    %rcx,%r15
+    0.00 :   171b7b: mov    $0x1,%cl
+    0.00 :   171b7d: cmp    -0x4(%r15),%ebx
+    0.00 :   171b81: je     171c2e <hashbrown::map::HashMap<K,V,S,A>::insert+0x12e>
+    1.95 :   171b87: lea    -0x1(%r11),%ecx
+    0.30 :   171b8b: and    %r11w,%cx
+    0.00 :   171b8f: mov    %ecx,%r11d
+    0.00 :   171b92: jne    171b64 <hashbrown::map::HashMap<K,V,S,A>::insert+0x64>
+    0.00 :   171b94: data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.60 :   171ba0: cmp    $0x1,%r10
+    0.00 :   171ba4: je     171bbc <hashbrown::map::HashMap<K,V,S,A>::insert+0xbc>
+    1.05 :   171ba6: vpmovmskb %xmm2,%ecx
+    1.80 :   171baa: test   %ecx,%ecx
+    0.00 :   171bac: je     171bd0 <hashbrown::map::HashMap<K,V,S,A>::insert+0xd0>
+    0.30 :   171bae: xor    %r8d,%r8d
+    0.00 :   171bb1: tzcnt  %ecx,%r8d
+    1.20 :   171bb6: add    %rax,%r8
+    3.31 :   171bb9: and    %rdi,%r8
+    0.30 :   171bbc: vpcmpeqb %xmm1,%xmm2,%xmm2
+    0.00 :   171bc0: vpmovmskb %xmm2,%ecx
+    0.00 :   171bc4: test   %ecx,%ecx
+    0.00 :   171bc6: jne    171be3 <hashbrown::map::HashMap<K,V,S,A>::insert+0xe3>
+    0.00 :   171bc8: mov    $0x1,%r10d
+    0.00 :   171bce: jmp    171bd3 <hashbrown::map::HashMap<K,V,S,A>::insert+0xd3>
+    0.00 :   171bd0: xor    %r10d,%r10d
+    0.00 :   171bd3: add    %r9,%rax
+    0.00 :   171bd6: add    $0x10,%rax
+    0.00 :   171bda: add    $0x10,%r9
+    0.00 :   171bde: jmp    171b4f <hashbrown::map::HashMap<K,V,S,A>::insert+0x4f>
+    0.00 :   171be3: movzbl (%rdx,%r8,1),%eax
+    4.66 :   171be8: test   %al,%al
+    0.00 :   171bea: jns    171c5d <hashbrown::map::HashMap<K,V,S,A>::insert+0x15d>
+    0.75 :   171bec: and    $0x1,%al
+    0.15 :   171bee: movzbl %al,%eax
+    1.35 :   171bf1: lea    -0x10(%r8),%rcx
+    0.15 :   171bf5: and    %rdi,%rcx
+    0.00 :   171bf8: mov    %sil,(%rdx,%r8,1)
+    0.45 :   171bfc: mov    %sil,0x10(%rdx,%rcx,1)
+    0.00 :   171c01: vpbroadcastd -0x116a1e(%rip),%xmm0        # 5b1ec <GCC_except_table365+0x568>
+    1.35 :   171c0a: vpinsrq $0x0,%rax,%xmm0,%xmm0
+    4.51 :   171c10: vmovdqu 0x10(%r14),%xmm1
+    0.15 :   171c16: vpsubq %xmm0,%xmm1,%xmm0
+    0.90 :   171c1a: vmovdqu %xmm0,0x10(%r14)
+    0.45 :   171c20: shl    $0x2,%r8
+    0.00 :   171c24: neg    %r8
+    0.00 :   171c27: mov    %ebx,-0x4(%rdx,%r8,1)
+    0.60 :   171c2c: xor    %ecx,%ecx
+   17.59 :   171c2e: mov    %ecx,%eax
+    0.00 :   171c30: add    $0x8,%rsp
+    0.00 :   171c34: pop    %rbx
+    0.30 :   171c35: pop    %r14
+    0.15 :   171c37: pop    %r15
+    0.15 :   171c39: pop    %rbp
+    0.15 :   171c3a: ret
+    0.00 :   171c3b: lea    0x20(%r14),%rdx
+    0.00 :   171c3f: mov    $0x1,%esi
+    0.00 :   171c44: mov    %r14,%rdi
+    0.00 :   171c47: mov    $0x1,%ecx
+    0.00 :   171c4c: mov    %rax,%r15
+    0.00 :   171c4f: call   *0x2bd473(%rip)        # 42f0c8 <_DYNAMIC+0x15f8>
+    0.00 :   171c55: mov    %r15,%rax
+    0.00 :   171c58: jmp    171b2e <hashbrown::map::HashMap<K,V,S,A>::insert+0x2e>
+    0.00 :   171c5d: vmovdqa (%rdx),%xmm0
+    0.00 :   171c61: vpmovmskb %xmm0,%eax
+    0.00 :   171c65: xor    %r8d,%r8d
+    0.00 :   171c68: tzcnt  %eax,%r8d
+    0.00 :   171c6d: movzbl (%rdx,%r8,1),%eax
+    0.00 :   171c72: jmp    171bec <hashbrown::map::HashMap<K,V,S,A>::insert+0xec>
+ Percent |	Source code & Disassembly of pg_diskann.so for cpu-clock (454 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000121940 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors>:
+    0.00 :   121940: push   %rbp
+    0.00 :   121941: mov    %rsp,%rbp
+    0.00 :   121944: push   %r15
+    0.00 :   121946: push   %r14
+    0.00 :   121948: push   %r13
+    0.00 :   12194a: push   %r12
+    0.00 :   12194c: push   %rbx
+    0.00 :   12194d: sub    $0x58,%rsp
+    0.22 :   121951: movq   $0x0,0x10(%rcx)
+    0.00 :   121959: mov    0xa8(%rsi),%r8
+    0.00 :   121960: test   %r8,%r8
+    0.00 :   121963: je     121d81 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x441>
+    0.00 :   121969: mov    %rsi,%rbx
+    0.00 :   12196c: mov    %rdi,%r12
+    0.00 :   12196f: mov    0x60(%rsi),%rdi
+    0.00 :   121973: test   %rdi,%rdi
+    0.00 :   121976: je     121d8e <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x44e>
+    0.00 :   12197c: mov    %edx,%r13d
+    0.22 :   12197f: mov    0x58(%rbx),%esi
+    0.00 :   121982: cmp    %r8,%r13
+    0.00 :   121985: jb     1219a2 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x62>
+    0.00 :   121987: mov    %r13d,%eax
+    0.00 :   12198a: xor    %edx,%edx
+    0.00 :   12198c: div    %r8d
+    0.22 :   12198f: mov    %eax,%r8d
+    0.00 :   121992: mov    %edx,%r13d
+    0.00 :   121995: cmp    %rdi,%r13
+    0.00 :   121998: mov    %rcx,-0x30(%rbp)
+    0.00 :   12199c: jae    1219ae <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x6e>
+    0.00 :   12199e: xor    %eax,%eax
+    0.00 :   1219a0: jmp    1219b8 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x78>
+    0.00 :   1219a2: xor    %r8d,%r8d
+    0.00 :   1219a5: cmp    %rdi,%r13
+    0.00 :   1219a8: mov    %rcx,-0x30(%rbp)
+    0.00 :   1219ac: jb     12199e <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x5e>
+    0.00 :   1219ae: mov    %r13d,%eax
+    0.00 :   1219b1: xor    %edx,%edx
+    0.00 :   1219b3: div    %edi
+    0.00 :   1219b5: mov    %edx,%r13d
+    0.00 :   1219b8: mov    0x68(%rbx),%r15
+    0.00 :   1219bc: imul   %r15,%r13
+    0.22 :   1219c0: lea    (%r15,%r13,1),%r14
+    0.00 :   1219c4: imul   0xdc(%rbx),%r8d
+    0.00 :   1219cc: add    %eax,%esi
+    0.00 :   1219ce: add    0xd8(%rbx),%esi
+    0.00 :   1219d4: add    %r8d,%esi
+    0.00 :   1219d7: mov    %rbx,%rdi
+    0.00 :   1219da: call   *0x30ca30(%rip)        # 42e410 <_DYNAMIC+0x940>
+    0.00 :   1219e0: mov    %eax,-0x60(%rbp)
+    0.00 :   1219e3: mov    %r13,-0x70(%rbp)
+    0.00 :   1219e7: mov    %r14,-0x68(%rbp)
+    0.00 :   1219eb: mov    %eax,%ecx
+    0.00 :   1219ed: test   %eax,%eax
+    0.00 :   1219ef: mov    %r12,-0x78(%rbp)
+    0.00 :   1219f3: js     121a1e <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0xde>
+    0.00 :   1219f5: mov    0x30c454(%rip),%rdx        # 42de50 <BufferBlocks@Base>
+    0.00 :   1219fc: mov    (%rdx),%rdx
+    0.00 :   1219ff: mov    %rcx,%rsi
+    0.00 :   121a02: shl    $0xd,%rsi
+    0.22 :   121a06: add    %rsi,%rdx
+    0.00 :   121a09: add    $0xffffffffffffe000,%rdx
+    0.00 :   121a10: lea    -0x60(%rbp),%r12
+    0.00 :   121a14: test   %rdx,%rdx
+    0.00 :   121a17: jne    121a3d <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0xfd>
+    0.00 :   121a19: jmp    121b6e <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x22e>
+    0.00 :   121a1e: mov    0x30c433(%rip),%rdx        # 42de58 <LocalBufferBlockPointers@Base>
+    0.00 :   121a25: mov    (%rdx),%rdx
+    0.00 :   121a28: mov    %eax,%esi
+    0.00 :   121a2a: not    %esi
+    0.00 :   121a2c: mov    (%rdx,%rsi,8),%rdx
+    0.00 :   121a30: lea    -0x60(%rbp),%r12
+    0.00 :   121a34: test   %rdx,%rdx
+    0.00 :   121a37: je     121b6e <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x22e>
+    0.00 :   121a3d: cmpw   $0x0,0xe(%rdx)
+   27.09 :   121a42: je     121d24 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x3e4>
+    0.00 :   121a48: test   %eax,%eax
+    0.00 :   121a4a: js     121a71 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x131>
+    0.00 :   121a4c: mov    0x30c3fd(%rip),%rdx        # 42de50 <BufferBlocks@Base>
+    0.00 :   121a53: mov    (%rdx),%rdx
+    0.00 :   121a56: mov    %rcx,%rsi
+    0.00 :   121a59: shl    $0xd,%rsi
+    0.00 :   121a5d: add    %rsi,%rdx
+    0.00 :   121a60: add    $0xffffffffffffe000,%rdx
+    0.22 :   121a67: test   %rdx,%rdx
+    0.00 :   121a6a: jne    121a8c <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x14c>
+    0.00 :   121a6c: jmp    121b6e <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x22e>
+    0.00 :   121a71: mov    0x30c3e0(%rip),%rdx        # 42de58 <LocalBufferBlockPointers@Base>
+    0.00 :   121a78: mov    (%rdx),%rdx
+    0.00 :   121a7b: mov    %eax,%esi
+    0.00 :   121a7d: not    %esi
+    0.00 :   121a7f: mov    (%rdx,%rsi,8),%rdx
+    0.00 :   121a83: test   %rdx,%rdx
+    0.00 :   121a86: je     121b6e <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x22e>
+    0.22 :   121a8c: cmpw   $0x18,0xc(%rdx)
+    0.00 :   121a91: je     121d24 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x3e4>
+    0.00 :   121a97: test   %eax,%eax
+    0.00 :   121a99: js     121b55 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x215>
+    0.00 :   121a9f: mov    0x30c3aa(%rip),%rax        # 42de50 <BufferBlocks@Base>
+    0.00 :   121aa6: mov    (%rax),%rax
+    0.00 :   121aa9: shl    $0xd,%rcx
+    0.00 :   121aad: add    %rcx,%rax
+    0.00 :   121ab0: add    $0xffffffffffffe000,%rax
+    0.00 :   121ab6: test   %rax,%rax
+    0.00 :   121ab9: je     121b6e <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x22e>
+    0.22 :   121abf: movzwl 0xc(%rax),%edx
+    0.00 :   121ac3: add    $0xffffffffffffffe8,%rdx
+    0.00 :   121ac7: cmp    %r13,%r14
+    0.00 :   121aca: jb     121d46 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x406>
+    0.00 :   121ad0: cmp    %rdx,%r14
+    0.00 :   121ad3: ja     121d46 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x406>
+    0.00 :   121ad9: and    $0xfffffffffffffffc,%r15
+    0.00 :   121add: je     121b80 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x240>
+    0.00 :   121ae3: lea    (%rax,%r13,1),%rcx
+    0.00 :   121ae7: lea    (%rax,%r13,1),%r14
+    0.00 :   121aeb: add    $0x18,%r14
+    0.00 :   121aef: lea    (%r15,%rcx,1),%rax
+    0.44 :   121af3: add    $0x18,%rax
+    0.00 :   121af7: mov    %rax,-0x50(%rbp)
+    0.00 :   121afb: xor    %r15d,%r15d
+    0.00 :   121afe: mov    -0x30(%rbp),%r13
+    0.00 :   121b02: jmp    121b29 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x1e9>
+    0.00 :   121b04: data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.88 :   121b10: add    $0x4,%r14
+    0.66 :   121b14: mov    0x8(%r13),%rax
+    1.32 :   121b18: mov    %r12d,(%rax,%r15,4)
+    1.10 :   121b1c: inc    %r15
+    0.44 :   121b1f: mov    %r15,0x10(%r13)
+    0.66 :   121b23: cmp    -0x50(%rbp),%r14
+    0.00 :   121b27: je     121b83 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x243>
+    0.44 :   121b29: mov    (%r14),%r12d
+   10.35 :   121b2c: cmp    $0xffffffff,%r12d
+    0.00 :   121b30: je     121b83 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x243>
+    0.22 :   121b32: cmp    0x0(%r13),%r15
+    0.00 :   121b36: jne    121b10 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x1d0>
+    0.00 :   121b38: mov    $0x1,%edx
+    0.00 :   121b3d: mov    $0x4,%ecx
+    0.00 :   121b42: mov    $0x4,%r8d
+    0.00 :   121b48: mov    %r13,%rdi
+    0.00 :   121b4b: mov    %r15,%rsi
+    0.00 :   121b4e: call   14aa80 <alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle>
+    0.00 :   121b53: jmp    121b10 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x1d0>
+    0.00 :   121b55: mov    0x30c2fc(%rip),%rcx        # 42de58 <LocalBufferBlockPointers@Base>
+    0.00 :   121b5c: mov    (%rcx),%rcx
+    0.00 :   121b5f: not    %eax
+    0.00 :   121b61: mov    (%rcx,%rax,8),%rax
+    0.00 :   121b65: test   %rax,%rax
+    0.00 :   121b68: jne    121abf <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x17f>
+    0.00 :   121b6e: lea    0x300733(%rip),%rdi        # 4222a8 <__frame_dummy_init_array_entry+0x4d0>
+    0.00 :   121b75: call   *0x30c275(%rip)        # 42ddf0 <_DYNAMIC+0x320>
+    0.00 :   121b7b: jmp    121daa <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x46a>
+    0.00 :   121b80: xor    %r15d,%r15d
+    0.22 :   121b83: lea    0x30375e(%rip),%rdi        # 4252e8 <__frame_dummy_init_array_entry+0x3510>
+    0.66 :   121b8a: lea    -0x60(%rbp),%r12
+    0.00 :   121b8e: call   *0x30c204(%rip)        # 42dd98 <_DYNAMIC+0x2c8>
+    0.00 :   121b94: cmpb   $0x1,0x30f57d(%rip)        # 431118 <pg_diskann::am::ENABLE_NEIGHBOR_PREFETCH>
+    0.22 :   121b9b: jne    121d24 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x3e4>
+    0.00 :   121ba1: cmpq   $0x0,0xe0(%rbx)
+    0.00 :   121ba9: jne    121d5b <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x41b>
+    0.00 :   121baf: movq   $0xffffffffffffffff,0xe0(%rbx)
+    0.00 :   121bba: test   %r15,%r15
+    0.00 :   121bbd: je     121d1d <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x3dd>
+    0.00 :   121bc3: lea    0x0(,%r15,4),%r14
+    0.00 :   121bcb: call   *0x30c22f(%rip)        # 42de00 <_DYNAMIC+0x330>
+    0.00 :   121bd1: mov    $0x4,%esi
+    0.00 :   121bd6: mov    %r14,-0x58(%rbp)
+    0.22 :   121bda: mov    %r14,%rdi
+    0.00 :   121bdd: call   *0x30c225(%rip)        # 42de08 <_DYNAMIC+0x338>
+    0.00 :   121be3: test   %rax,%rax
+    0.00 :   121be6: je     121d9b <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x45b>
+    0.00 :   121bec: lea    0xe8(%rbx),%rcx
+    0.00 :   121bf3: mov    %rcx,-0x50(%rbp)
+    0.00 :   121bf7: mov    %r15,-0x48(%rbp)
+    0.00 :   121bfb: mov    %rax,-0x40(%rbp)
+    0.00 :   121bff: movq   $0x0,-0x38(%rbp)
+    0.00 :   121c07: mov    -0x30(%rbp),%rax
+    0.00 :   121c0b: mov    0x8(%rax),%r12
+    0.00 :   121c0f: xor    %r13d,%r13d
+    0.00 :   121c12: lea    0x302327(%rip),%rax        # 423f40 <__frame_dummy_init_array_entry+0x2168>
+    0.00 :   121c19: mov    %rax,-0x30(%rbp)
+    0.00 :   121c1d: jmp    121c3d <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x2fd>
+    0.00 :   121c1f: nop
+    0.00 :   121c20: mov    -0x40(%rbp),%rax
+    0.44 :   121c24: mov    %r15d,(%rax,%r14,4)
+    0.88 :   121c28: inc    %r14
+    0.00 :   121c2b: mov    %r14,-0x38(%rbp)
+    1.54 :   121c2f: add    $0x4,%r13
+    0.66 :   121c33: cmp    %r13,-0x58(%rbp)
+    0.00 :   121c37: je     121ce6 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x3a6>
+    0.44 :   121c3d: mov    0xa8(%rbx),%rcx
+    0.66 :   121c44: test   %rcx,%rcx
+    0.00 :   121c47: je     121d75 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x435>
+    0.00 :   121c4d: mov    0x90(%rbx),%r8
+    0.44 :   121c54: test   %r8,%r8
+    0.00 :   121c57: je     121d6a <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x42a>
+    0.00 :   121c5d: mov    (%r12,%r13,1),%eax
+    0.00 :   121c61: mov    0x58(%rbx),%edi
+    1.98 :   121c64: mov    0x70(%rbx),%esi
+    1.10 :   121c67: mov    0x88(%rbx),%r15d
+    0.00 :   121c6e: cmp    %rcx,%rax
+    0.00 :   121c71: jb     121c90 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x350>
+    0.22 :   121c73: xor    %edx,%edx
+    0.66 :   121c75: div    %ecx
+    9.25 :   121c77: mov    %eax,%ecx
+    0.22 :   121c79: mov    %edx,%eax
+    0.00 :   121c7b: cmp    %r8,%rax
+    0.00 :   121c7e: jae    121c97 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x357>
+    0.66 :   121c80: xor    %eax,%eax
+    0.00 :   121c82: jmp    121c9c <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x35c>
+    0.00 :   121c84: data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.44 :   121c90: xor    %ecx,%ecx
+    0.66 :   121c92: cmp    %r8,%rax
+    0.00 :   121c95: jb     121c80 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x340>
+    0.66 :   121c97: xor    %edx,%edx
+    0.00 :   121c99: div    %r8d
+   26.65 :   121c9c: imul   0xdc(%rbx),%ecx
+    0.22 :   121ca3: add    %edi,%esi
+    0.22 :   121ca5: add    %eax,%r15d
+    0.00 :   121ca8: add    %esi,%r15d
+    0.00 :   121cab: add    0xd8(%rbx),%r15d
+    0.00 :   121cb2: add    %ecx,%r15d
+    1.32 :   121cb5: mov    -0x50(%rbp),%rdi
+    1.10 :   121cb9: mov    %r15d,%esi
+    1.54 :   121cbc: call   171b00 <hashbrown::map::HashMap<K,V,S,A>::insert>
+    0.66 :   121cc1: test   %al,%al
+    0.00 :   121cc3: jne    121c2f <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x2ef>
+    0.00 :   121cc9: mov    -0x38(%rbp),%r14
+    0.22 :   121ccd: cmp    -0x48(%rbp),%r14
+    0.00 :   121cd1: jne    121c20 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x2e0>
+    0.00 :   121cd7: lea    -0x48(%rbp),%rdi
+    0.00 :   121cdb: call   *0x30c957(%rip)        # 42e638 <_DYNAMIC+0xb68>
+    0.00 :   121ce1: jmp    121c20 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x2e0>
+    0.22 :   121ce6: mov    -0x38(%rbp),%rdx
+    0.22 :   121cea: test   %rdx,%rdx
+    0.00 :   121ced: lea    -0x60(%rbp),%r12
+    0.00 :   121cf1: je     121d01 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x3c1>
+    0.00 :   121cf3: mov    0x8(%rbx),%rdi
+    0.00 :   121cf7: mov    -0x40(%rbp),%rsi
+    0.00 :   121cfb: call   *0x30cb27(%rip)        # 42e828 <_DYNAMIC+0xd58>
+    0.00 :   121d01: mov    -0x48(%rbp),%rsi
+    0.00 :   121d05: test   %rsi,%rsi
+    0.00 :   121d08: je     121d1d <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x3dd>
+    0.00 :   121d0a: mov    -0x40(%rbp),%rdi
+    0.00 :   121d0e: shl    $0x2,%rsi
+    0.00 :   121d12: mov    $0x4,%edx
+    0.00 :   121d17: call   *0x30c113(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   121d1d: incq   0xe0(%rbx)
+    0.00 :   121d24: mov    -0x78(%rbp),%rbx
+    0.00 :   121d28: movb   $0x3,(%rbx)
+    0.00 :   121d2b: mov    %r12,%rdi
+    0.00 :   121d2e: call   *0x30c6f4(%rip)        # 42e428 <_DYNAMIC+0x958>
+    0.00 :   121d34: mov    %rbx,%rax
+    0.00 :   121d37: add    $0x58,%rsp
+    0.00 :   121d3b: pop    %rbx
+    0.00 :   121d3c: pop    %r12
+    0.00 :   121d3e: pop    %r13
+    0.00 :   121d40: pop    %r14
+    0.00 :   121d42: pop    %r15
+    0.00 :   121d44: pop    %rbp
+    0.00 :   121d45: ret
+    0.00 :   121d46: lea    0x3001e3(%rip),%rcx        # 421f30 <__frame_dummy_init_array_entry+0x158>
+    0.00 :   121d4d: mov    %r13,%rdi
+    0.00 :   121d50: mov    %r14,%rsi
+    0.00 :   121d53: call   *0x30c44f(%rip)        # 42e1a8 <_DYNAMIC+0x6d8>
+    0.00 :   121d59: jmp    121daa <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x46a>
+    0.00 :   121d5b: lea    0x3022ce(%rip),%rdi        # 424030 <__frame_dummy_init_array_entry+0x2258>
+    0.00 :   121d62: call   *0x30c4f8(%rip)        # 42e260 <_DYNAMIC+0x790>
+    0.00 :   121d68: jmp    121daa <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x46a>
+    0.00 :   121d6a: lea    0x3021e7(%rip),%rax        # 423f58 <__frame_dummy_init_array_entry+0x2180>
+    0.00 :   121d71: mov    %rax,-0x30(%rbp)
+    0.00 :   121d75: mov    -0x30(%rbp),%rdi
+    0.00 :   121d79: call   *0x30c461(%rip)        # 42e1e0 <_DYNAMIC+0x710>
+    0.00 :   121d7f: jmp    121daa <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x46a>
+    0.00 :   121d81: lea    0x3021b8(%rip),%rdi        # 423f40 <__frame_dummy_init_array_entry+0x2168>
+    0.00 :   121d88: call   *0x30c452(%rip)        # 42e1e0 <_DYNAMIC+0x710>
+    0.00 :   121d8e: lea    0x3021c3(%rip),%rdi        # 423f58 <__frame_dummy_init_array_entry+0x2180>
+    0.00 :   121d95: call   *0x30c445(%rip)        # 42e1e0 <_DYNAMIC+0x710>
+    0.00 :   121d9b: mov    $0x4,%edi
+    0.00 :   121da0: mov    -0x58(%rbp),%rsi
+    0.00 :   121da4: call   *0x30c066(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   121daa: ud2
+    0.00 :   121dac: mov    %rax,%r14
+    0.00 :   121daf: jmp    121dd7 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x497>
+    0.00 :   121db1: mov    %rax,%r14
+    0.00 :   121db4: jmp    121dde <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x49e>
+    0.00 :   121db6: jmp    121db8 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x478>
+    0.00 :   121db8: mov    %rax,%r14
+    0.00 :   121dbb: mov    -0x48(%rbp),%rsi
+    0.00 :   121dbf: test   %rsi,%rsi
+    0.00 :   121dc2: je     121dd7 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x497>
+    0.00 :   121dc4: mov    -0x40(%rbp),%rdi
+    0.00 :   121dc8: shl    $0x2,%rsi
+    0.00 :   121dcc: mov    $0x4,%edx
+    0.00 :   121dd1: call   *0x30c059(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   121dd7: incq   0xe0(%rbx)
+    0.00 :   121dde: lea    -0x60(%rbp),%r12
+    0.00 :   121de2: jmp    121de7 <<pg_diskann::storage::index_store::PgIndexStore<u8> as pg_diskann::storage::index_store::IndexStore>::get_neighbors+0x4a7>
+    0.00 :   121de4: mov    %rax,%r14
+    0.00 :   121de7: mov    %r12,%rdi
+    0.00 :   121dea: call   *0x30c638(%rip)        # 42e428 <_DYNAMIC+0x958>
+    0.00 :   121df0: mov    %r14,%rdi
+    0.00 :   121df3: call   420c30 <_Unwind_Resume@plt>
+    0.00 :   121df8: call   *0x30c0e2(%rip)        # 42dee0 <_DYNAMIC+0x410>
+ Percent |	Source code & Disassembly of pg_diskann.so for cpu-clock (262 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000140c40 <core::hash::BuildHasher::hash_one>:
+    3.82 :   140c40: push   %rbp
+    0.00 :   140c41: mov    %rsp,%rbp
+    0.00 :   140c44: sub    $0x50,%rsp
+    0.00 :   140c48: vmovq  %rsi,%xmm0
+    0.38 :   140c4d: vmovq  %rdi,%xmm1
+    0.00 :   140c52: vpunpcklqdq %xmm0,%xmm1,%xmm0
+    0.00 :   140c56: vpermq $0x50,%ymm0,%ymm0
+    0.00 :   140c5c: vpxor  -0xe5dc4(%rip),%ymm0,%ymm0        # 5aea0 <GCC_except_table365+0x21c>
+    3.44 :   140c64: vmovdqu %ymm0,-0x50(%rbp)
+    0.00 :   140c69: mov    %rdi,-0x30(%rbp)
+    0.00 :   140c6d: mov    %rsi,-0x28(%rbp)
+    0.00 :   140c71: vpxor  %xmm0,%xmm0,%xmm0
+    0.76 :   140c75: vmovdqu %xmm0,-0x20(%rbp)
+    0.00 :   140c7a: movq   $0x0,-0x10(%rbp)
+    0.00 :   140c82: mov    (%rdx),%eax
+    0.00 :   140c84: mov    %eax,-0x4(%rbp)
+    4.96 :   140c87: lea    -0x50(%rbp),%rdi
+    0.00 :   140c8b: lea    -0x4(%rbp),%rsi
+    0.00 :   140c8f: mov    $0x4,%edx
+    0.00 :   140c94: vzeroupper
+    0.00 :   140c97: call   14c460 <<core::hash::sip::Hasher<S> as core::hash::Hasher>::write>
+    0.00 :   140c9c: mov    -0x40(%rbp),%rcx
+    0.00 :   140ca0: mov    -0x20(%rbp),%rax
+    0.00 :   140ca4: shl    $0x38,%rax
+    0.00 :   140ca8: or     -0x18(%rbp),%rax
+    0.38 :   140cac: mov    -0x38(%rbp),%rdx
+    6.11 :   140cb0: xor    %rax,%rdx
+    0.38 :   140cb3: rorx   $0x33,%rcx,%rsi
+    0.76 :   140cb9: add    -0x50(%rbp),%rcx
+    1.15 :   140cbd: rorx   $0x30,%rdx,%rdi
+    0.76 :   140cc3: add    -0x48(%rbp),%rdx
+    0.38 :   140cc7: xor    %rcx,%rsi
+    0.38 :   140cca: xor    %rdx,%rdi
+    0.00 :   140ccd: rorx   $0x20,%rcx,%rcx
+    6.11 :   140cd3: add    %rsi,%rdx
+    0.00 :   140cd6: add    %rdi,%rcx
+    1.15 :   140cd9: rorx   $0x2f,%rsi,%rsi
+    0.76 :   140cdf: xor    %rdx,%rsi
+    0.38 :   140ce2: rorx   $0x2b,%rdi,%rdi
+    0.00 :   140ce8: xor    %rcx,%rdi
+    0.76 :   140ceb: rorx   $0x20,%rdx,%rdx
+    0.38 :   140cf1: xor    %rax,%rcx
+    7.25 :   140cf4: xor    $0xff,%rdx
+    0.38 :   140cfb: add    %rsi,%rcx
+    1.15 :   140cfe: add    %rdi,%rdx
+    0.38 :   140d01: rorx   $0x33,%rsi,%rax
+    0.76 :   140d07: xor    %rcx,%rax
+    0.00 :   140d0a: rorx   $0x30,%rdi,%rsi
+    0.38 :   140d10: xor    %rdx,%rsi
+    0.76 :   140d13: rorx   $0x20,%rcx,%rcx
+    5.34 :   140d19: add    %rax,%rdx
+    1.15 :   140d1c: add    %rsi,%rcx
+    3.44 :   140d1f: rorx   $0x2f,%rax,%rax
+    0.38 :   140d25: xor    %rdx,%rax
+    0.38 :   140d28: rorx   $0x2b,%rsi,%rsi
+    1.15 :   140d2e: xor    %rcx,%rsi
+    1.53 :   140d31: rorx   $0x20,%rdx,%rdx
+    0.76 :   140d37: add    %rax,%rcx
+    4.58 :   140d3a: add    %rsi,%rdx
+    0.38 :   140d3d: rorx   $0x33,%rax,%rax
+    0.38 :   140d43: xor    %rcx,%rax
+    0.76 :   140d46: rorx   $0x30,%rsi,%rsi
+    0.38 :   140d4c: xor    %rdx,%rsi
+    0.00 :   140d4f: rorx   $0x20,%rcx,%rcx
+    0.76 :   140d55: add    %rax,%rdx
+    1.91 :   140d58: add    %rsi,%rcx
+    6.11 :   140d5b: rorx   $0x2f,%rax,%rax
+    0.00 :   140d61: xor    %rdx,%rax
+    1.15 :   140d64: rorx   $0x2b,%rsi,%rsi
+    1.15 :   140d6a: xor    %rcx,%rsi
+    0.76 :   140d6d: rorx   $0x20,%rdx,%rdx
+    0.76 :   140d73: add    %rax,%rcx
+    0.76 :   140d76: add    %rsi,%rdx
+    1.53 :   140d79: rorx   $0x33,%rax,%rax
+    3.05 :   140d7f: xor    %rcx,%rax
+    1.91 :   140d82: rorx   $0x30,%rsi,%rcx
+    1.53 :   140d88: xor    %rdx,%rcx
+    0.76 :   140d8b: add    %rax,%rdx
+    0.38 :   140d8e: rorx   $0x2f,%rax,%rax
+    0.00 :   140d94: rorx   $0x2b,%rcx,%rcx
+    2.29 :   140d9a: xor    %rax,%rcx
+    3.44 :   140d9d: rorx   $0x20,%rdx,%rax
+    1.91 :   140da3: xor    %rcx,%rax
+    2.67 :   140da6: xor    %rdx,%rax
+    1.91 :   140da9: add    $0x50,%rsp
+    0.38 :   140dad: pop    %rbp
+    0.00 :   140dae: ret
+ Percent |	Source code & Disassembly of pg_diskann.so for cpu-clock (243 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000172520 <hashbrown::raw::RawTable<T,A>::reserve_rehash>:
+    0.00 :   172520: push   %rbp
+    0.00 :   172521: mov    %rsp,%rbp
+    0.00 :   172524: push   %r15
+    0.00 :   172526: push   %r14
+    0.00 :   172528: push   %r13
+    0.00 :   17252a: push   %r12
+    0.00 :   17252c: push   %rbx
+    0.00 :   17252d: sub    $0x38,%rsp
+    0.00 :   172531: mov    0x18(%rdi),%r15
+    0.00 :   172535: add    %r15,%rsi
+    0.00 :   172538: jb     172a0b <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x4eb>
+    0.00 :   17253e: mov    %rdx,%r8
+    0.00 :   172541: mov    %rdi,%rbx
+    0.00 :   172544: mov    0x8(%rdi),%r14
+    0.00 :   172548: lea    0x1(%r14),%rdx
+    0.00 :   17254c: mov    %rdx,%rax
+    0.00 :   17254f: shr    $0x3,%rax
+    0.00 :   172553: mov    %rdx,%r12
+    0.00 :   172556: and    $0xfffffffffffffff8,%r12
+    0.00 :   17255a: sub    %rax,%r12
+    0.00 :   17255d: cmp    $0x8,%r14
+    0.00 :   172561: mov    %r12,%rax
+    0.00 :   172564: cmovb  %r14,%rax
+    0.00 :   172568: mov    %rax,%rdi
+    0.00 :   17256b: shr    $1,%rdi
+    0.00 :   17256e: cmp    %rdi,%rsi
+    0.00 :   172571: jbe    1726ce <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x1ae>
+    0.00 :   172577: mov    %r8,-0x30(%rbp)
+    0.00 :   17257b: inc    %rax
+    0.00 :   17257e: cmp    %rsi,%rax
+    0.00 :   172581: cmovbe %rsi,%rax
+    0.00 :   172585: movzbl %cl,%edx
+    0.00 :   172588: lea    -0x60(%rbp),%rdi
+    0.00 :   17258c: mov    %rax,%rsi
+    0.00 :   17258f: call   1720e0 <hashbrown::raw::RawTableInner::fallible_with_capacity>
+    0.00 :   172594: mov    -0x60(%rbp),%r8
+    0.00 :   172598: mov    -0x58(%rbp),%r13
+    0.00 :   17259c: mov    -0x50(%rbp),%rdx
+    0.00 :   1725a0: test   %r8,%r8
+    0.00 :   1725a3: je     17270c <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x1ec>
+    0.00 :   1725a9: test   %r15,%r15
+    0.00 :   1725ac: je     1729ba <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x49a>
+    0.00 :   1725b2: mov    %rdx,-0x40(%rbp)
+    0.00 :   1725b6: mov    (%rbx),%rcx
+    0.00 :   1725b9: vmovdqa (%rcx),%xmm0
+    0.00 :   1725bd: mov    %r15,%r12
+    0.00 :   1725c0: vpmovmskb %xmm0,%r15d
+    0.00 :   1725c4: not    %r15d
+    0.00 :   1725c7: mov    -0x30(%rbp),%rax
+    0.00 :   1725cb: mov    (%rax),%rax
+    0.00 :   1725ce: xor    %r9d,%r9d
+    0.00 :   1725d1: mov    %rcx,%r11
+    0.00 :   1725d4: mov    %r12,-0x30(%rbp)
+    0.00 :   1725d8: nopl   0x0(%rax,%rax,1)
+    0.00 :   1725e0: test   %r15w,%r15w
+    0.00 :   1725e4: jne    17260e <hashbrown::raw::RawTable<T,A>::reserve_rehash+0xee>
+    0.00 :   1725e6: cs nopw 0x0(%rax,%rax,1)
+    0.00 :   1725f0: vmovdqa 0x10(%r11),%xmm0
+    0.00 :   1725f6: add    $0x10,%r11
+    0.00 :   1725fa: vpmovmskb %xmm0,%r15d
+    0.00 :   1725fe: add    $0x10,%r9
+    0.00 :   172602: cmp    $0xffff,%r15d
+    0.00 :   172609: je     1725f0 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0xd0>
+    0.00 :   17260b: not    %r15d
+    0.00 :   17260e: xor    %edx,%edx
+    0.41 :   172610: tzcnt  %r15d,%edx
+    0.00 :   172615: add    %r9,%rdx
+    2.06 :   172618: shl    $0x2,%rdx
+    0.00 :   17261c: mov    %rcx,%rdi
+    0.00 :   17261f: sub    %rdx,%rdi
+    0.00 :   172622: mov    -0x4(%rdi),%edx
+    0.41 :   172625: xor    %rax,%rdx
+    0.00 :   172628: mov    0x2bc2d1(%rip),%rsi        # 42e900 <_DYNAMIC+0xe30>
+    0.82 :   17262f: mulx   (%rsi),%rsi,%rdx
+    3.29 :   172634: xor    %rsi,%rdx
+    0.00 :   172637: mov    %r13,%rsi
+    0.00 :   17263a: and    %rdx,%rsi
+    0.82 :   17263d: vmovdqu (%r8,%rsi,1),%xmm0
+   21.40 :   172643: vpmovmskb %xmm0,%r10d
+    7.00 :   172647: test   %r10d,%r10d
+    0.00 :   17264a: je     172694 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x174>
+    4.53 :   17264c: tzcnt  %r10d,%r10d
+    7.41 :   172651: add    %rsi,%r10
+    5.76 :   172654: and    %r13,%r10
+    5.76 :   172657: cmpb   $0x0,(%r8,%r10,1)
+   29.22 :   17265c: jns    1726bb <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x19b>
+    3.29 :   17265e: blsr   %r15d,%r15d
+    0.00 :   172663: dec    %r12
+    0.00 :   172666: shr    $0x39,%rdx
+    0.00 :   17266a: lea    -0x10(%r10),%rsi
+    0.00 :   17266e: and    %r13,%rsi
+    0.41 :   172671: mov    %dl,(%r8,%r10,1)
+    1.65 :   172675: mov    %dl,0x10(%r8,%rsi,1)
+    0.00 :   17267a: shl    $0x2,%r10
+    4.53 :   17267e: neg    %r10
+    0.00 :   172681: mov    -0x4(%rdi),%edx
+    0.00 :   172684: mov    %edx,-0x4(%r8,%r10,1)
+    1.23 :   172689: test   %r12,%r12
+    0.00 :   17268c: jne    1725e0 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0xc0>
+    0.00 :   172692: jmp    1726ff <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x1df>
+    0.00 :   172694: mov    $0x10,%r10d
+    0.00 :   17269a: mov    %r10,-0x38(%rbp)
+    0.00 :   17269e: add    -0x38(%rbp),%rsi
+    0.00 :   1726a2: and    %r13,%rsi
+    0.00 :   1726a5: vmovdqu (%r8,%rsi,1),%xmm0
+    0.00 :   1726ab: vpmovmskb %xmm0,%r10d
+    0.00 :   1726af: addq   $0x10,-0x38(%rbp)
+    0.00 :   1726b4: test   %r10d,%r10d
+    0.00 :   1726b7: jne    17264c <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x12c>
+    0.00 :   1726b9: jmp    17269e <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x17e>
+    0.00 :   1726bb: vmovdqa (%r8),%xmm0
+    0.00 :   1726c0: vpmovmskb %xmm0,%esi
+    0.00 :   1726c4: xor    %r10d,%r10d
+    0.00 :   1726c7: tzcnt  %esi,%r10d
+    0.00 :   1726cc: jmp    17265e <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x13e>
+    0.00 :   1726ce: mov    %r15,%r13
+    0.00 :   1726d1: mov    (%rbx),%r15
+    0.00 :   1726d4: test   %rdx,%rdx
+    0.00 :   1726d7: je     172714 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x1f4>
+    0.00 :   1726d9: mov    %rdx,%rcx
+    0.00 :   1726dc: shr    $0x4,%rcx
+    0.00 :   1726e0: mov    %edx,%eax
+    0.00 :   1726e2: and    $0xf,%eax
+    0.00 :   1726e5: cmp    $0x1,%rax
+    0.00 :   1726e9: sbb    $0xffffffffffffffff,%rcx
+    0.00 :   1726ed: mov    %ecx,%eax
+    0.00 :   1726ef: and    $0x3,%eax
+    0.00 :   1726f2: cmp    $0x4,%rcx
+    0.00 :   1726f6: jae    172730 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x210>
+    0.00 :   1726f8: xor    %esi,%esi
+    0.00 :   1726fa: jmp    1727a3 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x283>
+    0.00 :   1726ff: mov    -0x30(%rbp),%r15
+    0.00 :   172703: mov    -0x40(%rbp),%rdx
+    0.00 :   172707: jmp    1729bd <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x49d>
+    0.00 :   17270c: mov    %r13,%rax
+    0.00 :   17270f: jmp    1729ab <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x48b>
+    0.00 :   172714: lea    0x10(%r15),%rdi
+    0.00 :   172718: mov    %r15,%rsi
+    0.00 :   17271b: call   *0x2bc0d7(%rip)        # 42e7f8 <memmove@GLIBC_2.2.5>
+    0.00 :   172721: mov    $0xffffffffffffffff,%rcx
+    0.00 :   172728: mov    %r13,%rdx
+    0.00 :   17272b: jmp    172992 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x472>
+    0.00 :   172730: movabs $0x1ffffffffffffffc,%rsi
+    0.00 :   17273a: and    %rsi,%rcx
+    0.00 :   17273d: xor    %edi,%edi
+    0.00 :   17273f: vpxor  %xmm0,%xmm0,%xmm0
+    0.00 :   172743: vpbroadcastd -0x1174bc(%rip),%xmm1        # 5b290 <GCC_except_table365+0x60c>
+    0.00 :   17274c: nopl   0x0(%rax)
+    0.00 :   172750: vpcmpgtb (%r15,%rdi,1),%xmm0,%xmm2
+    0.00 :   172756: vpor   %xmm1,%xmm2,%xmm2
+    0.00 :   17275a: vmovdqa %xmm2,(%r15,%rdi,1)
+    0.00 :   172760: vpcmpgtb 0x10(%r15,%rdi,1),%xmm0,%xmm2
+    0.00 :   172767: vpor   %xmm1,%xmm2,%xmm2
+    0.00 :   17276b: vmovdqa %xmm2,0x10(%r15,%rdi,1)
+    0.00 :   172772: vpcmpgtb 0x20(%r15,%rdi,1),%xmm0,%xmm2
+    0.00 :   172779: vpor   %xmm1,%xmm2,%xmm2
+    0.00 :   17277d: vmovdqa %xmm2,0x20(%r15,%rdi,1)
+    0.00 :   172784: lea    0x40(%rdi),%rsi
+    0.00 :   172788: vpcmpgtb 0x30(%r15,%rdi,1),%xmm0,%xmm2
+    0.00 :   17278f: vpor   %xmm1,%xmm2,%xmm2
+    0.00 :   172793: vmovdqa %xmm2,0x30(%r15,%rdi,1)
+    0.00 :   17279a: mov    %rsi,%rdi
+    0.00 :   17279d: add    $0xfffffffffffffffc,%rcx
+    0.00 :   1727a1: jne    172750 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x230>
+    0.00 :   1727a3: test   %rax,%rax
+    0.00 :   1727a6: je     1727d7 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x2b7>
+    0.00 :   1727a8: add    %r15,%rsi
+    0.00 :   1727ab: shl    $0x4,%eax
+    0.00 :   1727ae: xor    %ecx,%ecx
+    0.00 :   1727b0: vpxor  %xmm0,%xmm0,%xmm0
+    0.00 :   1727b4: vpbroadcastd -0x11752d(%rip),%xmm1        # 5b290 <GCC_except_table365+0x60c>
+    0.00 :   1727bd: nopl   (%rax)
+    0.00 :   1727c0: vpcmpgtb (%rsi,%rcx,1),%xmm0,%xmm2
+    0.00 :   1727c5: vpor   %xmm1,%xmm2,%xmm2
+    0.00 :   1727c9: vmovdqa %xmm2,(%rsi,%rcx,1)
+    0.00 :   1727ce: add    $0x10,%rcx
+    0.00 :   1727d2: cmp    %rcx,%rax
+    0.00 :   1727d5: jne    1727c0 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x2a0>
+    0.00 :   1727d7: mov    %r8,%r12
+    0.00 :   1727da: cmp    $0x10,%rdx
+    0.00 :   1727de: jb     172a2c <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x50c>
+    0.00 :   1727e4: mov    %rdx,%rdi
+    0.00 :   1727e7: mov    $0x10,%edx
+    0.00 :   1727ec: add    %r15,%rdi
+    0.00 :   1727ef: mov    %r15,%rsi
+    0.00 :   1727f2: call   *0x2bc000(%rip)        # 42e7f8 <memmove@GLIBC_2.2.5>
+    0.00 :   1727f8: mov    (%r12),%rax
+    0.00 :   1727fc: xor    %ecx,%ecx
+    0.00 :   1727fe: xor    %edi,%edi
+    0.00 :   172800: jmp    172823 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x303>
+    0.00 :   172802: data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   172810: mov    %r15,%r12
+    0.00 :   172813: mov    %r12,%r15
+    0.00 :   172816: cmp    %r14,%rdi
+    0.00 :   172819: lea    0x1(%rdi),%rdi
+    0.00 :   17281d: je     172978 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x458>
+    0.00 :   172823: cmp    (%r15,%rdi,1),%cl
+    0.00 :   172827: jno    172810 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x2f0>
+    0.00 :   172829: mov    %rdi,%r9
+    0.00 :   17282c: not    %r9
+    0.00 :   17282f: mov    %rdi,%r10
+    0.00 :   172832: neg    %r10
+    0.00 :   172835: mov    %r15,%r8
+    0.00 :   172838: mov    -0x4(%r8,%r10,4),%edx
+    0.00 :   17283d: xor    %rax,%rdx
+    0.00 :   172840: mov    0x2bc0b9(%rip),%rcx        # 42e900 <_DYNAMIC+0xe30>
+    0.00 :   172847: mulx   (%rcx),%rsi,%rdx
+    0.00 :   17284c: xor    %rsi,%rdx
+    0.00 :   17284f: mov    0x8(%rbx),%r11
+    0.00 :   172853: mov    %r11,%r12
+    0.00 :   172856: and    %rdx,%r12
+    0.00 :   172859: vmovdqu (%r8,%r12,1),%xmm0
+    0.00 :   17285f: vpmovmskb %xmm0,%r13d
+    0.00 :   172863: mov    %r12,%rsi
+    0.00 :   172866: test   %r13d,%r13d
+    0.00 :   172869: je     1728ef <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x3cf>
+    0.00 :   17286f: xor    %ecx,%ecx
+    0.00 :   172871: tzcnt  %r13d,%ecx
+    0.00 :   172876: add    %rsi,%rcx
+    0.00 :   172879: and    %r11,%rcx
+    0.00 :   17287c: cmpb   $0x0,(%r8,%rcx,1)
+    0.00 :   172881: jns    172916 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x3f6>
+    0.00 :   172887: mov    %rdi,%rsi
+    0.00 :   17288a: sub    %r12,%rsi
+    0.00 :   17288d: mov    %rcx,%r13
+    0.00 :   172890: sub    %r12,%r13
+    0.00 :   172893: xor    %rsi,%r13
+    0.00 :   172896: and    %r11,%r13
+    0.00 :   172899: cmp    $0xf,%r13
+    0.00 :   17289d: jbe    172930 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x410>
+    0.00 :   1728a3: mov    %rcx,%rsi
+    0.00 :   1728a6: not    %rsi
+    0.00 :   1728a9: shl    $0x2,%rsi
+    0.00 :   1728ad: movzbl (%r8,%rcx,1),%r12d
+    0.00 :   1728b2: mov    %r12b,-0x30(%rbp)
+    0.00 :   1728b6: shr    $0x39,%rdx
+    0.00 :   1728ba: lea    -0x10(%rcx),%r13
+    0.00 :   1728be: and    %r11,%r13
+    0.00 :   1728c1: mov    %dl,(%r8,%rcx,1)
+    0.00 :   1728c5: mov    (%rbx),%r12
+    0.00 :   1728c8: mov    %dl,0x10(%r12,%r13,1)
+    0.00 :   1728cd: cmpb   $0xff,-0x30(%rbp)
+    0.00 :   1728d1: je     17295b <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x43b>
+    0.00 :   1728d7: mov    (%r15,%r9,4),%ecx
+    0.00 :   1728db: mov    (%r8,%rsi,1),%edx
+    0.00 :   1728df: mov    %edx,(%r15,%r9,4)
+    0.00 :   1728e3: mov    %ecx,(%r8,%rsi,1)
+    0.00 :   1728e7: mov    (%rbx),%r8
+    0.00 :   1728ea: jmp    172838 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x318>
+    0.00 :   1728ef: mov    $0x10,%ecx
+    0.00 :   1728f4: mov    %r12,%rsi
+    0.00 :   1728f7: add    %rcx,%rsi
+    0.00 :   1728fa: and    %r11,%rsi
+    0.00 :   1728fd: vmovdqu (%r8,%rsi,1),%xmm0
+    0.00 :   172903: vpmovmskb %xmm0,%r13d
+    0.00 :   172907: add    $0x10,%rcx
+    0.00 :   17290b: test   %r13d,%r13d
+    0.00 :   17290e: jne    17286f <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x34f>
+    0.00 :   172914: jmp    1728f7 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x3d7>
+    0.00 :   172916: vmovdqa (%r8),%xmm0
+    0.00 :   17291b: vpmovmskb %xmm0,%esi
+    0.00 :   17291f: xor    %ecx,%ecx
+    0.00 :   172921: tzcnt  %esi,%ecx
+    0.00 :   172925: jmp    172887 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x367>
+    0.00 :   17292a: nopw   0x0(%rax,%rax,1)
+    0.00 :   172930: shr    $0x39,%rdx
+    0.00 :   172934: lea    -0x10(%rdi),%rcx
+    0.00 :   172938: and    %rcx,%r11
+    0.00 :   17293b: mov    %dl,(%r8,%rdi,1)
+    0.00 :   17293f: mov    (%rbx),%r12
+    0.00 :   172942: mov    %dl,0x10(%r12,%r11,1)
+    0.00 :   172947: xor    %ecx,%ecx
+    0.00 :   172949: mov    %r12,%r15
+    0.00 :   17294c: cmp    %r14,%rdi
+    0.00 :   17294f: lea    0x1(%rdi),%rdi
+    0.00 :   172953: jne    172823 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x303>
+    0.00 :   172959: jmp    172978 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x458>
+    0.00 :   17295b: lea    -0x10(%rdi),%rcx
+    0.00 :   17295f: and    0x8(%rbx),%rcx
+    0.00 :   172963: movb   $0xff,(%r12,%rdi,1)
+    0.00 :   172968: movb   $0xff,0x10(%r12,%rcx,1)
+    0.00 :   17296e: mov    (%r15,%r9,4),%ecx
+    0.00 :   172972: mov    %ecx,(%r8,%rsi,1)
+    0.00 :   172976: jmp    172947 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x427>
+    0.00 :   172978: mov    0x8(%rbx),%rcx
+    0.00 :   17297c: mov    0x18(%rbx),%rdx
+    0.00 :   172980: lea    0x1(%rcx),%r12
+    0.00 :   172984: mov    %r12,%rax
+    0.00 :   172987: shr    $0x3,%rax
+    0.00 :   17298b: and    $0xfffffffffffffff8,%r12
+    0.00 :   17298f: sub    %rax,%r12
+    0.00 :   172992: movabs $0x8000000000000001,%rax
+    0.00 :   17299c: cmp    $0x8,%rcx
+    0.00 :   1729a0: cmovb  %rcx,%r12
+    0.00 :   1729a4: sub    %rdx,%r12
+    0.00 :   1729a7: mov    %r12,0x10(%rbx)
+    0.00 :   1729ab: add    $0x38,%rsp
+    0.00 :   1729af: pop    %rbx
+    0.00 :   1729b0: pop    %r12
+    0.00 :   1729b2: pop    %r13
+    0.00 :   1729b4: pop    %r14
+    0.00 :   1729b6: pop    %r15
+    0.00 :   1729b8: pop    %rbp
+    0.00 :   1729b9: ret
+    0.00 :   1729ba: mov    (%rbx),%rcx
+    0.00 :   1729bd: movabs $0x8000000000000001,%rax
+    0.00 :   1729c7: sub    %r15,%rdx
+    0.00 :   1729ca: mov    %r8,(%rbx)
+    0.00 :   1729cd: mov    %r13,0x8(%rbx)
+    0.00 :   1729d1: mov    %rdx,0x10(%rbx)
+    0.00 :   1729d5: test   %r14,%r14
+    0.00 :   1729d8: je     1729ab <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x48b>
+    0.00 :   1729da: lea    0x13(,%r14,4),%rdx
+    0.00 :   1729e2: and    $0xfffffffffffffff0,%rdx
+    0.00 :   1729e6: add    %rdx,%r14
+    0.00 :   1729e9: add    $0x11,%r14
+    0.00 :   1729ed: je     1729ab <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x48b>
+    0.00 :   1729ef: sub    %rdx,%rcx
+    0.00 :   1729f2: mov    $0x10,%edx
+    0.00 :   1729f7: mov    %rcx,%rdi
+    0.00 :   1729fa: mov    %r14,%rsi
+    0.00 :   1729fd: mov    %rax,%rbx
+    0.00 :   172a00: call   *0x2bb42a(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   172a06: mov    %rbx,%rax
+    0.00 :   172a09: jmp    1729ab <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x48b>
+    0.00 :   172a0b: test   %cl,%cl
+    0.00 :   172a0d: jne    172a13 <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x4f3>
+    0.00 :   172a0f: xor    %eax,%eax
+    0.00 :   172a11: jmp    1729ab <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x48b>
+    0.00 :   172a13: lea    -0x10deac(%rip),%rdi        # 64b6e <pg_diskann::Pg_magic_func::MY_MAGIC+0x257e>
+    0.00 :   172a1a: lea    0x2b36c7(%rip),%rdx        # 4260e8 <__frame_dummy_init_array_entry+0x4310>
+    0.00 :   172a21: mov    $0x39,%esi
+    0.00 :   172a26: call   *0x2bb324(%rip)        # 42dd50 <_DYNAMIC+0x280>
+    0.00 :   172a2c: mov    $0x10,%edi
+    0.00 :   172a31: jmp    1727ec <hashbrown::raw::RawTable<T,A>::reserve_rehash+0x2cc>
+ Percent |	Source code & Disassembly of pg_diskann.so for cpu-clock (171 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      00000000003c1e80 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd>:
+   12.28 :   3c1e80: push   %rbp
+    0.00 :   3c1e81: mov    %rsp,%rbp
+    0.00 :   3c1e84: vmovd  %edx,%xmm0
+    0.58 :   3c1e88: vpbroadcastd %xmm0,%ymm1
+    3.51 :   3c1e8d: cmp    $0x20,%rsi
+    0.00 :   3c1e91: jb     3c1eef <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0x6f>
+    0.00 :   3c1e93: data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   3c1ea0: vpcmpeqd (%rdi),%ymm1,%ymm2
+    1.17 :   3c1ea4: mov    $0x1,%al
+    0.58 :   3c1ea6: vtestps %ymm2,%ymm2
+    0.00 :   3c1eab: jne    3c1f71 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xf1>
+    0.58 :   3c1eb1: vpcmpeqd 0x20(%rdi),%ymm1,%ymm2
+    0.00 :   3c1eb6: vtestps %ymm2,%ymm2
+    0.00 :   3c1ebb: jne    3c1f71 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xf1>
+    0.00 :   3c1ec1: vpcmpeqd 0x40(%rdi),%ymm1,%ymm2
+    0.00 :   3c1ec6: vtestps %ymm2,%ymm2
+    0.00 :   3c1ecb: jne    3c1f71 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xf1>
+    1.75 :   3c1ed1: vpcmpeqd 0x60(%rdi),%ymm1,%ymm2
+    1.75 :   3c1ed6: vtestps %ymm2,%ymm2
+    0.00 :   3c1edb: jne    3c1f71 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xf1>
+    1.75 :   3c1ee1: add    $0xffffffffffffffe0,%rsi
+    0.00 :   3c1ee5: sub    $0xffffffffffffff80,%rdi
+    0.00 :   3c1ee9: cmp    $0x1f,%rsi
+    0.00 :   3c1eed: ja     3c1ea0 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0x20>
+    0.00 :   3c1eef: cmp    $0xf,%rsi
+    0.00 :   3c1ef3: jbe    3c1f16 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0x96>
+    0.00 :   3c1ef5: vpcmpeqd (%rdi),%ymm1,%ymm2
+   12.87 :   3c1ef9: mov    $0x1,%al
+    0.58 :   3c1efb: vtestps %ymm2,%ymm2
+    0.00 :   3c1f00: jne    3c1f71 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xf1>
+    2.92 :   3c1f02: vpcmpeqd 0x20(%rdi),%ymm1,%ymm2
+    1.75 :   3c1f07: vtestps %ymm2,%ymm2
+    0.00 :   3c1f0c: jne    3c1f71 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xf1>
+    0.00 :   3c1f0e: add    $0xfffffffffffffff0,%rsi
+    0.00 :   3c1f12: add    $0x40,%rdi
+    0.58 :   3c1f16: cmp    $0x7,%rsi
+    0.00 :   3c1f1a: jbe    3c1f31 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xb1>
+    1.75 :   3c1f1c: vpcmpeqd (%rdi),%ymm1,%ymm1
+   15.79 :   3c1f20: mov    $0x1,%al
+    2.34 :   3c1f22: vtestps %ymm1,%ymm1
+    0.00 :   3c1f27: jne    3c1f71 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xf1>
+    2.34 :   3c1f29: add    $0xfffffffffffffff8,%rsi
+    0.58 :   3c1f2d: add    $0x20,%rdi
+    1.75 :   3c1f31: cmp    $0x3,%rsi
+    0.00 :   3c1f35: jbe    3c1f51 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xd1>
+    1.17 :   3c1f37: vpbroadcastd %xmm0,%xmm0
+    0.00 :   3c1f3c: vpcmpeqd (%rdi),%xmm0,%xmm0
+   12.28 :   3c1f40: mov    $0x1,%al
+    0.00 :   3c1f42: vtestps %xmm0,%xmm0
+    0.00 :   3c1f47: jne    3c1f71 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xf1>
+    0.00 :   3c1f49: add    $0xfffffffffffffffc,%rsi
+    0.00 :   3c1f4d: add    $0x10,%rdi
+    1.75 :   3c1f51: test   %rsi,%rsi
+    0.00 :   3c1f54: je     3c1f76 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xf6>
+    4.09 :   3c1f56: shl    $0x2,%rsi
+    0.58 :   3c1f5a: add    $0xfffffffffffffffc,%rsi
+    0.58 :   3c1f5e: xor    %ecx,%ecx
+    2.34 :   3c1f60: cmp    %edx,(%rdi,%rcx,1)
+    2.92 :   3c1f63: sete   %al
+    0.00 :   3c1f66: je     3c1f71 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xf1>
+    2.92 :   3c1f68: cmp    %rcx,%rsi
+    1.17 :   3c1f6b: lea    0x4(%rcx),%rcx
+    0.58 :   3c1f6f: jne    3c1f60 <<u32 as diskann_vector::contains::ContainsSimd>::contains_simd+0xe0>
+    0.00 :   3c1f71: pop    %rbp
+    0.00 :   3c1f72: vzeroupper
+    0.00 :   3c1f75: ret
+    0.00 :   3c1f76: xor    %eax,%eax
+    1.75 :   3c1f78: pop    %rbp
+    0.58 :   3c1f79: vzeroupper
+    0.00 :   3c1f7c: ret
+ Percent |	Source code & Disassembly of pg_diskann.so for cpu-clock (101 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      00000000003cb150 <pgrx_pg_sys::submodules::thread_check::check_active_thread>:
+   31.68 :   3cb150: push   %rbp
+    2.97 :   3cb151: mov    %rsp,%rbp
+    0.00 :   3cb154: push   %r15
+    0.00 :   3cb156: push   %r14
+    0.00 :   3cb158: push   %rbx
+    0.00 :   3cb159: push   %rax
+    0.00 :   3cb15a: mov    %rdi,%rbx
+    0.00 :   3cb15d: lea    0x62b3c(%rip),%rdi        # 42dca0 <_DYNAMIC+0x1d0>
+   27.72 :   3cb164: call   420c40 <__tls_get_addr@plt>
+    1.98 :   3cb169: lea    0x80(%rax),%r15
+    0.00 :   3cb170: mov    0x66b31(%rip),%rax        # 431ca8 <pgrx_pg_sys::submodules::thread_check::ACTIVE_THREAD>
+    0.00 :   3cb177: test   %rax,%rax
+    0.00 :   3cb17a: je     3cb18c <pgrx_pg_sys::submodules::thread_check::check_active_thread+0x3c>
+    0.00 :   3cb17c: cmp    %r15,%rax
+    0.00 :   3cb17f: jne    3cb1d1 <pgrx_pg_sys::submodules::thread_check::check_active_thread+0x81>
+   32.67 :   3cb181: add    $0x8,%rsp
+    0.99 :   3cb185: pop    %rbx
+    0.99 :   3cb186: pop    %r14
+    0.00 :   3cb188: pop    %r15
+    0.99 :   3cb18a: pop    %rbp
+    0.00 :   3cb18b: ret
+    0.00 :   3cb18c: mov    $0xba,%edi
+    0.00 :   3cb191: xor    %eax,%eax
+    0.00 :   3cb193: call   *0x6429f(%rip)        # 42f438 <syscall@GLIBC_2.2.5>
+    0.00 :   3cb199: mov    %rax,%r14
+    0.00 :   3cb19c: call   *0x646a6(%rip)        # 42f848 <getpid@GLIBC_2.2.5>
+    0.00 :   3cb1a2: cltq
+    0.00 :   3cb1a4: cmp    %rax,%r14
+    0.00 :   3cb1a7: jne    3cb1d9 <pgrx_pg_sys::submodules::thread_check::check_active_thread+0x89>
+    0.00 :   3cb1a9: xor    %eax,%eax
+    0.00 :   3cb1ab: lock cmpxchg %r15,0x66af4(%rip)        # 431ca8 <pgrx_pg_sys::submodules::thread_check::ACTIVE_THREAD>
+    0.00 :   3cb1b4: jne    3cb1d1 <pgrx_pg_sys::submodules::thread_check::check_active_thread+0x81>
+    0.00 :   3cb1b6: lea    -0x8d(%rip),%rdx        # 3cb130 <pgrx_pg_sys::submodules::thread_check::init_active_thread::clear_in_child>
+    0.00 :   3cb1bd: xor    %edi,%edi
+    0.00 :   3cb1bf: xor    %esi,%esi
+    0.00 :   3cb1c1: add    $0x8,%rsp
+    0.00 :   3cb1c5: pop    %rbx
+    0.00 :   3cb1c6: pop    %r14
+    0.00 :   3cb1c8: pop    %r15
+    0.00 :   3cb1ca: pop    %rbp
+    0.00 :   3cb1cb: jmp    *0x64237(%rip)        # 42f408 <_DYNAMIC+0x1938>
+    0.00 :   3cb1d1: mov    %rbx,%rdi
+    0.00 :   3cb1d4: call   3cb1f0 <pgrx_pg_sys::submodules::thread_check::thread_id_check_failed>
+    0.00 :   3cb1d9: lea    -0x36196f(%rip),%rdi        # 69871 <rand_distr::ziggurat_tables::ZIG_NORM_X+0xc19>
+    0.00 :   3cb1e0: mov    $0x99,%esi
+    0.00 :   3cb1e5: mov    %rbx,%rdx
+    0.00 :   3cb1e8: call   *0x62b62(%rip)        # 42dd50 <_DYNAMIC+0x280>
+ Percent |	Source code & Disassembly of pg_diskann.so for cpu-clock (80 samples, percent: local period)
+------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000166570 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer>:
+   11.25 :   166570: push   %rbp
+    0.00 :   166571: mov    %rsp,%rbp
+    0.00 :   166574: push   %r15
+    0.00 :   166576: push   %r14
+    0.00 :   166578: push   %r13
+    0.00 :   16657a: push   %r12
+    1.25 :   16657c: push   %rbx
+    0.00 :   16657d: sub    $0x178,%rsp
+    8.75 :   166584: mov    %esi,%ebx
+    0.00 :   166586: mov    0x8(%rdi),%r13
+    0.00 :   16658a: lea    0x2bf9cf(%rip),%rdi        # 425f60 <__frame_dummy_init_array_entry+0x4188>
+    0.00 :   166591: call   *0x2c7801(%rip)        # 42dd98 <_DYNAMIC+0x2c8>
+    0.00 :   166597: mov    0x2c779a(%rip),%rax        # 42dd38 <CurrentMemoryContext@Base>
+    0.00 :   16659e: mov    (%rax),%rax
+   11.25 :   1665a1: mov    %rax,-0x30(%rbp)
+    0.00 :   1665a5: mov    0x2c77f4(%rip),%rax        # 42dda0 <PG_exception_stack@Base>
+    0.00 :   1665ac: mov    (%rax),%r12
+    0.00 :   1665af: mov    0x2c77f2(%rip),%r14        # 42dda8 <error_context_stack@Base>
+    0.00 :   1665b6: mov    (%r14),%r15
+    0.00 :   1665b9: lea    -0xb4(%rbp),%rax
+    1.25 :   1665c0: mov    %rax,-0x1a0(%rbp)
+    0.00 :   1665c7: mov    %r13,-0x198(%rbp)
+   15.00 :   1665ce: mov    %ebx,-0x190(%rbp)
+    0.00 :   1665d4: lea    -0x1a0(%rbp),%rsi
+    1.25 :   1665db: xor    %edi,%edi
+    0.00 :   1665dd: call   *0x2c8685(%rip)        # 42ec68 <_DYNAMIC+0x1198>
+    0.00 :   1665e3: test   %eax,%eax
+    0.00 :   1665e5: jne    166677 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x107>
+    0.00 :   1665eb: mov    0x2c77ae(%rip),%r13        # 42dda0 <PG_exception_stack@Base>
+    0.00 :   1665f2: mov    %r12,0x0(%r13)
+    0.00 :   1665f6: mov    %r15,(%r14)
+    0.00 :   1665f9: mov    -0xb4(%rbp),%ebx
+    8.75 :   1665ff: lea    0x2bf972(%rip),%rdi        # 425f78 <__frame_dummy_init_array_entry+0x41a0>
+    0.00 :   166606: call   *0x2c778c(%rip)        # 42dd98 <_DYNAMIC+0x2c8>
+    0.00 :   16660c: mov    0x2c7725(%rip),%rax        # 42dd38 <CurrentMemoryContext@Base>
+    0.00 :   166613: mov    (%rax),%rax
+   10.00 :   166616: mov    %rax,-0x30(%rbp)
+    0.00 :   16661a: mov    0x0(%r13),%r12
+    1.25 :   16661e: mov    (%r14),%r15
+    0.00 :   166621: lea    -0xb4(%rbp),%rax
+    0.00 :   166628: mov    %rax,-0x1a0(%rbp)
+    0.00 :   16662f: mov    %ebx,-0x198(%rbp)
+    0.00 :   166635: movl   $0x1,-0x194(%rbp)
+    0.00 :   16663f: lea    -0x1a0(%rbp),%rsi
+   11.25 :   166646: xor    %edi,%edi
+    0.00 :   166648: call   *0x2c8622(%rip)        # 42ec70 <_DYNAMIC+0x11a0>
+    5.00 :   16664e: test   %eax,%eax
+    0.00 :   166650: jne    166716 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x1a6>
+    0.00 :   166656: mov    0x2c7743(%rip),%rax        # 42dda0 <PG_exception_stack@Base>
+    0.00 :   16665d: mov    %r12,(%rax)
+    0.00 :   166660: mov    %r15,(%r14)
+    1.25 :   166663: mov    %ebx,%eax
+    0.00 :   166665: add    $0x178,%rsp
+    0.00 :   16666c: pop    %rbx
+    0.00 :   16666d: pop    %r12
+   11.25 :   16666f: pop    %r13
+    0.00 :   166671: pop    %r14
+    0.00 :   166673: pop    %r15
+    0.00 :   166675: pop    %rbp
+    1.25 :   166676: ret
+    0.00 :   166677: mov    %r15,-0xc8(%rbp)
+    0.00 :   16667e: mov    %r12,-0xd0(%rbp)
+    0.00 :   166685: mov    0x2c76ac(%rip),%rax        # 42dd38 <CurrentMemoryContext@Base>
+    0.00 :   16668c: mov    -0x30(%rbp),%rcx
+    0.00 :   166690: mov    %rcx,(%rax)
+    0.00 :   166693: lea    0x2bf8c6(%rip),%rdi        # 425f60 <__frame_dummy_init_array_entry+0x4188>
+    0.00 :   16669a: call   1198c0 <pgrx_pg_sys::include::pg17::CopyErrorData>
+    0.00 :   16669f: mov    %rax,%rbx
+    0.00 :   1666a2: movslq (%rax),%rax
+    0.00 :   1666a5: mov    %rax,-0xc0(%rbp)
+    0.00 :   1666ac: mov    0x30(%rbx),%edi
+    0.00 :   1666af: call   *0x2c7743(%rip)        # 42ddf8 <_DYNAMIC+0x328>
+    0.00 :   1666b5: mov    %eax,-0x84(%rbp)
+    0.00 :   1666bb: mov    %rbx,%r12
+    0.00 :   1666be: mov    0x38(%rbx),%rbx
+    0.00 :   1666c2: test   %rbx,%rbx
+    0.00 :   1666c5: jne    16679f <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x22f>
+    0.00 :   1666cb: call   *0x2c772f(%rip)        # 42de00 <_DYNAMIC+0x330>
+    0.00 :   1666d1: mov    $0x14,%r15d
+    0.00 :   1666d7: mov    $0x14,%edi
+    0.00 :   1666dc: mov    $0x1,%esi
+    0.00 :   1666e1: call   *0x2c7721(%rip)        # 42de08 <_DYNAMIC+0x338>
+    0.00 :   1666e7: mov    %rax,-0x30(%rbp)
+    0.00 :   1666eb: test   %rax,%rax
+    0.00 :   1666ee: je     16678f <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x21f>
+    0.00 :   1666f4: vmovups -0x102a12(%rip),%xmm0        # 63cea <pg_diskann::Pg_magic_func::MY_MAGIC+0x16fa>
+    0.00 :   1666fc: mov    -0x30(%rbp),%rax
+    0.00 :   166700: vmovups %xmm0,(%rax)
+    0.00 :   166704: movl   $0x3e656761,0x10(%rax)
+    0.00 :   16670b: mov    $0x14,%r13d
+    0.00 :   166711: jmp    16682a <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x2ba>
+    0.00 :   166716: mov    %r12,-0xc8(%rbp)
+    0.00 :   16671d: mov    %r15,-0xd0(%rbp)
+    0.00 :   166724: mov    0x2c760d(%rip),%rax        # 42dd38 <CurrentMemoryContext@Base>
+    0.00 :   16672b: mov    -0x30(%rbp),%rcx
+    0.00 :   16672f: mov    %rcx,(%rax)
+    0.00 :   166732: lea    0x2bf83f(%rip),%rdi        # 425f78 <__frame_dummy_init_array_entry+0x41a0>
+    0.00 :   166739: call   1198c0 <pgrx_pg_sys::include::pg17::CopyErrorData>
+    0.00 :   16673e: mov    %rax,%rbx
+    0.00 :   166741: movslq (%rax),%rax
+    0.00 :   166744: mov    %rax,-0xc0(%rbp)
+    0.00 :   16674b: mov    0x30(%rbx),%edi
+    0.00 :   16674e: call   *0x2c76a4(%rip)        # 42ddf8 <_DYNAMIC+0x328>
+    0.00 :   166754: mov    %eax,-0x84(%rbp)
+    0.00 :   16675a: mov    %rbx,%r12
+    0.00 :   16675d: mov    0x38(%rbx),%rbx
+    0.00 :   166761: test   %rbx,%rbx
+    0.00 :   166764: jne    16684f <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x2df>
+    0.00 :   16676a: call   *0x2c7690(%rip)        # 42de00 <_DYNAMIC+0x330>
+    0.00 :   166770: mov    $0x14,%r13d
+    0.00 :   166776: mov    $0x14,%edi
+    0.00 :   16677b: mov    $0x1,%esi
+    0.00 :   166780: call   *0x2c7682(%rip)        # 42de08 <_DYNAMIC+0x338>
+    0.00 :   166786: test   %rax,%rax
+    0.00 :   166789: jne    166a44 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x4d4>
+    0.00 :   16678f: mov    $0x1,%edi
+    0.00 :   166794: mov    $0x14,%esi
+    0.00 :   166799: call   *0x2c7671(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   16679f: mov    %rbx,%rdi
+    0.00 :   1667a2: call   *0x2c7670(%rip)        # 42de18 <strlen@GLIBC_2.2.5>
+    0.00 :   1667a8: lea    0x1(%rax),%rdx
+    0.00 :   1667ac: lea    -0x48(%rbp),%rdi
+    0.00 :   1667b0: mov    %rbx,%rsi
+    0.00 :   1667b3: call   *0x2c7667(%rip)        # 42de20 <_DYNAMIC+0x350>
+    0.00 :   1667b9: mov    -0x48(%rbp),%r14
+    0.00 :   1667bd: mov    -0x40(%rbp),%rbx
+    0.00 :   1667c1: mov    -0x38(%rbp),%rsi
+    0.00 :   1667c5: lea    -0x1a0(%rbp),%rdi
+    0.00 :   1667cc: mov    $0x1,%ecx
+    0.00 :   1667d1: mov    $0x1,%r8d
+    0.00 :   1667d7: mov    %rsi,%r13
+    0.00 :   1667da: xor    %edx,%edx
+    0.00 :   1667dc: call   14a9b0 <alloc::raw_vec::RawVecInner<A>::try_allocate_in>
+    0.00 :   1667e1: mov    -0x198(%rbp),%r15
+    0.00 :   1667e8: cmpb   $0x0,-0x1a0(%rbp)
+    0.00 :   1667ef: jne    1671b3 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xc43>
+    0.00 :   1667f5: mov    -0x190(%rbp),%rdi
+    0.00 :   1667fc: mov    %rdi,-0x30(%rbp)
+    0.00 :   166800: mov    %rbx,%rsi
+    0.00 :   166803: mov    %r13,%rdx
+    0.00 :   166806: call   *0x2c761c(%rip)        # 42de28 <memcpy@GLIBC_2.14>
+    0.00 :   16680c: lea    0x0(,%r14,2),%rax
+    0.00 :   166814: test   %rax,%rax
+    0.00 :   166817: je     16682a <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x2ba>
+    0.00 :   166819: mov    $0x1,%edx
+    0.00 :   16681e: mov    %rbx,%rdi
+    0.00 :   166821: mov    %r14,%rsi
+    0.00 :   166824: call   *0x2c7606(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   16682a: movabs $0x8000000000000000,%rax
+    0.00 :   166834: mov    %rax,-0x58(%rbp)
+    0.00 :   166838: mov    0x40(%r12),%rbx
+    0.00 :   16683d: test   %rbx,%rbx
+    0.00 :   166840: jne    1668e6 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x376>
+    0.00 :   166846: mov    %rax,-0x60(%rbp)
+    0.00 :   16684a: jmp    166980 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x410>
+    0.00 :   16684f: mov    %rbx,%rdi
+    0.00 :   166852: call   *0x2c75c0(%rip)        # 42de18 <strlen@GLIBC_2.2.5>
+    0.00 :   166858: lea    0x1(%rax),%rdx
+    0.00 :   16685c: lea    -0x48(%rbp),%rdi
+    0.00 :   166860: mov    %rbx,%rsi
+    0.00 :   166863: call   *0x2c75b7(%rip)        # 42de20 <_DYNAMIC+0x350>
+    0.00 :   166869: mov    -0x48(%rbp),%r14
+    0.00 :   16686d: mov    -0x40(%rbp),%rbx
+    0.00 :   166871: mov    -0x38(%rbp),%rsi
+    0.00 :   166875: lea    -0x1a0(%rbp),%rdi
+    0.00 :   16687c: mov    $0x1,%ecx
+    0.00 :   166881: mov    $0x1,%r8d
+    0.00 :   166887: mov    %rsi,%r13
+    0.00 :   16688a: xor    %edx,%edx
+    0.00 :   16688c: call   14a9b0 <alloc::raw_vec::RawVecInner<A>::try_allocate_in>
+    0.00 :   166891: mov    -0x198(%rbp),%rax
+    0.00 :   166898: mov    %rax,-0x30(%rbp)
+    0.00 :   16689c: cmpb   $0x0,-0x1a0(%rbp)
+    0.00 :   1668a3: jne    1671c8 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xc58>
+    0.00 :   1668a9: mov    -0x190(%rbp),%r15
+    0.00 :   1668b0: mov    %r15,%rdi
+    0.00 :   1668b3: mov    %rbx,%rsi
+    0.00 :   1668b6: mov    %r13,%rdx
+    0.00 :   1668b9: call   *0x2c7569(%rip)        # 42de28 <memcpy@GLIBC_2.14>
+    0.00 :   1668bf: lea    0x0(,%r14,2),%rax
+    0.00 :   1668c7: test   %rax,%rax
+    0.00 :   1668ca: je     166a63 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x4f3>
+    0.00 :   1668d0: mov    $0x1,%edx
+    0.00 :   1668d5: mov    %rbx,%rdi
+    0.00 :   1668d8: mov    %r14,%rsi
+    0.00 :   1668db: call   *0x2c754f(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   1668e1: jmp    166a63 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x4f3>
+    0.00 :   1668e6: mov    %rbx,%rdi
+    0.00 :   1668e9: call   *0x2c7529(%rip)        # 42de18 <strlen@GLIBC_2.2.5>
+    0.00 :   1668ef: lea    0x1(%rax),%rdx
+    0.00 :   1668f3: lea    -0x48(%rbp),%rdi
+    0.00 :   1668f7: mov    %rbx,%rsi
+    0.00 :   1668fa: call   *0x2c7520(%rip)        # 42de20 <_DYNAMIC+0x350>
+    0.00 :   166900: mov    -0x48(%rbp),%r14
+    0.00 :   166904: mov    -0x40(%rbp),%rbx
+    0.00 :   166908: mov    -0x38(%rbp),%rsi
+    0.00 :   16690c: lea    -0x1a0(%rbp),%rdi
+    0.00 :   166913: mov    $0x1,%ecx
+    0.00 :   166918: mov    $0x1,%r8d
+    0.00 :   16691e: mov    %rsi,-0xb0(%rbp)
+    0.00 :   166925: xor    %edx,%edx
+    0.00 :   166927: call   14a9b0 <alloc::raw_vec::RawVecInner<A>::try_allocate_in>
+    0.00 :   16692c: mov    -0x198(%rbp),%rax
+    0.00 :   166933: mov    %rax,-0x60(%rbp)
+    0.00 :   166937: cmpb   $0x0,-0x1a0(%rbp)
+    0.00 :   16693e: jne    1671de <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xc6e>
+    0.00 :   166944: mov    -0x190(%rbp),%rdi
+    0.00 :   16694b: mov    %rdi,-0xa8(%rbp)
+    0.00 :   166952: mov    %rbx,%rsi
+    0.00 :   166955: mov    -0xb0(%rbp),%rdx
+    0.00 :   16695c: call   *0x2c74c6(%rip)        # 42de28 <memcpy@GLIBC_2.14>
+    0.00 :   166962: lea    0x0(,%r14,2),%rax
+    0.00 :   16696a: test   %rax,%rax
+    0.00 :   16696d: je     166980 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x410>
+    0.00 :   16696f: mov    $0x1,%edx
+    0.00 :   166974: mov    %rbx,%rdi
+    0.00 :   166977: mov    %r14,%rsi
+    0.00 :   16697a: call   *0x2c74b0(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   166980: mov    0x50(%r12),%rbx
+    0.00 :   166985: test   %rbx,%rbx
+    0.00 :   166988: jne    16699d <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x42d>
+    0.00 :   16698a: movabs $0x8000000000000000,%rax
+    0.00 :   166994: mov    %rax,-0x50(%rbp)
+    0.00 :   166998: jmp    166a31 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x4c1>
+    0.00 :   16699d: mov    %rbx,%rdi
+    0.00 :   1669a0: call   *0x2c7472(%rip)        # 42de18 <strlen@GLIBC_2.2.5>
+    0.00 :   1669a6: lea    0x1(%rax),%rdx
+    0.00 :   1669aa: lea    -0x48(%rbp),%rdi
+    0.00 :   1669ae: mov    %rbx,%rsi
+    0.00 :   1669b1: call   *0x2c7469(%rip)        # 42de20 <_DYNAMIC+0x350>
+    0.00 :   1669b7: mov    -0x48(%rbp),%r14
+    0.00 :   1669bb: mov    -0x40(%rbp),%rbx
+    0.00 :   1669bf: mov    -0x38(%rbp),%rsi
+    0.00 :   1669c3: lea    -0x1a0(%rbp),%rdi
+    0.00 :   1669ca: mov    $0x1,%ecx
+    0.00 :   1669cf: mov    $0x1,%r8d
+    0.00 :   1669d5: mov    %rsi,-0x70(%rbp)
+    0.00 :   1669d9: xor    %edx,%edx
+    0.00 :   1669db: call   14a9b0 <alloc::raw_vec::RawVecInner<A>::try_allocate_in>
+    0.00 :   1669e0: mov    -0x198(%rbp),%rax
+    0.00 :   1669e7: mov    %rax,-0x50(%rbp)
+    0.00 :   1669eb: cmpb   $0x0,-0x1a0(%rbp)
+    0.00 :   1669f2: jne    167207 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xc97>
+    0.00 :   1669f8: mov    -0x190(%rbp),%rdi
+    0.00 :   1669ff: mov    %rdi,-0xa0(%rbp)
+    0.00 :   166a06: mov    %rbx,%rsi
+    0.00 :   166a09: mov    -0x70(%rbp),%rdx
+    0.00 :   166a0d: call   *0x2c7415(%rip)        # 42de28 <memcpy@GLIBC_2.14>
+    0.00 :   166a13: lea    0x0(,%r14,2),%rax
+    0.00 :   166a1b: test   %rax,%rax
+    0.00 :   166a1e: je     166a31 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x4c1>
+    0.00 :   166a20: mov    $0x1,%edx
+    0.00 :   166a25: mov    %rbx,%rdi
+    0.00 :   166a28: mov    %r14,%rsi
+    0.00 :   166a2b: call   *0x2c73ff(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   166a31: mov    0x18(%r12),%rbx
+    0.00 :   166a36: test   %rbx,%rbx
+    0.00 :   166a39: jne    166bef <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x67f>
+    0.00 :   166a3f: jmp    166c89 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x719>
+    0.00 :   166a44: mov    %rax,%r15
+    0.00 :   166a47: vmovups -0x102d65(%rip),%xmm0        # 63cea <pg_diskann::Pg_magic_func::MY_MAGIC+0x16fa>
+    0.00 :   166a4f: vmovups %xmm0,(%rax)
+    0.00 :   166a53: movl   $0x3e656761,0x10(%rax)
+    0.00 :   166a5a: mov    $0x14,%eax
+    0.00 :   166a5f: mov    %rax,-0x30(%rbp)
+    0.00 :   166a63: movabs $0x8000000000000000,%rax
+    0.00 :   166a6d: mov    %rax,-0x58(%rbp)
+    0.00 :   166a71: mov    0x40(%r12),%rbx
+    0.00 :   166a76: test   %rbx,%rbx
+    0.00 :   166a79: jne    166a8e <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x51e>
+    0.00 :   166a7b: movabs $0x8000000000000000,%rax
+    0.00 :   166a85: mov    %rax,-0x60(%rbp)
+    0.00 :   166a89: jmp    166b25 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x5b5>
+    0.00 :   166a8e: mov    %rbx,%rdi
+    0.00 :   166a91: call   *0x2c7381(%rip)        # 42de18 <strlen@GLIBC_2.2.5>
+    0.00 :   166a97: lea    0x1(%rax),%rdx
+    0.00 :   166a9b: lea    -0x48(%rbp),%rdi
+    0.00 :   166a9f: mov    %rbx,%rsi
+    0.00 :   166aa2: call   *0x2c7378(%rip)        # 42de20 <_DYNAMIC+0x350>
+    0.00 :   166aa8: mov    -0x48(%rbp),%r14
+    0.00 :   166aac: mov    -0x40(%rbp),%rbx
+    0.00 :   166ab0: mov    -0x38(%rbp),%rsi
+    0.00 :   166ab4: lea    -0x1a0(%rbp),%rdi
+    0.00 :   166abb: mov    $0x1,%ecx
+    0.00 :   166ac0: mov    $0x1,%r8d
+    0.00 :   166ac6: mov    %rsi,-0xb0(%rbp)
+    0.00 :   166acd: xor    %edx,%edx
+    0.00 :   166acf: call   14a9b0 <alloc::raw_vec::RawVecInner<A>::try_allocate_in>
+    0.00 :   166ad4: mov    -0x198(%rbp),%rax
+    0.00 :   166adb: mov    %rax,-0x60(%rbp)
+    0.00 :   166adf: cmpb   $0x0,-0x1a0(%rbp)
+    0.00 :   166ae6: jne    1671f4 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xc84>
+    0.00 :   166aec: mov    -0x190(%rbp),%rdi
+    0.00 :   166af3: mov    %rdi,-0x78(%rbp)
+    0.00 :   166af7: mov    %rbx,%rsi
+    0.00 :   166afa: mov    -0xb0(%rbp),%rdx
+    0.00 :   166b01: call   *0x2c7321(%rip)        # 42de28 <memcpy@GLIBC_2.14>
+    0.00 :   166b07: lea    0x0(,%r14,2),%rax
+    0.00 :   166b0f: test   %rax,%rax
+    0.00 :   166b12: je     166b25 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x5b5>
+    0.00 :   166b14: mov    $0x1,%edx
+    0.00 :   166b19: mov    %rbx,%rdi
+    0.00 :   166b1c: mov    %r14,%rsi
+    0.00 :   166b1f: call   *0x2c730b(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   166b25: mov    0x50(%r12),%rbx
+    0.00 :   166b2a: test   %rbx,%rbx
+    0.00 :   166b2d: jne    166b42 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x5d2>
+    0.00 :   166b2f: movabs $0x8000000000000000,%rax
+    0.00 :   166b39: mov    %rax,-0x50(%rbp)
+    0.00 :   166b3d: jmp    166bdc <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x66c>
+    0.00 :   166b42: mov    %rbx,%rdi
+    0.00 :   166b45: call   *0x2c72cd(%rip)        # 42de18 <strlen@GLIBC_2.2.5>
+    0.00 :   166b4b: lea    0x1(%rax),%rdx
+    0.00 :   166b4f: lea    -0x48(%rbp),%rdi
+    0.00 :   166b53: mov    %rbx,%rsi
+    0.00 :   166b56: call   *0x2c72c4(%rip)        # 42de20 <_DYNAMIC+0x350>
+    0.00 :   166b5c: mov    -0x48(%rbp),%r14
+    0.00 :   166b60: mov    -0x40(%rbp),%rbx
+    0.00 :   166b64: mov    -0x38(%rbp),%rsi
+    0.00 :   166b68: lea    -0x1a0(%rbp),%rdi
+    0.00 :   166b6f: mov    $0x1,%ecx
+    0.00 :   166b74: mov    $0x1,%r8d
+    0.00 :   166b7a: mov    %rsi,-0xa8(%rbp)
+    0.00 :   166b81: xor    %edx,%edx
+    0.00 :   166b83: call   14a9b0 <alloc::raw_vec::RawVecInner<A>::try_allocate_in>
+    0.00 :   166b88: mov    -0x198(%rbp),%rax
+    0.00 :   166b8f: mov    %rax,-0x50(%rbp)
+    0.00 :   166b93: cmpb   $0x0,-0x1a0(%rbp)
+    0.00 :   166b9a: jne    16721a <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xcaa>
+    0.00 :   166ba0: mov    -0x190(%rbp),%rdi
+    0.00 :   166ba7: mov    %rdi,-0xa0(%rbp)
+    0.00 :   166bae: mov    %rbx,%rsi
+    0.00 :   166bb1: mov    -0xa8(%rbp),%rdx
+    0.00 :   166bb8: call   *0x2c726a(%rip)        # 42de28 <memcpy@GLIBC_2.14>
+    0.00 :   166bbe: lea    0x0(,%r14,2),%rax
+    0.00 :   166bc6: test   %rax,%rax
+    0.00 :   166bc9: je     166bdc <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x66c>
+    0.00 :   166bcb: mov    $0x1,%edx
+    0.00 :   166bd0: mov    %rbx,%rdi
+    0.00 :   166bd3: mov    %r14,%rsi
+    0.00 :   166bd6: call   *0x2c7254(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   166bdc: mov    0x18(%r12),%rbx
+    0.00 :   166be1: test   %rbx,%rbx
+    0.00 :   166be4: jne    166cd4 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x764>
+    0.00 :   166bea: jmp    166d6e <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x7fe>
+    0.00 :   166bef: mov    %rbx,%rdi
+    0.00 :   166bf2: call   *0x2c7220(%rip)        # 42de18 <strlen@GLIBC_2.2.5>
+    0.00 :   166bf8: lea    0x1(%rax),%rdx
+    0.00 :   166bfc: lea    -0x48(%rbp),%rdi
+    0.00 :   166c00: mov    %rbx,%rsi
+    0.00 :   166c03: call   *0x2c7217(%rip)        # 42de20 <_DYNAMIC+0x350>
+    0.00 :   166c09: mov    -0x48(%rbp),%r14
+    0.00 :   166c0d: mov    -0x40(%rbp),%rbx
+    0.00 :   166c11: mov    -0x38(%rbp),%rsi
+    0.00 :   166c15: lea    -0x1a0(%rbp),%rdi
+    0.00 :   166c1c: mov    $0x1,%ecx
+    0.00 :   166c21: mov    $0x1,%r8d
+    0.00 :   166c27: mov    %rsi,-0x98(%rbp)
+    0.00 :   166c2e: xor    %edx,%edx
+    0.00 :   166c30: call   14a9b0 <alloc::raw_vec::RawVecInner<A>::try_allocate_in>
+    0.00 :   166c35: mov    -0x198(%rbp),%rax
+    0.00 :   166c3c: mov    %rax,-0x58(%rbp)
+    0.00 :   166c40: cmpb   $0x0,-0x1a0(%rbp)
+    0.00 :   166c47: jne    16722d <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xcbd>
+    0.00 :   166c4d: mov    -0x190(%rbp),%rdi
+    0.00 :   166c54: mov    %rdi,-0x90(%rbp)
+    0.00 :   166c5b: mov    %rbx,%rsi
+    0.00 :   166c5e: mov    -0x98(%rbp),%rdx
+    0.00 :   166c65: call   *0x2c71bd(%rip)        # 42de28 <memcpy@GLIBC_2.14>
+    0.00 :   166c6b: lea    0x0(,%r14,2),%rax
+    0.00 :   166c73: test   %rax,%rax
+    0.00 :   166c76: je     166c89 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x719>
+    0.00 :   166c78: mov    $0x1,%edx
+    0.00 :   166c7d: mov    %rbx,%rdi
+    0.00 :   166c80: mov    %r14,%rsi
+    0.00 :   166c83: call   *0x2c71a7(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   166c89: mov    0x8(%r12),%rbx
+    0.00 :   166c8e: test   %rbx,%rbx
+    0.00 :   166c91: jne    166db6 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x846>
+    0.00 :   166c97: call   *0x2c7163(%rip)        # 42de00 <_DYNAMIC+0x330>
+    0.00 :   166c9d: mov    $0xf,%eax
+    0.00 :   166ca2: mov    %rax,-0x78(%rbp)
+    0.00 :   166ca6: mov    $0xf,%edi
+    0.00 :   166cab: mov    $0x1,%esi
+    0.00 :   166cb0: call   *0x2c7152(%rip)        # 42de08 <_DYNAMIC+0x338>
+    0.00 :   166cb6: test   %rax,%rax
+    0.00 :   166cb9: jne    166f02 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x992>
+    0.00 :   166cbf: mov    $0x1,%edi
+    0.00 :   166cc4: mov    $0xf,%esi
+    0.00 :   166cc9: call   *0x2c7141(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   166ccf: jmp    167277 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xd07>
+    0.00 :   166cd4: mov    %rbx,%rdi
+    0.00 :   166cd7: call   *0x2c713b(%rip)        # 42de18 <strlen@GLIBC_2.2.5>
+    0.00 :   166cdd: lea    0x1(%rax),%rdx
+    0.00 :   166ce1: lea    -0x48(%rbp),%rdi
+    0.00 :   166ce5: mov    %rbx,%rsi
+    0.00 :   166ce8: call   *0x2c7132(%rip)        # 42de20 <_DYNAMIC+0x350>
+    0.00 :   166cee: mov    -0x48(%rbp),%r14
+    0.00 :   166cf2: mov    -0x40(%rbp),%rbx
+    0.00 :   166cf6: mov    -0x38(%rbp),%rsi
+    0.00 :   166cfa: lea    -0x1a0(%rbp),%rdi
+    0.00 :   166d01: mov    $0x1,%ecx
+    0.00 :   166d06: mov    $0x1,%r8d
+    0.00 :   166d0c: mov    %rsi,-0x98(%rbp)
+    0.00 :   166d13: xor    %edx,%edx
+    0.00 :   166d15: call   14a9b0 <alloc::raw_vec::RawVecInner<A>::try_allocate_in>
+    0.00 :   166d1a: mov    -0x198(%rbp),%rax
+    0.00 :   166d21: mov    %rax,-0x58(%rbp)
+    0.00 :   166d25: cmpb   $0x0,-0x1a0(%rbp)
+    0.00 :   166d2c: jne    167240 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xcd0>
+    0.00 :   166d32: mov    -0x190(%rbp),%rdi
+    0.00 :   166d39: mov    %rdi,-0x90(%rbp)
+    0.00 :   166d40: mov    %rbx,%rsi
+    0.00 :   166d43: mov    -0x98(%rbp),%rdx
+    0.00 :   166d4a: call   *0x2c70d8(%rip)        # 42de28 <memcpy@GLIBC_2.14>
+    0.00 :   166d50: lea    0x0(,%r14,2),%rax
+    0.00 :   166d58: test   %rax,%rax
+    0.00 :   166d5b: je     166d6e <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x7fe>
+    0.00 :   166d5d: mov    $0x1,%edx
+    0.00 :   166d62: mov    %rbx,%rdi
+    0.00 :   166d65: mov    %r14,%rsi
+    0.00 :   166d68: call   *0x2c70c2(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   166d6e: mov    0x8(%r12),%rbx
+    0.00 :   166d73: test   %rbx,%rbx
+    0.00 :   166d76: jne    166e5c <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x8ec>
+    0.00 :   166d7c: call   *0x2c707e(%rip)        # 42de00 <_DYNAMIC+0x330>
+    0.00 :   166d82: mov    $0xf,%r14d
+    0.00 :   166d88: mov    $0xf,%edi
+    0.00 :   166d8d: mov    $0x1,%esi
+    0.00 :   166d92: call   *0x2c7070(%rip)        # 42de08 <_DYNAMIC+0x338>
+    0.00 :   166d98: test   %rax,%rax
+    0.00 :   166d9b: jne    167059 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xae9>
+    0.00 :   166da1: mov    $0x1,%edi
+    0.00 :   166da6: mov    $0xf,%esi
+    0.00 :   166dab: call   *0x2c705f(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   166db1: jmp    167277 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xd07>
+    0.00 :   166db6: mov    %rbx,%rdi
+    0.00 :   166db9: call   *0x2c7059(%rip)        # 42de18 <strlen@GLIBC_2.2.5>
+    0.00 :   166dbf: lea    0x1(%rax),%rdx
+    0.00 :   166dc3: lea    -0x48(%rbp),%rdi
+    0.00 :   166dc7: mov    %rbx,%rsi
+    0.00 :   166dca: call   *0x2c7050(%rip)        # 42de20 <_DYNAMIC+0x350>
+    0.00 :   166dd0: mov    -0x48(%rbp),%rax
+    0.00 :   166dd4: mov    %rax,-0x68(%rbp)
+    0.00 :   166dd8: mov    -0x40(%rbp),%rax
+    0.00 :   166ddc: mov    %rax,-0x80(%rbp)
+    0.00 :   166de0: mov    -0x38(%rbp),%rsi
+    0.00 :   166de4: lea    -0x1a0(%rbp),%rdi
+    0.00 :   166deb: mov    $0x1,%ecx
+    0.00 :   166df0: mov    $0x1,%r8d
+    0.00 :   166df6: mov    %rsi,%r14
+    0.00 :   166df9: xor    %edx,%edx
+    0.00 :   166dfb: call   14a9b0 <alloc::raw_vec::RawVecInner<A>::try_allocate_in>
+    0.00 :   166e00: mov    -0x198(%rbp),%rax
+    0.00 :   166e07: mov    %rax,-0x78(%rbp)
+    0.00 :   166e0b: cmpb   $0x0,-0x1a0(%rbp)
+    0.00 :   166e12: jne    167253 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xce3>
+    0.00 :   166e18: mov    -0x190(%rbp),%rbx
+    0.00 :   166e1f: mov    %rbx,%rdi
+    0.00 :   166e22: mov    -0x80(%rbp),%rsi
+    0.00 :   166e26: mov    %r14,%rdx
+    0.00 :   166e29: call   *0x2c6ff9(%rip)        # 42de28 <memcpy@GLIBC_2.14>
+    0.00 :   166e2f: mov    -0x68(%rbp),%rax
+    0.00 :   166e33: lea    0x0(,%rax,2),%rax
+    0.00 :   166e3b: test   %rax,%rax
+    0.00 :   166e3e: je     166f26 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x9b6>
+    0.00 :   166e44: mov    $0x1,%edx
+    0.00 :   166e49: mov    -0x80(%rbp),%rdi
+    0.00 :   166e4d: mov    -0x68(%rbp),%rsi
+    0.00 :   166e51: call   *0x2c6fd9(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   166e57: jmp    166f26 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0x9b6>
+    0.00 :   166e5c: mov    %rbx,%rdi
+    0.00 :   166e5f: call   *0x2c6fb3(%rip)        # 42de18 <strlen@GLIBC_2.2.5>
+    0.00 :   166e65: lea    0x1(%rax),%rdx
+    0.00 :   166e69: lea    -0x48(%rbp),%rdi
+    0.00 :   166e6d: mov    %rbx,%rsi
+    0.00 :   166e70: call   *0x2c6faa(%rip)        # 42de20 <_DYNAMIC+0x350>
+    0.00 :   166e76: mov    -0x48(%rbp),%rax
+    0.00 :   166e7a: mov    %rax,-0x68(%rbp)
+    0.00 :   166e7e: mov    -0x40(%rbp),%rax
+    0.00 :   166e82: mov    %rax,-0x80(%rbp)
+    0.00 :   166e86: mov    -0x38(%rbp),%rsi
+    0.00 :   166e8a: lea    -0x1a0(%rbp),%rdi
+    0.00 :   166e91: mov    $0x1,%ecx
+    0.00 :   166e96: mov    $0x1,%r8d
+    0.00 :   166e9c: mov    %rsi,%r14
+    0.00 :   166e9f: xor    %edx,%edx
+    0.00 :   166ea1: call   14a9b0 <alloc::raw_vec::RawVecInner<A>::try_allocate_in>
+    0.00 :   166ea6: mov    -0x198(%rbp),%rax
+    0.00 :   166ead: mov    %rax,-0x70(%rbp)
+    0.00 :   166eb1: cmpb   $0x0,-0x1a0(%rbp)
+    0.00 :   166eb8: jne    167266 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xcf6>
+    0.00 :   166ebe: mov    -0x190(%rbp),%rbx
+    0.00 :   166ec5: mov    %rbx,%rdi
+    0.00 :   166ec8: mov    -0x80(%rbp),%rsi
+    0.00 :   166ecc: mov    %r14,%rdx
+    0.00 :   166ecf: call   *0x2c6f53(%rip)        # 42de28 <memcpy@GLIBC_2.14>
+    0.00 :   166ed5: mov    -0x68(%rbp),%rax
+    0.00 :   166ed9: lea    0x0(,%rax,2),%rax
+    0.00 :   166ee1: test   %rax,%rax
+    0.00 :   166ee4: je     167080 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xb10>
+    0.00 :   166eea: mov    $0x1,%edx
+    0.00 :   166eef: mov    -0x80(%rbp),%rdi
+    0.00 :   166ef3: mov    -0x68(%rbp),%rsi
+    0.00 :   166ef7: call   *0x2c6f33(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   166efd: jmp    167080 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xb10>
+    0.00 :   166f02: mov    %rax,%rbx
+    0.00 :   166f05: movabs $0x3e656d616e656c69,%rax
+    0.00 :   166f0f: mov    %rax,0x7(%rbx)
+    0.00 :   166f13: movabs $0x6966206c6c756e3c,%rax
+    0.00 :   166f1d: mov    %rax,(%rbx)
+    0.00 :   166f20: mov    $0xf,%r14d
+    0.00 :   166f26: mov    %r12,%rdi
+    0.00 :   166f29: mov    0x10(%r12),%r12d
+    0.00 :   166f2e: lea    0x2bf02b(%rip),%rsi        # 425f60 <__frame_dummy_init_array_entry+0x4188>
+    0.00 :   166f35: call   11a0b0 <pgrx_pg_sys::include::pg17::FreeErrorData>
+    0.00 :   166f3a: mov    -0xc0(%rbp),%rdi
+    0.00 :   166f41: call   16ac90 <<pgrx_pg_sys::submodules::elog::PgLogLevel as core::convert::From<isize>>::from>
+    0.00 :   166f46: mov    0x2c6e53(%rip),%rcx        # 42dda0 <PG_exception_stack@Base>
+    0.00 :   166f4d: mov    -0xd0(%rbp),%rdx
+    0.00 :   166f54: mov    %rdx,(%rcx)
+    0.00 :   166f57: mov    -0xc8(%rbp),%rcx
+    0.00 :   166f5e: mov    0x2c6e43(%rip),%rdx        # 42dda8 <error_context_stack@Base>
+    0.00 :   166f65: mov    %rcx,(%rdx)
+    0.00 :   166f68: movq   $0x3,-0x198(%rbp)
+    0.00 :   166f73: mov    -0x78(%rbp),%rcx
+    0.00 :   166f77: mov    %rcx,-0x168(%rbp)
+    0.00 :   166f7e: mov    %rbx,-0x160(%rbp)
+    0.00 :   166f85: mov    %r14,-0x158(%rbp)
+    0.00 :   166f8c: mov    -0x58(%rbp),%rcx
+    0.00 :   166f90: mov    %rcx,-0x150(%rbp)
+    0.00 :   166f97: mov    -0x90(%rbp),%rcx
+    0.00 :   166f9e: mov    %rcx,-0x148(%rbp)
+    0.00 :   166fa5: mov    -0x98(%rbp),%rcx
+    0.00 :   166fac: mov    %rcx,-0x140(%rbp)
+    0.00 :   166fb3: mov    %r12d,-0x138(%rbp)
+    0.00 :   166fba: movl   $0x0,-0x134(%rbp)
+    0.00 :   166fc4: mov    %r15,-0x130(%rbp)
+    0.00 :   166fcb: mov    -0x30(%rbp),%rcx
+    0.00 :   166fcf: mov    %rcx,-0x128(%rbp)
+    0.00 :   166fd6: mov    %r13,-0x120(%rbp)
+    0.00 :   166fdd: mov    -0x50(%rbp),%rcx
+    0.00 :   166fe1: mov    %rcx,-0x118(%rbp)
+    0.00 :   166fe8: mov    -0xa0(%rbp),%rcx
+    0.00 :   166fef: mov    %rcx,-0x110(%rbp)
+    0.00 :   166ff6: mov    -0x70(%rbp),%rcx
+    0.00 :   166ffa: mov    %rcx,-0x108(%rbp)
+    0.00 :   167001: mov    -0x60(%rbp),%rcx
+    0.00 :   167005: mov    %rcx,-0x100(%rbp)
+    0.00 :   16700c: mov    -0xa8(%rbp),%rcx
+    0.00 :   167013: mov    %rcx,-0xf8(%rbp)
+    0.00 :   16701a: mov    -0xb0(%rbp),%rcx
+    0.00 :   167021: mov    %rcx,-0xf0(%rbp)
+    0.00 :   167028: mov    -0x84(%rbp),%ecx
+    0.00 :   16702e: mov    %ecx,-0xe8(%rbp)
+    0.00 :   167034: mov    %al,-0xe0(%rbp)
+    0.00 :   16703a: movq   $0x4,-0x1a0(%rbp)
+    0.00 :   167045: lea    0x2bef14(%rip),%rsi        # 425f60 <__frame_dummy_init_array_entry+0x4188>
+    0.00 :   16704c: lea    -0x1a0(%rbp),%rdi
+    0.00 :   167053: call   *0x2c6ddf(%rip)        # 42de38 <_DYNAMIC+0x368>
+    0.00 :   167059: mov    %rax,%rbx
+    0.00 :   16705c: movabs $0x3e656d616e656c69,%rax
+    0.00 :   167066: mov    %rax,0x7(%rbx)
+    0.00 :   16706a: movabs $0x6966206c6c756e3c,%rax
+    0.00 :   167074: mov    %rax,(%rbx)
+    0.00 :   167077: mov    $0xf,%eax
+    0.00 :   16707c: mov    %rax,-0x70(%rbp)
+    0.00 :   167080: mov    %r12,%rdi
+    0.00 :   167083: mov    0x10(%r12),%r12d
+    0.00 :   167088: lea    0x2beee9(%rip),%rsi        # 425f78 <__frame_dummy_init_array_entry+0x41a0>
+    0.00 :   16708f: call   11a0b0 <pgrx_pg_sys::include::pg17::FreeErrorData>
+    0.00 :   167094: mov    -0xc0(%rbp),%rdi
+    0.00 :   16709b: call   16ac90 <<pgrx_pg_sys::submodules::elog::PgLogLevel as core::convert::From<isize>>::from>
+    0.00 :   1670a0: mov    0x2c6cf9(%rip),%rcx        # 42dda0 <PG_exception_stack@Base>
+    0.00 :   1670a7: mov    -0xc8(%rbp),%rdx
+    0.00 :   1670ae: mov    %rdx,(%rcx)
+    0.00 :   1670b1: mov    -0xd0(%rbp),%rcx
+    0.00 :   1670b8: mov    0x2c6ce9(%rip),%rdx        # 42dda8 <error_context_stack@Base>
+    0.00 :   1670bf: mov    %rcx,(%rdx)
+    0.00 :   1670c2: movq   $0x3,-0x198(%rbp)
+    0.00 :   1670cd: mov    -0x70(%rbp),%rcx
+    0.00 :   1670d1: mov    %rcx,-0x168(%rbp)
+    0.00 :   1670d8: mov    %rbx,-0x160(%rbp)
+    0.00 :   1670df: mov    %r14,-0x158(%rbp)
+    0.00 :   1670e6: mov    -0x58(%rbp),%rcx
+    0.00 :   1670ea: mov    %rcx,-0x150(%rbp)
+    0.00 :   1670f1: mov    -0x90(%rbp),%rcx
+    0.00 :   1670f8: mov    %rcx,-0x148(%rbp)
+    0.00 :   1670ff: mov    -0x98(%rbp),%rcx
+    0.00 :   167106: mov    %rcx,-0x140(%rbp)
+    0.00 :   16710d: mov    %r12d,-0x138(%rbp)
+    0.00 :   167114: movl   $0x0,-0x134(%rbp)
+    0.00 :   16711e: mov    -0x30(%rbp),%rcx
+    0.00 :   167122: mov    %rcx,-0x130(%rbp)
+    0.00 :   167129: mov    %r15,-0x128(%rbp)
+    0.00 :   167130: mov    %r13,-0x120(%rbp)
+    0.00 :   167137: mov    -0x50(%rbp),%rcx
+    0.00 :   16713b: mov    %rcx,-0x118(%rbp)
+    0.00 :   167142: mov    -0xa0(%rbp),%rcx
+    0.00 :   167149: mov    %rcx,-0x110(%rbp)
+    0.00 :   167150: mov    -0xa8(%rbp),%rcx
+    0.00 :   167157: mov    %rcx,-0x108(%rbp)
+    0.00 :   16715e: mov    -0x60(%rbp),%rcx
+    0.00 :   167162: mov    %rcx,-0x100(%rbp)
+    0.00 :   167169: mov    -0x78(%rbp),%rcx
+    0.00 :   16716d: mov    %rcx,-0xf8(%rbp)
+    0.00 :   167174: mov    -0xb0(%rbp),%rcx
+    0.00 :   16717b: mov    %rcx,-0xf0(%rbp)
+    0.00 :   167182: mov    -0x84(%rbp),%ecx
+    0.00 :   167188: mov    %ecx,-0xe8(%rbp)
+    0.00 :   16718e: mov    %al,-0xe0(%rbp)
+    0.00 :   167194: movq   $0x4,-0x1a0(%rbp)
+    0.00 :   16719f: lea    0x2bedd2(%rip),%rsi        # 425f78 <__frame_dummy_init_array_entry+0x41a0>
+    0.00 :   1671a6: lea    -0x1a0(%rbp),%rdi
+    0.00 :   1671ad: call   *0x2c6c85(%rip)        # 42de38 <_DYNAMIC+0x368>
+    0.00 :   1671b3: mov    -0x190(%rbp),%rsi
+    0.00 :   1671ba: mov    %r15,%rdi
+    0.00 :   1671bd: call   *0x2c6c4d(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   1671c3: jmp    167277 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xd07>
+    0.00 :   1671c8: mov    -0x190(%rbp),%rsi
+    0.00 :   1671cf: mov    -0x30(%rbp),%rdi
+    0.00 :   1671d3: call   *0x2c6c37(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   1671d9: jmp    167277 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xd07>
+    0.00 :   1671de: mov    -0x190(%rbp),%rsi
+    0.00 :   1671e5: mov    -0x60(%rbp),%rdi
+    0.00 :   1671e9: call   *0x2c6c21(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   1671ef: jmp    167277 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xd07>
+    0.00 :   1671f4: mov    -0x190(%rbp),%rsi
+    0.00 :   1671fb: mov    -0x60(%rbp),%rdi
+    0.00 :   1671ff: call   *0x2c6c0b(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   167205: jmp    167277 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xd07>
+    0.00 :   167207: mov    -0x190(%rbp),%rsi
+    0.00 :   16720e: mov    -0x50(%rbp),%rdi
+    0.00 :   167212: call   *0x2c6bf8(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   167218: jmp    167277 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xd07>
+    0.00 :   16721a: mov    -0x190(%rbp),%rsi
+    0.00 :   167221: mov    -0x50(%rbp),%rdi
+    0.00 :   167225: call   *0x2c6be5(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   16722b: jmp    167277 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xd07>
+    0.00 :   16722d: mov    -0x190(%rbp),%rsi
+    0.00 :   167234: mov    -0x58(%rbp),%rdi
+    0.00 :   167238: call   *0x2c6bd2(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   16723e: jmp    167277 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xd07>
+    0.00 :   167240: mov    -0x190(%rbp),%rsi
+    0.00 :   167247: mov    -0x58(%rbp),%rdi
+    0.00 :   16724b: call   *0x2c6bbf(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   167251: jmp    167277 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xd07>
+    0.00 :   167253: mov    -0x190(%rbp),%rsi
+    0.00 :   16725a: mov    -0x78(%rbp),%rdi
+    0.00 :   16725e: call   *0x2c6bac(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   167264: jmp    167277 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xd07>
+    0.00 :   167266: mov    -0x190(%rbp),%rsi
+    0.00 :   16726d: mov    -0x70(%rbp),%rdi
+    0.00 :   167271: call   *0x2c6b99(%rip)        # 42de10 <_DYNAMIC+0x340>
+    0.00 :   167277: ud2
+    0.00 :   167279: mov    %rax,%r12
+    0.00 :   16727c: mov    -0x68(%rbp),%rax
+    0.00 :   167280: lea    0x0(,%rax,2),%rax
+    0.00 :   167288: test   %rax,%rax
+    0.00 :   16728b: je     16742b <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xebb>
+    0.00 :   167291: mov    $0x1,%edx
+    0.00 :   167296: mov    -0x80(%rbp),%rdi
+    0.00 :   16729a: mov    -0x68(%rbp),%rsi
+    0.00 :   16729e: jmp    1673e1 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xe71>
+    0.00 :   1672a3: mov    %rax,%r12
+    0.00 :   1672a6: mov    -0x68(%rbp),%rax
+    0.00 :   1672aa: lea    0x0(,%rax,2),%rax
+    0.00 :   1672b2: test   %rax,%rax
+    0.00 :   1672b5: je     1674a6 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf36>
+    0.00 :   1672bb: mov    $0x1,%edx
+    0.00 :   1672c0: mov    -0x80(%rbp),%rdi
+    0.00 :   1672c4: mov    -0x68(%rbp),%rsi
+    0.00 :   1672c8: jmp    167403 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xe93>
+    0.00 :   1672cd: mov    %rax,%r12
+    0.00 :   1672d0: lea    0x0(,%r14,2),%rax
+    0.00 :   1672d8: test   %rax,%rax
+    0.00 :   1672db: je     167452 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xee2>
+    0.00 :   1672e1: mov    $0x1,%edx
+    0.00 :   1672e6: mov    %rbx,%rdi
+    0.00 :   1672e9: mov    %r14,%rsi
+    0.00 :   1672ec: jmp    16744c <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xedc>
+    0.00 :   1672f1: mov    %rax,%r12
+    0.00 :   1672f4: lea    0x0(,%r14,2),%rax
+    0.00 :   1672fc: test   %rax,%rax
+    0.00 :   1672ff: je     1674cd <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf5d>
+    0.00 :   167305: mov    $0x1,%edx
+    0.00 :   16730a: mov    %rbx,%rdi
+    0.00 :   16730d: mov    %r14,%rsi
+    0.00 :   167310: jmp    1674c7 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf57>
+    0.00 :   167315: mov    %rax,%r12
+    0.00 :   167318: lea    0x0(,%r14,2),%rax
+    0.00 :   167320: test   %rax,%rax
+    0.00 :   167323: je     167479 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf09>
+    0.00 :   167329: mov    $0x1,%edx
+    0.00 :   16732e: mov    %rbx,%rdi
+    0.00 :   167331: mov    %r14,%rsi
+    0.00 :   167334: jmp    167473 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf03>
+    0.00 :   167339: mov    %rax,%r12
+    0.00 :   16733c: lea    0x0(,%r14,2),%rax
+    0.00 :   167344: test   %rax,%rax
+    0.00 :   167347: je     1674f4 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf84>
+    0.00 :   16734d: mov    $0x1,%edx
+    0.00 :   167352: mov    %rbx,%rdi
+    0.00 :   167355: mov    %r14,%rsi
+    0.00 :   167358: jmp    1674ee <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf7e>
+    0.00 :   16735d: mov    %rax,%r12
+    0.00 :   167360: lea    0x0(,%r14,2),%rax
+    0.00 :   167368: test   %rax,%rax
+    0.00 :   16736b: je     167520 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xfb0>
+    0.00 :   167371: mov    $0x1,%edx
+    0.00 :   167376: mov    %rbx,%rdi
+    0.00 :   167379: mov    %r14,%rsi
+    0.00 :   16737c: jmp    16749b <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf2b>
+    0.00 :   167381: mov    %rax,%r12
+    0.00 :   167384: lea    0x0(,%r14,2),%rax
+    0.00 :   16738c: test   %rax,%rax
+    0.00 :   16738f: je     167538 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xfc8>
+    0.00 :   167395: mov    $0x1,%edx
+    0.00 :   16739a: mov    %rbx,%rdi
+    0.00 :   16739d: mov    %r14,%rsi
+    0.00 :   1673a0: jmp    167515 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xfa5>
+    0.00 :   1673a5: jmp    1673a7 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xe37>
+    0.00 :   1673a7: mov    %rax,%r12
+    0.00 :   1673aa: lea    0x0(,%r14,2),%rax
+    0.00 :   1673b2: test   %rax,%rax
+    0.00 :   1673b5: je     16754f <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xfdf>
+    0.00 :   1673bb: mov    $0x1,%edx
+    0.00 :   1673c0: mov    %rbx,%rdi
+    0.00 :   1673c3: mov    %r14,%rsi
+    0.00 :   1673c6: jmp    167549 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xfd9>
+    0.00 :   1673cb: mov    %rax,%r12
+    0.00 :   1673ce: cmpq   $0x0,-0x70(%rbp)
+    0.00 :   1673d3: je     16742b <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xebb>
+    0.00 :   1673d5: mov    $0x1,%edx
+    0.00 :   1673da: mov    %rbx,%rdi
+    0.00 :   1673dd: mov    -0x70(%rbp),%rsi
+    0.00 :   1673e1: call   *0x2c6a49(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   1673e7: jmp    16742b <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xebb>
+    0.00 :   1673e9: mov    %rax,%r12
+    0.00 :   1673ec: cmpq   $0x0,-0x78(%rbp)
+    0.00 :   1673f1: je     1674a6 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf36>
+    0.00 :   1673f7: mov    $0x1,%edx
+    0.00 :   1673fc: mov    %rbx,%rdi
+    0.00 :   1673ff: mov    -0x78(%rbp),%rsi
+    0.00 :   167403: call   *0x2c6a27(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   167409: jmp    1674a6 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf36>
+    0.00 :   16740e: mov    %rax,%r12
+    0.00 :   167411: jmp    167452 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xee2>
+    0.00 :   167413: mov    %rax,%r12
+    0.00 :   167416: jmp    1674cd <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf5d>
+    0.00 :   16741b: mov    %rax,%r12
+    0.00 :   16741e: jmp    167479 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf09>
+    0.00 :   167420: mov    %rax,%r12
+    0.00 :   167423: jmp    1674f4 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf84>
+    0.00 :   167428: mov    %rax,%r12
+    0.00 :   16742b: mov    -0x58(%rbp),%rax
+    0.00 :   16742f: lea    0x0(,%rax,2),%rax
+    0.00 :   167437: test   %rax,%rax
+    0.00 :   16743a: je     167452 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xee2>
+    0.00 :   16743c: mov    $0x1,%edx
+    0.00 :   167441: mov    -0x90(%rbp),%rdi
+    0.00 :   167448: mov    -0x58(%rbp),%rsi
+    0.00 :   16744c: call   *0x2c69de(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   167452: mov    -0x50(%rbp),%rax
+    0.00 :   167456: lea    0x0(,%rax,2),%rax
+    0.00 :   16745e: test   %rax,%rax
+    0.00 :   167461: je     167479 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf09>
+    0.00 :   167463: mov    $0x1,%edx
+    0.00 :   167468: mov    -0xa0(%rbp),%rdi
+    0.00 :   16746f: mov    -0x50(%rbp),%rsi
+    0.00 :   167473: call   *0x2c69b7(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   167479: mov    -0x60(%rbp),%rax
+    0.00 :   16747d: lea    0x0(,%rax,2),%rax
+    0.00 :   167485: test   %rax,%rax
+    0.00 :   167488: je     167520 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xfb0>
+    0.00 :   16748e: mov    $0x1,%edx
+    0.00 :   167493: mov    -0x78(%rbp),%rdi
+    0.00 :   167497: mov    -0x60(%rbp),%rsi
+    0.00 :   16749b: call   *0x2c698f(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   1674a1: jmp    167520 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xfb0>
+    0.00 :   1674a3: mov    %rax,%r12
+    0.00 :   1674a6: mov    -0x58(%rbp),%rax
+    0.00 :   1674aa: lea    0x0(,%rax,2),%rax
+    0.00 :   1674b2: test   %rax,%rax
+    0.00 :   1674b5: je     1674cd <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf5d>
+    0.00 :   1674b7: mov    $0x1,%edx
+    0.00 :   1674bc: mov    -0x90(%rbp),%rdi
+    0.00 :   1674c3: mov    -0x58(%rbp),%rsi
+    0.00 :   1674c7: call   *0x2c6963(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   1674cd: mov    -0x50(%rbp),%rax
+    0.00 :   1674d1: lea    0x0(,%rax,2),%rax
+    0.00 :   1674d9: test   %rax,%rax
+    0.00 :   1674dc: je     1674f4 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xf84>
+    0.00 :   1674de: mov    $0x1,%edx
+    0.00 :   1674e3: mov    -0xa0(%rbp),%rdi
+    0.00 :   1674ea: mov    -0x50(%rbp),%rsi
+    0.00 :   1674ee: call   *0x2c693c(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   1674f4: mov    -0x60(%rbp),%rax
+    0.00 :   1674f8: lea    0x0(,%rax,2),%rax
+    0.00 :   167500: test   %rax,%rax
+    0.00 :   167503: je     167538 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xfc8>
+    0.00 :   167505: mov    $0x1,%edx
+    0.00 :   16750a: mov    -0xa8(%rbp),%rdi
+    0.00 :   167511: mov    -0x60(%rbp),%rsi
+    0.00 :   167515: call   *0x2c6915(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   16751b: jmp    167538 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xfc8>
+    0.00 :   16751d: mov    %rax,%r12
+    0.00 :   167520: cmpq   $0x0,-0x30(%rbp)
+    0.00 :   167525: je     16754f <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xfdf>
+    0.00 :   167527: mov    $0x1,%edx
+    0.00 :   16752c: mov    %r15,%rdi
+    0.00 :   16752f: mov    -0x30(%rbp),%rsi
+    0.00 :   167533: jmp    167549 <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xfd9>
+    0.00 :   167535: mov    %rax,%r12
+    0.00 :   167538: test   %r15,%r15
+    0.00 :   16753b: je     16754f <<pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer+0xfdf>
+    0.00 :   16753d: mov    $0x1,%edx
+    0.00 :   167542: mov    -0x30(%rbp),%rdi
+    0.00 :   167546: mov    %r15,%rsi
+    0.00 :   167549: call   *0x2c68e1(%rip)        # 42de30 <_DYNAMIC+0x360>
+    0.00 :   16754f: mov    %r12,%rdi
+    0.00 :   167552: call   420c30 <_Unwind_Resume@plt>

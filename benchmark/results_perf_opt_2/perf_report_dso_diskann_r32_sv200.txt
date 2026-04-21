@@ -1,0 +1,790 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 27K of event 'cpu-clock'
+# Event count (approx.): 27566566539
+#
+# Overhead       Samples  Shared Object       
+# ........  ............  ....................
+#
+    50.57%         13926  pg_diskann.so       
+            |          
+            |--21.53%--diskann_wide::arch::x86_64::v4::V4::run_function_with_2
+            |          |          
+            |           --21.50%--<pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                     pgrx_pg_sys::submodules::panic::run_guarded
+            |                     pg_diskann::scan::amgettuple
+            |                     index_getnext_tid
+            |                     index_getnext_slot
+            |                     IndexNextWithReorder
+            |                     ExecScan
+            |                     ExecLimit
+            |                     standard_ExecutorRun
+            |                     PortalRunSelect
+            |                     PortalRun
+            |                     exec_simple_query
+            |                     PostgresMain
+            |                     0x65481980f173
+            |                     postmaster_child_launch
+            |                     ServerLoop.isra.0
+            |                     PostmasterMain
+            |                     main
+            |                     0x759a0062a1ca
+            |                     __libc_start_main
+            |                     _start
+            |          
+            |--10.27%--diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |          <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |          pgrx_pg_sys::submodules::panic::run_guarded
+            |          pg_diskann::scan::amgettuple
+            |          index_getnext_tid
+            |          index_getnext_slot
+            |          IndexNextWithReorder
+            |          ExecScan
+            |          ExecLimit
+            |          standard_ExecutorRun
+            |          PortalRunSelect
+            |          PortalRun
+            |          exec_simple_query
+            |          PostgresMain
+            |          0x65481980f173
+            |          postmaster_child_launch
+            |          ServerLoop.isra.0
+            |          PostmasterMain
+            |          main
+            |          0x759a0062a1ca
+            |          __libc_start_main
+            |          _start
+            |          
+            |--9.25%--diskann::neighbor::queue::NeighborPriorityQueue<I>::insert
+            |          |          
+            |           --9.18%--diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                     <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                     pgrx_pg_sys::submodules::panic::run_guarded
+            |                     pg_diskann::scan::amgettuple
+            |                     index_getnext_tid
+            |                     index_getnext_slot
+            |                     IndexNextWithReorder
+            |                     ExecScan
+            |                     ExecLimit
+            |                     standard_ExecutorRun
+            |                     PortalRunSelect
+            |                     PortalRun
+            |                     exec_simple_query
+            |                     PostgresMain
+            |                     0x65481980f173
+            |                     postmaster_child_launch
+            |                     ServerLoop.isra.0
+            |                     PostmasterMain
+            |                     main
+            |                     0x759a0062a1ca
+            |                     __libc_start_main
+            |                     _start
+            |          
+            |--2.41%--hashbrown::map::HashMap<K,V,S,A>::insert
+            |          |          
+            |           --2.35%--<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+            |                     <pg_diskann::storage::provider::PgNeighborAccessor<IS,Q> as diskann::provider::NeighborAccessor>::get_neighbors
+            |                     <&mut T as diskann::provider::NeighborAccessor>::get_neighbors::{{closure}}
+            |                     diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                     <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                     pgrx_pg_sys::submodules::panic::run_guarded
+            |                     pg_diskann::scan::amgettuple
+            |                     index_getnext_tid
+            |                     index_getnext_slot
+            |                     IndexNextWithReorder
+            |                     ExecScan
+            |                     ExecLimit
+            |                     standard_ExecutorRun
+            |                     PortalRunSelect
+            |                     PortalRun
+            |                     exec_simple_query
+            |                     PostgresMain
+            |                     0x65481980f173
+            |                     postmaster_child_launch
+            |                     ServerLoop.isra.0
+            |                     PostmasterMain
+            |                     main
+            |                     0x759a0062a1ca
+            |                     __libc_start_main
+            |                     _start
+            |          
+            |--1.65%--<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+            |          <pg_diskann::storage::provider::PgNeighborAccessor<IS,Q> as diskann::provider::NeighborAccessor>::get_neighbors
+            |          |          
+            |           --1.63%--<&mut T as diskann::provider::NeighborAccessor>::get_neighbors::{{closure}}
+            |                     diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                     <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                     pgrx_pg_sys::submodules::panic::run_guarded
+            |                     pg_diskann::scan::amgettuple
+            |                     index_getnext_tid
+            |                     index_getnext_slot
+            |                     IndexNextWithReorder
+            |                     ExecScan
+            |                     ExecLimit
+            |                     standard_ExecutorRun
+            |                     PortalRunSelect
+            |                     PortalRun
+            |                     exec_simple_query
+            |                     PostgresMain
+            |                     0x65481980f173
+            |                     postmaster_child_launch
+            |                     ServerLoop.isra.0
+            |                     PostmasterMain
+            |                     main
+            |                     0x759a0062a1ca
+            |                     __libc_start_main
+            |                     _start
+            |          
+            |--0.95%--core::hash::BuildHasher::hash_one
+            |          |          
+            |           --0.92%--hashbrown::map::HashMap<K,V,S,A>::insert
+            |                     <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+            |                     <pg_diskann::storage::provider::PgNeighborAccessor<IS,Q> as diskann::provider::NeighborAccessor>::get_neighbors
+            |                     <&mut T as diskann::provider::NeighborAccessor>::get_neighbors::{{closure}}
+            |                     diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                     <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                     pgrx_pg_sys::submodules::panic::run_guarded
+            |                     pg_diskann::scan::amgettuple
+            |                     index_getnext_tid
+            |                     index_getnext_slot
+            |                     IndexNextWithReorder
+            |                     ExecScan
+            |                     ExecLimit
+            |                     standard_ExecutorRun
+            |                     PortalRunSelect
+            |                     PortalRun
+            |                     exec_simple_query
+            |                     PostgresMain
+            |                     0x65481980f173
+            |                     postmaster_child_launch
+            |                     ServerLoop.isra.0
+            |                     PostmasterMain
+            |                     main
+            |                     0x759a0062a1ca
+            |                     __libc_start_main
+            |                     _start
+            |          
+            |--0.88%--hashbrown::raw::RawTable<T,A>::reserve_rehash
+            |          |          
+            |           --0.88%--diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                     <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                     pgrx_pg_sys::submodules::panic::run_guarded
+            |                     pg_diskann::scan::amgettuple
+            |                     index_getnext_tid
+            |                     index_getnext_slot
+            |                     IndexNextWithReorder
+            |                     ExecScan
+            |                     ExecLimit
+            |                     standard_ExecutorRun
+            |                     PortalRunSelect
+            |                     PortalRun
+            |                     exec_simple_query
+            |                     PostgresMain
+            |                     0x65481980f173
+            |                     postmaster_child_launch
+            |                     ServerLoop.isra.0
+            |                     PostmasterMain
+            |                     main
+            |                     0x759a0062a1ca
+            |                     __libc_start_main
+            |                     _start
+            |          
+             --0.62%--<u32 as diskann_vector::contains::ContainsSimd>::contains_simd
+                       |          
+                        --0.54%--<pg_diskann::storage::provider::PgNeighborAccessor<IS,Q> as diskann::provider::NeighborAccessor>::get_neighbors
+                                  |          
+                                   --0.54%--<&mut T as diskann::provider::NeighborAccessor>::get_neighbors::{{closure}}
+                                             diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+                                             <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+                                             pgrx_pg_sys::submodules::panic::run_guarded
+                                             pg_diskann::scan::amgettuple
+                                             index_getnext_tid
+                                             index_getnext_slot
+                                             IndexNextWithReorder
+                                             ExecScan
+                                             ExecLimit
+                                             standard_ExecutorRun
+                                             PortalRunSelect
+                                             PortalRun
+                                             exec_simple_query
+                                             PostgresMain
+                                             0x65481980f173
+                                             postmaster_child_launch
+                                             ServerLoop.isra.0
+                                             PostmasterMain
+                                             main
+                                             0x759a0062a1ca
+                                             __libc_start_main
+                                             _start
+
+    35.58%          9798  postgres            
+            |          
+            |--10.90%--PinBuffer
+            |          |          
+            |           --10.89%--StartReadBuffer
+            |                     ReadBufferExtended
+            |                     |          
+            |                      --10.85%--cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust
+            |                                cee_scape::asm_based::call_with_sigsetjmp
+            |                                <pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer
+            |                                |          
+            |                                 --10.35%--diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                                           <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                                           pgrx_pg_sys::submodules::panic::run_guarded
+            |                                           pg_diskann::scan::amgettuple
+            |                                           index_getnext_tid
+            |                                           index_getnext_slot
+            |                                           IndexNextWithReorder
+            |                                           ExecScan
+            |                                           ExecLimit
+            |                                           standard_ExecutorRun
+            |                                           PortalRunSelect
+            |                                           PortalRun
+            |                                           exec_simple_query
+            |                                           PostgresMain
+            |                                           0x65481980f173
+            |                                           postmaster_child_launch
+            |                                           ServerLoop.isra.0
+            |                                           PostmasterMain
+            |                                           main
+            |                                           0x759a0062a1ca
+            |                                           __libc_start_main
+            |                                           _start
+            |          
+            |--10.72%--hash_search_with_hash_value
+            |          |          
+            |           --10.60%--BufTableLookup
+            |                     |          
+            |                     |--9.05%--PrefetchSharedBuffer
+            |                     |          pg_diskann_batch_prefetch
+            |                     |          <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+            |                     |          <pg_diskann::storage::provider::PgNeighborAccessor<IS,Q> as diskann::provider::NeighborAccessor>::get_neighbors
+            |                     |          |          
+            |                     |           --9.04%--<&mut T as diskann::provider::NeighborAccessor>::get_neighbors::{{closure}}
+            |                     |                     diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                     |                     <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                     |                     pgrx_pg_sys::submodules::panic::run_guarded
+            |                     |                     pg_diskann::scan::amgettuple
+            |                     |                     index_getnext_tid
+            |                     |                     index_getnext_slot
+            |                     |                     IndexNextWithReorder
+            |                     |                     ExecScan
+            |                     |                     ExecLimit
+            |                     |                     standard_ExecutorRun
+            |                     |                     PortalRunSelect
+            |                     |                     PortalRun
+            |                     |                     exec_simple_query
+            |                     |                     PostgresMain
+            |                     |                     0x65481980f173
+            |                     |                     postmaster_child_launch
+            |                     |                     ServerLoop.isra.0
+            |                     |                     PostmasterMain
+            |                     |                     main
+            |                     |                     0x759a0062a1ca
+            |                     |                     __libc_start_main
+            |                     |                     _start
+            |                     |          
+            |                      --1.55%--StartReadBuffer
+            |                                ReadBufferExtended
+            |                                |          
+            |                                 --1.40%--cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust
+            |                                           cee_scape::asm_based::call_with_sigsetjmp
+            |                                           <pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer
+            |                                           |          
+            |                                           |--0.79%--<pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+            |                                           |          <pg_diskann::storage::provider::PgNeighborAccessor<IS,Q> as diskann::provider::NeighborAccessor>::get_neighbors
+            |                                           |          <&mut T as diskann::provider::NeighborAccessor>::get_neighbors::{{closure}}
+            |                                           |          diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                                           |          <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                                           |          pgrx_pg_sys::submodules::panic::run_guarded
+            |                                           |          pg_diskann::scan::amgettuple
+            |                                           |          index_getnext_tid
+            |                                           |          index_getnext_slot
+            |                                           |          IndexNextWithReorder
+            |                                           |          ExecScan
+            |                                           |          ExecLimit
+            |                                           |          standard_ExecutorRun
+            |                                           |          PortalRunSelect
+            |                                           |          PortalRun
+            |                                           |          exec_simple_query
+            |                                           |          PostgresMain
+            |                                           |          0x65481980f173
+            |                                           |          postmaster_child_launch
+            |                                           |          ServerLoop.isra.0
+            |                                           |          PostmasterMain
+            |                                           |          main
+            |                                           |          0x759a0062a1ca
+            |                                           |          __libc_start_main
+            |                                           |          _start
+            |                                           |          
+            |                                            --0.58%--diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                                                      <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                                                      pgrx_pg_sys::submodules::panic::run_guarded
+            |                                                      pg_diskann::scan::amgettuple
+            |                                                      index_getnext_tid
+            |                                                      index_getnext_slot
+            |                                                      IndexNextWithReorder
+            |                                                      ExecScan
+            |                                                      ExecLimit
+            |                                                      standard_ExecutorRun
+            |                                                      PortalRunSelect
+            |                                                      PortalRun
+            |                                                      exec_simple_query
+            |                                                      PostgresMain
+            |                                                      0x65481980f173
+            |                                                      postmaster_child_launch
+            |                                                      ServerLoop.isra.0
+            |                                                      PostmasterMain
+            |                                                      main
+            |                                                      0x759a0062a1ca
+            |                                                      __libc_start_main
+            |                                                      _start
+            |          
+            |--3.37%--LWLockRelease
+            |          |          
+            |          |--1.61%--UnlockReleaseBuffer
+            |          |          cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust
+            |          |          cee_scape::asm_based::call_with_sigsetjmp
+            |          |          <pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop
+            |          |          |          
+            |          |           --1.54%--diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |          |                     <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |          |                     pgrx_pg_sys::submodules::panic::run_guarded
+            |          |                     pg_diskann::scan::amgettuple
+            |          |                     index_getnext_tid
+            |          |                     index_getnext_slot
+            |          |                     IndexNextWithReorder
+            |          |                     ExecScan
+            |          |                     ExecLimit
+            |          |                     standard_ExecutorRun
+            |          |                     PortalRunSelect
+            |          |                     PortalRun
+            |          |                     exec_simple_query
+            |          |                     PostgresMain
+            |          |                     0x65481980f173
+            |          |                     postmaster_child_launch
+            |          |                     ServerLoop.isra.0
+            |          |                     PostmasterMain
+            |          |                     main
+            |          |                     0x759a0062a1ca
+            |          |                     __libc_start_main
+            |          |                     _start
+            |          |          
+            |          |--0.77%--StartReadBuffer
+            |          |          ReadBufferExtended
+            |          |          |          
+            |          |           --0.76%--cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust
+            |          |                     cee_scape::asm_based::call_with_sigsetjmp
+            |          |                     <pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer
+            |          |                     |          
+            |          |                      --0.73%--diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |          |                                <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |          |                                pgrx_pg_sys::submodules::panic::run_guarded
+            |          |                                pg_diskann::scan::amgettuple
+            |          |                                index_getnext_tid
+            |          |                                index_getnext_slot
+            |          |                                IndexNextWithReorder
+            |          |                                ExecScan
+            |          |                                ExecLimit
+            |          |                                standard_ExecutorRun
+            |          |                                PortalRunSelect
+            |          |                                PortalRun
+            |          |                                exec_simple_query
+            |          |                                PostgresMain
+            |          |                                0x65481980f173
+            |          |                                postmaster_child_launch
+            |          |                                ServerLoop.isra.0
+            |          |                                PostmasterMain
+            |          |                                main
+            |          |                                0x759a0062a1ca
+            |          |                                __libc_start_main
+            |          |                                _start
+            |          |          
+            |           --0.71%--PrefetchSharedBuffer
+            |                     pg_diskann_batch_prefetch
+            |                     <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+            |                     <pg_diskann::storage::provider::PgNeighborAccessor<IS,Q> as diskann::provider::NeighborAccessor>::get_neighbors
+            |                     <&mut T as diskann::provider::NeighborAccessor>::get_neighbors::{{closure}}
+            |                     diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                     <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                     pgrx_pg_sys::submodules::panic::run_guarded
+            |                     pg_diskann::scan::amgettuple
+            |                     index_getnext_tid
+            |                     index_getnext_slot
+            |                     IndexNextWithReorder
+            |                     ExecScan
+            |                     ExecLimit
+            |                     standard_ExecutorRun
+            |                     PortalRunSelect
+            |                     PortalRun
+            |                     exec_simple_query
+            |                     PostgresMain
+            |                     0x65481980f173
+            |                     postmaster_child_launch
+            |                     ServerLoop.isra.0
+            |                     PostmasterMain
+            |                     main
+            |                     0x759a0062a1ca
+            |                     __libc_start_main
+            |                     _start
+            |          
+            |--3.27%--LWLockAttemptLock
+            |          |          
+            |          |--1.31%--cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust
+            |          |          cee_scape::asm_based::call_with_sigsetjmp
+            |          |          <pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer
+            |          |          |          
+            |          |           --1.23%--diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |          |                     <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |          |                     pgrx_pg_sys::submodules::panic::run_guarded
+            |          |                     pg_diskann::scan::amgettuple
+            |          |                     index_getnext_tid
+            |          |                     index_getnext_slot
+            |          |                     IndexNextWithReorder
+            |          |                     ExecScan
+            |          |                     ExecLimit
+            |          |                     standard_ExecutorRun
+            |          |                     PortalRunSelect
+            |          |                     PortalRun
+            |          |                     exec_simple_query
+            |          |                     PostgresMain
+            |          |                     0x65481980f173
+            |          |                     postmaster_child_launch
+            |          |                     ServerLoop.isra.0
+            |          |                     PostmasterMain
+            |          |                     main
+            |          |                     0x759a0062a1ca
+            |          |                     __libc_start_main
+            |          |                     _start
+            |          |          
+            |          |--1.08%--StartReadBuffer
+            |          |          ReadBufferExtended
+            |          |          |          
+            |          |           --1.07%--cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust
+            |          |                     cee_scape::asm_based::call_with_sigsetjmp
+            |          |                     <pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer
+            |          |                     |          
+            |          |                      --0.97%--diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |          |                                <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |          |                                pgrx_pg_sys::submodules::panic::run_guarded
+            |          |                                pg_diskann::scan::amgettuple
+            |          |                                index_getnext_tid
+            |          |                                index_getnext_slot
+            |          |                                IndexNextWithReorder
+            |          |                                ExecScan
+            |          |                                ExecLimit
+            |          |                                standard_ExecutorRun
+            |          |                                PortalRunSelect
+            |          |                                PortalRun
+            |          |                                exec_simple_query
+            |          |                                PostgresMain
+            |          |                                0x65481980f173
+            |          |                                postmaster_child_launch
+            |          |                                ServerLoop.isra.0
+            |          |                                PostmasterMain
+            |          |                                main
+            |          |                                0x759a0062a1ca
+            |          |                                __libc_start_main
+            |          |                                _start
+            |          |          
+            |           --0.84%--PrefetchSharedBuffer
+            |                     pg_diskann_batch_prefetch
+            |                     <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+            |                     <pg_diskann::storage::provider::PgNeighborAccessor<IS,Q> as diskann::provider::NeighborAccessor>::get_neighbors
+            |                     <&mut T as diskann::provider::NeighborAccessor>::get_neighbors::{{closure}}
+            |                     diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                     <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                     pgrx_pg_sys::submodules::panic::run_guarded
+            |                     pg_diskann::scan::amgettuple
+            |                     index_getnext_tid
+            |                     index_getnext_slot
+            |                     IndexNextWithReorder
+            |                     ExecScan
+            |                     ExecLimit
+            |                     standard_ExecutorRun
+            |                     PortalRunSelect
+            |                     PortalRun
+            |                     exec_simple_query
+            |                     PostgresMain
+            |                     0x65481980f173
+            |                     postmaster_child_launch
+            |                     ServerLoop.isra.0
+            |                     PostmasterMain
+            |                     main
+            |                     0x759a0062a1ca
+            |                     __libc_start_main
+            |                     _start
+            |          
+            |--0.85%--UnpinBufferNoOwner
+            |          |          
+            |           --0.84%--cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust
+            |                     cee_scape::asm_based::call_with_sigsetjmp
+            |                     <pg_diskann::pgrx_extended::buffer::PgBuffer as core::ops::drop::Drop>::drop
+            |                     |          
+            |                      --0.78%--diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                                <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                                pgrx_pg_sys::submodules::panic::run_guarded
+            |                                pg_diskann::scan::amgettuple
+            |                                index_getnext_tid
+            |                                index_getnext_slot
+            |                                IndexNextWithReorder
+            |                                ExecScan
+            |                                ExecLimit
+            |                                standard_ExecutorRun
+            |                                PortalRunSelect
+            |                                PortalRun
+            |                                exec_simple_query
+            |                                PostgresMain
+            |                                0x65481980f173
+            |                                postmaster_child_launch
+            |                                ServerLoop.isra.0
+            |                                PostmasterMain
+            |                                main
+            |                                0x759a0062a1ca
+            |                                __libc_start_main
+            |                                _start
+            |          
+            |--0.68%--hash_bytes
+            |          
+            |--0.67%--core_yylex
+            |          base_yylex
+            |          base_yyparse
+            |          raw_parser
+            |          pg_parse_query
+            |          exec_simple_query
+            |          PostgresMain
+            |          0x65481980f173
+            |          postmaster_child_launch
+            |          ServerLoop.isra.0
+            |          PostmasterMain
+            |          main
+            |          0x759a0062a1ca
+            |          __libc_start_main
+            |          _start
+            |          
+            |--0.63%--LWLockAcquire
+            |          
+             --0.60%--StartReadBuffer
+                       |          
+                        --0.54%--ReadBufferExtended
+                                  |          
+                                   --0.54%--cee_scape::asm_based::call_with_sigsetjmp::call_from_c_to_rust
+                                             cee_scape::asm_based::call_with_sigsetjmp
+                                             <pgrx::rel::PgRelation as pg_diskann::pgrx_extended::buffer::BufferProvider>::get_buffer
+
+    12.97%          3573  libc.so.6           
+            |          
+            |--1.24%--0x759a007a15ff
+            |          diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |          <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |          pgrx_pg_sys::submodules::panic::run_guarded
+            |          pg_diskann::scan::amgettuple
+            |          index_getnext_tid
+            |          index_getnext_slot
+            |          IndexNextWithReorder
+            |          ExecScan
+            |          ExecLimit
+            |          standard_ExecutorRun
+            |          PortalRunSelect
+            |          PortalRun
+            |          exec_simple_query
+            |          PostgresMain
+            |          0x65481980f173
+            |          postmaster_child_launch
+            |          ServerLoop.isra.0
+            |          PostmasterMain
+            |          main
+            |          0x759a0062a1ca
+            |          __libc_start_main
+            |          _start
+            |          
+            |--1.21%--0x759a007a15f9
+            |          diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |          <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |          pgrx_pg_sys::submodules::panic::run_guarded
+            |          pg_diskann::scan::amgettuple
+            |          index_getnext_tid
+            |          index_getnext_slot
+            |          IndexNextWithReorder
+            |          ExecScan
+            |          ExecLimit
+            |          standard_ExecutorRun
+            |          PortalRunSelect
+            |          PortalRun
+            |          exec_simple_query
+            |          PostgresMain
+            |          0x65481980f173
+            |          postmaster_child_launch
+            |          ServerLoop.isra.0
+            |          PostmasterMain
+            |          main
+            |          0x759a0062a1ca
+            |          __libc_start_main
+            |          _start
+            |          
+            |--1.20%--0x759a007983a5
+            |          |          
+            |           --1.19%--BufTableLookup
+            |                     |          
+            |                      --1.01%--PrefetchSharedBuffer
+            |                                pg_diskann_batch_prefetch
+            |                                <pg_diskann::storage::index_store::PgIndexStore<f32> as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+            |                                <pg_diskann::storage::provider::PgNeighborAccessor<IS,Q> as diskann::provider::NeighborAccessor>::get_neighbors
+            |                                |          
+            |                                 --1.01%--<&mut T as diskann::provider::NeighborAccessor>::get_neighbors::{{closure}}
+            |                                           diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |                                           <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |                                           pgrx_pg_sys::submodules::panic::run_guarded
+            |                                           pg_diskann::scan::amgettuple
+            |                                           index_getnext_tid
+            |                                           index_getnext_slot
+            |                                           IndexNextWithReorder
+            |                                           ExecScan
+            |                                           ExecLimit
+            |                                           standard_ExecutorRun
+            |                                           PortalRunSelect
+            |                                           PortalRun
+            |                                           exec_simple_query
+            |                                           PostgresMain
+            |                                           0x65481980f173
+            |                                           postmaster_child_launch
+            |                                           ServerLoop.isra.0
+            |                                           PostmasterMain
+            |                                           main
+            |                                           0x759a0062a1ca
+            |                                           __libc_start_main
+            |                                           _start
+            |          
+            |--1.20%--0x759a007a15eb
+            |          diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |          <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |          pgrx_pg_sys::submodules::panic::run_guarded
+            |          pg_diskann::scan::amgettuple
+            |          index_getnext_tid
+            |          index_getnext_slot
+            |          IndexNextWithReorder
+            |          ExecScan
+            |          ExecLimit
+            |          standard_ExecutorRun
+            |          PortalRunSelect
+            |          PortalRun
+            |          exec_simple_query
+            |          PostgresMain
+            |          0x65481980f173
+            |          postmaster_child_launch
+            |          ServerLoop.isra.0
+            |          PostmasterMain
+            |          main
+            |          0x759a0062a1ca
+            |          __libc_start_main
+            |          _start
+            |          
+            |--1.03%--0x759a007a15f2
+            |          diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |          <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |          pgrx_pg_sys::submodules::panic::run_guarded
+            |          pg_diskann::scan::amgettuple
+            |          index_getnext_tid
+            |          index_getnext_slot
+            |          IndexNextWithReorder
+            |          ExecScan
+            |          ExecLimit
+            |          standard_ExecutorRun
+            |          PortalRunSelect
+            |          PortalRun
+            |          exec_simple_query
+            |          PostgresMain
+            |          0x65481980f173
+            |          postmaster_child_launch
+            |          ServerLoop.isra.0
+            |          PostmasterMain
+            |          main
+            |          0x759a0062a1ca
+            |          __libc_start_main
+            |          _start
+            |          
+            |--0.62%--0x759a007a161b
+            |          diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |          <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |          pgrx_pg_sys::submodules::panic::run_guarded
+            |          pg_diskann::scan::amgettuple
+            |          index_getnext_tid
+            |          index_getnext_slot
+            |          IndexNextWithReorder
+            |          ExecScan
+            |          ExecLimit
+            |          standard_ExecutorRun
+            |          PortalRunSelect
+            |          PortalRun
+            |          exec_simple_query
+            |          PostgresMain
+            |          0x65481980f173
+            |          postmaster_child_launch
+            |          ServerLoop.isra.0
+            |          PostmasterMain
+            |          main
+            |          0x759a0062a1ca
+            |          __libc_start_main
+            |          _start
+            |          
+            |--0.56%--0x759a007a1621
+            |          diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+            |          <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+            |          pgrx_pg_sys::submodules::panic::run_guarded
+            |          pg_diskann::scan::amgettuple
+            |          index_getnext_tid
+            |          index_getnext_slot
+            |          IndexNextWithReorder
+            |          ExecScan
+            |          ExecLimit
+            |          standard_ExecutorRun
+            |          PortalRunSelect
+            |          PortalRun
+            |          exec_simple_query
+            |          PostgresMain
+            |          0x65481980f173
+            |          postmaster_child_launch
+            |          ServerLoop.isra.0
+            |          PostmasterMain
+            |          main
+            |          0x759a0062a1ca
+            |          __libc_start_main
+            |          _start
+            |          
+             --0.54%--0x759a007a160d
+                       diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+                       <pg_diskann::storage::ann_index::ANNSearchState<DP,S> as pg_diskann::storage::ann_index::ANNPager>::next_results
+                       pgrx_pg_sys::submodules::panic::run_guarded
+                       pg_diskann::scan::amgettuple
+                       index_getnext_tid
+                       index_getnext_slot
+                       IndexNextWithReorder
+                       ExecScan
+                       ExecLimit
+                       standard_ExecutorRun
+                       PortalRunSelect
+                       PortalRun
+                       exec_simple_query
+                       PostgresMain
+                       0x65481980f173
+                       postmaster_child_launch
+                       ServerLoop.isra.0
+                       PostmasterMain
+                       main
+                       0x759a0062a1ca
+                       __libc_start_main
+                       _start
+
+     0.53%           147  [unknown]           
+     0.21%            59  ld-linux-x86-64.so.2
+     0.11%            29  vector.so           
+     0.01%             4  libm.so.6           
+     0.01%             3  [vdso]              
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

@@ -1,0 +1,34 @@
+{
+  "diskann_r32_sv75": {
+    "label": "diskann_r32_sv75",
+    "qps": 340.3006255168517,
+    "query_count": 10210,
+    "elapsed_s": 30.002883434295654,
+    "latency_mean_ms": 2.508683209321174,
+    "latency_p50_ms": 2.529740333557129,
+    "latency_p99_ms": 3.246438503265381,
+    "perf_data": "results_perf_opt_4/perf_diskann_r32_sv75.data",
+    "folded": "results_perf_opt_4/folded_diskann_r32_sv75.txt",
+    "folded_clean": "results_perf_opt_4/folded_clean_diskann_r32_sv75.txt",
+    "flamegraph": "results_perf_opt_4/flamegraph_diskann_r32_sv75.svg",
+    "dso_report": "results_perf_opt_4/perf_report_dso_diskann_r32_sv75.txt",
+    "ext_report": "results_perf_opt_4/perf_report_pg_diskann_diskann_r32_sv75.txt",
+    "annotate": "results_perf_opt_4/perf_annotate_diskann_r32_sv75.txt"
+  },
+  "diskann_r32_sv200": {
+    "label": "diskann_r32_sv200",
+    "qps": 161.1233160360547,
+    "query_count": 4834,
+    "elapsed_s": 30.00186514854431,
+    "latency_mean_ms": 5.773907907254745,
+    "latency_p50_ms": 5.836248397827148,
+    "latency_p99_ms": 7.745833396911621,
+    "perf_data": "results_perf_opt_4/perf_diskann_r32_sv200.data",
+    "folded": "results_perf_opt_4/folded_diskann_r32_sv200.txt",
+    "folded_clean": "results_perf_opt_4/folded_clean_diskann_r32_sv200.txt",
+    "flamegraph": "results_perf_opt_4/flamegraph_diskann_r32_sv200.svg",
+    "dso_report": "results_perf_opt_4/perf_report_dso_diskann_r32_sv200.txt",
+    "ext_report": "results_perf_opt_4/perf_report_pg_diskann_diskann_r32_sv200.txt",
+    "annotate": "results_perf_opt_4/perf_annotate_diskann_r32_sv200.txt"
+  }
+}

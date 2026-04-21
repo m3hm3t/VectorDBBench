@@ -1,0 +1,45 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 558K of event 'cpu-clock:ppp'
+# Event count (approx.): 559391390832
+#
+# Overhead  Command   Shared Object  Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+# ........  ........  .............  ..............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    13.83%  postgres  postgres       [.] LWLockAttemptLock
+     9.26%  postgres  pg_diskann.so  [.] diskann::neighbor::queue::NeighborPriorityQueue<I>::insert
+     7.15%  postgres  postgres       [.] LWLockRelease
+     4.72%  postgres  postgres       [.] hash_search_with_hash_value
+     3.86%  postgres  postgres       [.] PinBuffer
+     3.61%  postgres  pg_diskann.so  [.] diskann_wide::arch::x86_64::v4::V4::run_function_with_2
+     2.67%  postgres  postgres       [.] UnpinBufferNoOwner
+     2.10%  postgres  postgres       [.] StartReadBuffer
+     1.98%  postgres  pg_diskann.so  [.] diskann_read_vector_f32_c
+     1.71%  postgres  pg_diskann.so  [.] diskann::graph::index::DiskANNIndex<DP>::search_internal::{{closure}}
+     1.53%  postgres  postgres       [.] hash_bytes
+     1.42%  postgres  pg_diskann.so  [.] <pg_diskann::storage::c_index_store::CIndexStore as pg_diskann::storage::index_store::IndexStore>::get_neighbors
+     0.74%  postgres  postgres       [.] LWLockAcquire
+     0.69%  postgres  pg_diskann.so  [.] <pg_diskann::storage::c_index_store::CIndexStore as pg_diskann::storage::index_store::IndexStore>::get_vector
+     0.59%  postgres  postgres       [.] UnlockReleaseBuffer
+     0.58%  postgres  pg_diskann.so  [.] <u32 as diskann_vector::contains::ContainsSimd>::contains_simd
+     0.55%  postgres  pg_diskann.so  [.] hashbrown::raw::RawTable<T,A>::reserve_rehash
+     0.30%  postgres  postgres       [.] GetPrivateRefCountEntry
+     0.27%  postgres  postgres       [.] PrefetchSharedBuffer
+     0.25%  postgres  postgres       [.] BufTableLookup
+     0.20%  postgres  pg_diskann.so  [.] <pg_diskann::storage::provider::PgNeighborAccessor<IS,Q> as diskann::provider::NeighborAccessor>::get_neighbors
+     0.20%  postgres  postgres       [.] ReadBufferExtended
+     0.20%  postgres  postgres       [.] ResourceOwnerForget
+     0.15%  postgres  postgres       [.] ResourceOwnerEnlarge
+     0.15%  postgres  pg_diskann.so  [.] diskann_prefetch_buffer_metadata_c
+     0.15%  postgres  pg_diskann.so  [.] diskann_read_neighbors_c
+     0.14%  postgres  postgres       [.] get_hash_value
+     0.12%  postgres  postgres       [.] _bt_compare
+     0.11%  postgres  postgres       [.] PrefetchBuffer
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

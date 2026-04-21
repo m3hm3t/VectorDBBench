@@ -1,0 +1,36 @@
+{
+  "diskann_r32_sv75": {
+    "label": "diskann_r32_sv75",
+    "qps": 359.89103340792866,
+    "query_count": 10797,
+    "elapsed_s": 30.000747442245483,
+    "latency_mean_ms": 2.3645643416384674,
+    "latency_p50_ms": 2.385377883911133,
+    "latency_p99_ms": 3.0999946594238263,
+    "perf_data": "results_main_no_prefetch/perf_diskann_r32_sv75.data",
+    "folded": "results_main_no_prefetch/folded_diskann_r32_sv75.txt",
+    "folded_clean": "results_main_no_prefetch/folded_clean_diskann_r32_sv75.txt",
+    "flamegraph": "results_main_no_prefetch/flamegraph_diskann_r32_sv75.svg",
+    "dso_report": "results_main_no_prefetch/perf_report_dso_diskann_r32_sv75.txt",
+    "ext_report": "results_main_no_prefetch/perf_report_pg_diskann_diskann_r32_sv75.txt",
+    "full_report": "results_main_no_prefetch/perf_report_full_diskann_r32_sv75.txt",
+    "annotate": "results_main_no_prefetch/perf_annotate_diskann_r32_sv75.txt"
+  },
+  "diskann_r32_sv200": {
+    "label": "diskann_r32_sv200",
+    "qps": 174.38118283191926,
+    "query_count": 5232,
+    "elapsed_s": 30.00323724746704,
+    "latency_mean_ms": 5.314958934025662,
+    "latency_p50_ms": 5.355715751647949,
+    "latency_p99_ms": 7.126808166503906,
+    "perf_data": "results_main_no_prefetch/perf_diskann_r32_sv200.data",
+    "folded": "results_main_no_prefetch/folded_diskann_r32_sv200.txt",
+    "folded_clean": "results_main_no_prefetch/folded_clean_diskann_r32_sv200.txt",
+    "flamegraph": "results_main_no_prefetch/flamegraph_diskann_r32_sv200.svg",
+    "dso_report": "results_main_no_prefetch/perf_report_dso_diskann_r32_sv200.txt",
+    "ext_report": "results_main_no_prefetch/perf_report_pg_diskann_diskann_r32_sv200.txt",
+    "full_report": "results_main_no_prefetch/perf_report_full_diskann_r32_sv200.txt",
+    "annotate": "results_main_no_prefetch/perf_annotate_diskann_r32_sv200.txt"
+  }
+}

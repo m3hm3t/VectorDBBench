@@ -1,0 +1,569 @@
+/home/azureuser/run_c_hot_path_on.sh: line 3: /home/azureuser/VectorDBBench/.venv/bin/activate: No such file or directory
+[11:04:10] Skipping PG tuning (--skip-tune)
+[11:04:10] 
+######################################################################
+[11:04:10]   DATASET: Cohere-Medium-1M  (768-dim, cosine)
+[11:04:10]   Output:  results_c_hot_path_on/cohere_medium_1m
+[11:04:10]   Table:   bench_cohere_medium_1m
+[11:04:10] ######################################################################
+[11:04:10] Downloading Cohere-Medium-1M dataset ...
+[11:04:10]   Local dir: data/cohere_medium_1m
+[11:04:10]   shuffle_train.parquet already downloaded (2.9 GB)
+[11:04:10]   test.parquet already downloaded (3.0 MB)
+[11:04:10]   neighbors.parquet already downloaded (3.5 MB)
+[11:04:10] Loading parquet files ...
+[11:04:10]   Reading train shard 1/1: data/cohere_medium_1m/shuffle_train.parquet ...
+[11:04:16]     1,000,000 vectors
+[11:04:16]   Train total: 1,000,000 vectors × 768-dim
+[11:04:16]   Reading data/cohere_medium_1m/test.parquet ...
+[11:04:16]   Test:  1,000 query vectors
+[11:04:16]   Reading data/cohere_medium_1m/neighbors.parquet ...
+[11:04:16]   GT:    1,000 queries × 1000 neighbors
+
+========================================================================
+  BENCHMARK CONFIGURATION
+========================================================================
+
+  PostgreSQL
+    host/port/db   : /tmp:5432 / vectordb
+    user           : postgres
+    pgenv dir      : /home/azureuser/.pgenv/pgsql
+
+  Dataset: Cohere-Medium-1M
+    distance       : cosine
+    base vectors   : 1,000,000 × 768-dim  (2,930 MB)
+    query vectors  : 1,000
+    ground truth   : 1,000 queries × 1000 neighbors
+    top-K          : 10
+    data type      : VectorDBBench parquet  (float32)
+
+  Benchmark Runs
+    runs/point     : 5  (median taken)
+    warmup queries : 1,000
+    concurrency    : [1, 4, 8, 16, 32]
+    conc. duration : 30s per level
+
+  PG Tuning (ALTER SYSTEM)
+    shared_buffers                           = 32GB
+    effective_cache_size                     = 96GB
+    work_mem                                 = 1GB
+    maintenance_work_mem                     = 32GB
+    max_worker_processes                     = 32
+    max_parallel_workers                     = 32
+    max_parallel_maintenance_workers         = 28
+    max_parallel_workers_per_gather          = 4
+    effective_io_concurrency                 = 200
+    random_page_cost                         = 1.1
+    wal_level                                = minimal
+    max_wal_senders                          = 0
+    synchronous_commit                       = off
+    full_page_writes                         = off
+    max_wal_size                             = 4GB
+    wal_buffers                              = 64MB
+    checkpoint_timeout                       = 900
+    huge_pages                               = on
+    jit                                      = off
+
+  Index Configurations
+
+    ┌─ hnsw_m32  (type=hnsw)
+    │  build params  : {'m': 32, 'ef_construction': 256}
+    │  search GUC    : hnsw.ef_search
+    │  sweep values  : [10, 20, 40, 64, 100, 128, 200, 256, 400, 512]
+    └─
+
+    ┌─ diskann_r32  (type=diskann)
+    │  build params  : {'max_neighbors': 32, 'l_value_ib': 200}
+    │  search GUC    : diskann.l_value_is
+    │  sweep values  : [10, 20, 30, 50, 75, 100, 150, 200, 300, 400]
+    └─
+
+    ┌─ diskann_r64  (type=diskann)
+    │  build params  : {'max_neighbors': 64, 'l_value_ib': 200}
+    │  search GUC    : diskann.l_value_is
+    │  sweep values  : [10, 20, 30, 50, 75, 100, 150, 200, 300, 400]
+    └─
+
+    ┌─ diskann_r32_ib400  (type=diskann)
+    │  build params  : {'max_neighbors': 32, 'l_value_ib': 400}
+    │  search GUC    : diskann.l_value_is
+    │  sweep values  : [10, 20, 30, 50, 75, 100, 150, 200, 300, 400]
+    └─
+
+    ┌─ diskann_r64_ib400  (type=diskann)
+    │  build params  : {'max_neighbors': 64, 'l_value_ib': 400}
+    │  search GUC    : diskann.l_value_is
+    │  sweep values  : [10, 20, 30, 50, 75, 100, 150, 200, 300, 400]
+    └─
+
+    ┌─ diskann_r32_no_prefetch  (type=diskann)
+    │  build params  : {'max_neighbors': 32, 'l_value_ib': 200}
+    │  search GUC    : diskann.l_value_is
+    │  sweep values  : [10, 20, 30, 50, 75, 100, 150, 200, 300, 400]
+    │  extra GUCs    : {'diskann.enable_neighbor_prefetch': 'off'}
+    └─
+
+    ┌─ diskann_r64_no_prefetch  (type=diskann)
+    │  build params  : {'max_neighbors': 64, 'l_value_ib': 200}
+    │  search GUC    : diskann.l_value_is
+    │  sweep values  : [10, 20, 30, 50, 75, 100, 150, 200, 300, 400]
+    │  extra GUCs    : {'diskann.enable_neighbor_prefetch': 'off'}
+    └─
+
+    ┌─ diskann_r32_c_hot_path  (type=diskann)
+    │  build params  : {'max_neighbors': 32, 'l_value_ib': 200}
+    │  search GUC    : diskann.l_value_is
+    │  sweep values  : [10, 20, 30, 50, 75, 100, 150, 200, 300, 400]
+    │  extra GUCs    : {'diskann.enable_c_hot_path': 'on', 'diskann.enable_buffer_metadata_prefetch': 'on'}
+    └─
+
+    ┌─ diskann_r64_c_hot_path  (type=diskann)
+    │  build params  : {'max_neighbors': 64, 'l_value_ib': 200}
+    │  search GUC    : diskann.l_value_is
+    │  sweep values  : [10, 20, 30, 50, 75, 100, 150, 200, 300, 400]
+    │  extra GUCs    : {'diskann.enable_c_hot_path': 'on', 'diskann.enable_buffer_metadata_prefetch': 'on'}
+    └─
+
+  Estimated Workload
+    sweep points   : 90
+    total runs     : 450
+    total queries  : 450,000
+    est. time      : ~34 min  (queries ~2m + builds ~27m + download ~5m)
+
+  Output directory : results_c_hot_path_on/cohere_medium_1m
+========================================================================
+
+[11:04:16] Skipping data load (--skip-load)
+[11:04:17] Existing table has 1,000,000 rows
+[11:04:17] Pre-formatting query vectors ...
+[11:04:17]   1,000 queries formatted
+[11:04:17] Running subset of indexes: ['diskann_r32_c_hot_path', 'diskann_r64_c_hot_path']
+[11:04:17] 
+============================================================
+[11:04:17]   Benchmarking:  diskann_r32_c_hot_path
+[11:04:17] ============================================================
+[11:04:17]   DROP INDEX idx_diskann_r32
+[11:04:17] Building index:  CREATE INDEX idx_bench_cohere_medium_1m_diskann_r32_c_hot_path ON bench_cohere_medium_1m USING diskann (embedding vector_cosine_ops) WITH (max_neighbors = 32, l_value_ib = 200)
+[11:09:03]   Build time: 285.6s
+[11:09:03]   Index size: 4.0 GB
+[11:09:03]   ── diskann.l_value_is = 10 ──
+[11:09:05]     run 1/5:  QPS=1,010  R@10=0.8974  P50=0.96  P99=1.40ms
+[11:09:06]     run 2/5:  QPS=1,020  R@10=0.8974  P50=0.95  P99=1.37ms
+[11:09:07]     run 3/5:  QPS=1,020  R@10=0.8974  P50=0.95  P99=1.40ms
+[11:09:08]     run 4/5:  QPS=1,021  R@10=0.8974  P50=0.96  P99=1.38ms
+[11:09:09]     run 5/5:  QPS=1,016  R@10=0.8974  P50=0.96  P99=1.39ms
+[11:09:09]     MEDIAN:  QPS=1,020  R@10=0.8974  P50=0.96  P99=1.39  P99.9=1.53ms
+[11:09:09]   ── diskann.l_value_is = 20 ──
+[11:09:11]     run 1/5:  QPS=837  R@10=0.9341  P50=1.17  P99=1.70ms
+[11:09:12]     run 2/5:  QPS=832  R@10=0.9341  P50=1.18  P99=1.68ms
+[11:09:14]     run 3/5:  QPS=833  R@10=0.9341  P50=1.18  P99=1.71ms
+[11:09:15]     run 4/5:  QPS=837  R@10=0.9341  P50=1.18  P99=1.69ms
+[11:09:16]     run 5/5:  QPS=841  R@10=0.9341  P50=1.17  P99=1.68ms
+[11:09:16]     MEDIAN:  QPS=837  R@10=0.9341  P50=1.18  P99=1.69  P99.9=2.20ms
+[11:09:16]   ── diskann.l_value_is = 30 ──
+[11:09:19]     run 1/5:  QPS=703  R@10=0.9528  P50=1.41  P99=1.99ms
+[11:09:20]     run 2/5:  QPS=704  R@10=0.9528  P50=1.41  P99=1.93ms
+[11:09:22]     run 3/5:  QPS=703  R@10=0.9528  P50=1.41  P99=1.99ms
+[11:09:23]     run 4/5:  QPS=707  R@10=0.9528  P50=1.40  P99=1.93ms
+[11:09:24]     run 5/5:  QPS=695  R@10=0.9528  P50=1.43  P99=2.04ms
+[11:09:24]     MEDIAN:  QPS=703  R@10=0.9528  P50=1.41  P99=1.99  P99.9=2.31ms
+[11:09:24]   ── diskann.l_value_is = 50 ──
+[11:09:28]     run 1/5:  QPS=534  R@10=0.9686  P50=1.87  P99=2.48ms
+[11:09:30]     run 2/5:  QPS=530  R@10=0.9686  P50=1.88  P99=2.50ms
+[11:09:32]     run 3/5:  QPS=532  R@10=0.9686  P50=1.87  P99=2.47ms
+[11:09:34]     run 4/5:  QPS=534  R@10=0.9686  P50=1.87  P99=2.44ms
+[11:09:36]     run 5/5:  QPS=533  R@10=0.9686  P50=1.87  P99=2.46ms
+[11:09:36]     MEDIAN:  QPS=533  R@10=0.9686  P50=1.87  P99=2.47  P99.9=2.96ms
+[11:09:36]   ── diskann.l_value_is = 75 ──
+[11:09:41]     run 1/5:  QPS=408  R@10=0.9775  P50=2.46  P99=3.04ms
+[11:09:43]     run 2/5:  QPS=409  R@10=0.9775  P50=2.46  P99=3.09ms
+[11:09:46]     run 3/5:  QPS=412  R@10=0.9775  P50=2.44  P99=3.02ms
+[11:09:48]     run 4/5:  QPS=411  R@10=0.9775  P50=2.45  P99=2.99ms
+[11:09:50]     run 5/5:  QPS=409  R@10=0.9775  P50=2.47  P99=3.03ms
+[11:09:50]     MEDIAN:  QPS=409  R@10=0.9775  P50=2.46  P99=3.03  P99.9=3.60ms
+[11:09:50]   ── diskann.l_value_is = 100 ──
+[11:09:56]     run 1/5:  QPS=329  R@10=0.9837  P50=3.06  P99=3.77ms
+[11:10:00]     run 2/5:  QPS=328  R@10=0.9837  P50=3.06  P99=3.77ms
+[11:10:03]     run 3/5:  QPS=323  R@10=0.9837  P50=3.11  P99=3.95ms
+[11:10:06]     run 4/5:  QPS=329  R@10=0.9837  P50=3.07  P99=3.72ms
+[11:10:09]     run 5/5:  QPS=330  R@10=0.9837  P50=3.06  P99=3.77ms
+[11:10:09]     MEDIAN:  QPS=328  R@10=0.9837  P50=3.06  P99=3.77  P99.9=4.00ms
+[11:10:09]   ── diskann.l_value_is = 150 ──
+[11:10:17]     run 1/5:  QPS=239  R@10=0.9892  P50=4.24  P99=5.15ms
+[11:10:21]     run 2/5:  QPS=235  R@10=0.9892  P50=4.29  P99=5.27ms
+[11:10:26]     run 3/5:  QPS=235  R@10=0.9892  P50=4.28  P99=5.27ms
+[11:10:30]     run 4/5:  QPS=237  R@10=0.9892  P50=4.24  P99=5.19ms
+[11:10:34]     run 5/5:  QPS=238  R@10=0.9892  P50=4.25  P99=5.21ms
+[11:10:34]     MEDIAN:  QPS=237  R@10=0.9892  P50=4.25  P99=5.21  P99.9=5.55ms
+[11:10:34]   ── diskann.l_value_is = 200 ──
+[11:10:45]     run 1/5:  QPS=180  R@10=0.9915  P50=5.62  P99=7.06ms
+[11:10:51]     run 2/5:  QPS=180  R@10=0.9915  P50=5.59  P99=7.00ms
+[11:10:56]     run 3/5:  QPS=180  R@10=0.9915  P50=5.60  P99=7.01ms
+[11:11:02]     run 4/5:  QPS=180  R@10=0.9915  P50=5.61  P99=7.08ms
+[11:11:07]     run 5/5:  QPS=180  R@10=0.9915  P50=5.59  P99=7.06ms
+[11:11:07]     MEDIAN:  QPS=180  R@10=0.9915  P50=5.60  P99=7.06  P99.9=7.28ms
+[11:11:07]   ── diskann.l_value_is = 300 ──
+[11:11:24]     run 1/5:  QPS=118  R@10=0.9947  P50=8.52  P99=11.54ms
+[11:11:33]     run 2/5:  QPS=118  R@10=0.9947  P50=8.48  P99=11.54ms
+[11:11:41]     run 3/5:  QPS=119  R@10=0.9947  P50=8.40  P99=11.48ms
+[11:11:50]     run 4/5:  QPS=119  R@10=0.9947  P50=8.46  P99=11.49ms
+[11:11:58]     run 5/5:  QPS=118  R@10=0.9947  P50=8.47  P99=11.61ms
+[11:11:58]     MEDIAN:  QPS=118  R@10=0.9947  P50=8.47  P99=11.54  P99.9=11.99ms
+[11:11:58]   ── diskann.l_value_is = 400 ──
+[11:12:22]     run 1/5:  QPS=84  R@10=0.9954  P50=12.08  P99=16.65ms
+[11:12:34]     run 2/5:  QPS=84  R@10=0.9954  P50=12.00  P99=16.49ms
+[11:12:46]     run 3/5:  QPS=84  R@10=0.9954  P50=12.05  P99=16.49ms
+[11:12:58]     run 4/5:  QPS=84  R@10=0.9954  P50=12.10  P99=16.45ms
+[11:13:10]     run 5/5:  QPS=84  R@10=0.9954  P50=12.07  P99=16.68ms
+[11:13:10]     MEDIAN:  QPS=84  R@10=0.9954  P50=12.07  P99=16.49  P99.9=17.36ms
+[11:13:10] 
+  Concurrent sweep for diskann_r32_c_hot_path (levels=[1, 4, 8, 16, 32], 30s each)
+[11:13:10]   ── diskann.l_value_is = 10 (concurrent) ──
+[11:13:40]     C=  1:  QPS=1,009  R@10=0.8974  P50=0.96  P99=1.42ms  (30,268 queries in 30.0s)
+[11:14:10]     C=  4:  QPS=3,733  R@10=0.8974  P50=1.04  P99=1.54ms  (112,000 queries in 30.0s)
+[11:14:40]     C=  8:  QPS=7,308  R@10=0.8974  P50=1.04  P99=1.73ms  (219,254 queries in 30.0s)
+[11:15:10]     C= 16:  QPS=11,331  R@10=0.8974  P50=1.33  P99=2.51ms  (340,021 queries in 30.0s)
+[11:15:40]     C= 32:  QPS=10,932  R@10=0.8975  P50=2.52  P99=8.04ms  (328,403 queries in 30.0s)
+[11:15:40]   ── diskann.l_value_is = 20 (concurrent) ──
+[11:16:10]     C=  1:  QPS=824  R@10=0.9341  P50=1.19  P99=1.74ms  (24,715 queries in 30.0s)
+[11:16:40]     C=  4:  QPS=3,036  R@10=0.9341  P50=1.29  P99=1.91ms  (91,088 queries in 30.0s)
+[11:17:10]     C=  8:  QPS=5,991  R@10=0.9341  P50=1.29  P99=2.09ms  (179,738 queries in 30.0s)
+[11:17:40]     C= 16:  QPS=9,943  R@10=0.9341  P50=1.52  P99=2.64ms  (298,361 queries in 30.0s)
+[11:18:10]     C= 32:  QPS=10,719  R@10=0.9341  P50=2.65  P99=7.30ms  (322,006 queries in 30.0s)
+[11:18:10]   ── diskann.l_value_is = 30 (concurrent) ──
+[11:18:40]     C=  1:  QPS=698  R@10=0.9528  P50=1.42  P99=1.99ms  (20,927 queries in 30.0s)
+[11:19:10]     C=  4:  QPS=2,621  R@10=0.9528  P50=1.51  P99=2.14ms  (78,648 queries in 30.0s)
+[11:19:40]     C=  8:  QPS=5,139  R@10=0.9527  P50=1.53  P99=2.30ms  (154,173 queries in 30.0s)
+[11:20:10]     C= 16:  QPS=8,889  R@10=0.9528  P50=1.73  P99=2.83ms  (266,739 queries in 30.0s)
+[11:20:40]     C= 32:  QPS=10,379  R@10=0.9528  P50=2.81  P99=6.82ms  (311,672 queries in 30.0s)
+[11:20:40]   ── diskann.l_value_is = 50 (concurrent) ──
+[11:21:10]     C=  1:  QPS=524  R@10=0.9687  P50=1.90  P99=2.51ms  (15,727 queries in 30.0s)
+[11:21:40]     C=  4:  QPS=1,959  R@10=0.9687  P50=2.04  P99=2.71ms  (58,768 queries in 30.0s)
+[11:22:10]     C=  8:  QPS=3,848  R@10=0.9686  P50=2.07  P99=2.88ms  (115,456 queries in 30.0s)
+[11:22:40]     C= 16:  QPS=6,874  R@10=0.9686  P50=2.26  P99=3.55ms  (206,266 queries in 30.0s)
+[11:23:10]     C= 32:  QPS=8,304  R@10=0.9686  P50=3.54  P99=8.10ms  (249,324 queries in 30.0s)
+[11:23:10]   ── diskann.l_value_is = 75 (concurrent) ──
+[11:23:40]     C=  1:  QPS=411  R@10=0.9775  P50=2.45  P99=3.03ms  (12,319 queries in 30.0s)
+[11:24:10]     C=  4:  QPS=1,543  R@10=0.9776  P50=2.60  P99=3.29ms  (46,297 queries in 30.0s)
+[11:24:40]     C=  8:  QPS=3,011  R@10=0.9774  P50=2.66  P99=3.50ms  (90,343 queries in 30.0s)
+[11:25:10]     C= 16:  QPS=5,533  R@10=0.9775  P50=2.85  P99=4.36ms  (166,038 queries in 30.0s)
+[11:25:40]     C= 32:  QPS=7,246  R@10=0.9774  P50=4.09  P99=9.08ms  (217,530 queries in 30.0s)
+[11:25:40]   ── diskann.l_value_is = 100 (concurrent) ──
+[11:26:10]     C=  1:  QPS=324  R@10=0.9837  P50=3.10  P99=3.80ms  (9,734 queries in 30.0s)
+[11:26:40]     C=  4:  QPS=1,218  R@10=0.9837  P50=3.29  P99=4.14ms  (36,540 queries in 30.0s)
+[11:27:10]     C=  8:  QPS=2,419  R@10=0.9837  P50=3.32  P99=4.29ms  (72,584 queries in 30.0s)
+[11:27:40]     C= 16:  QPS=4,455  R@10=0.9838  P50=3.56  P99=5.35ms  (133,673 queries in 30.0s)
+[11:28:10]     C= 32:  QPS=6,164  R@10=0.9838  P50=4.90  P99=10.30ms  (185,043 queries in 30.0s)
+[11:28:10]   ── diskann.l_value_is = 150 (concurrent) ──
+[11:28:40]     C=  1:  QPS=236  R@10=0.9892  P50=4.28  P99=5.25ms  (7,084 queries in 30.0s)
+[11:29:10]     C=  4:  QPS=887  R@10=0.9894  P50=4.55  P99=5.71ms  (26,616 queries in 30.0s)
+[11:29:40]     C=  8:  QPS=1,735  R@10=0.9895  P50=4.64  P99=5.92ms  (52,072 queries in 30.0s)
+[11:30:10]     C= 16:  QPS=3,243  R@10=0.9892  P50=4.90  P99=7.76ms  (97,316 queries in 30.0s)
+[11:30:40]     C= 32:  QPS=4,823  R@10=0.9896  P50=6.46  P99=11.07ms  (144,801 queries in 30.0s)
+[11:30:40]   ── diskann.l_value_is = 200 (concurrent) ──
+[11:31:10]     C=  1:  QPS=178  R@10=0.9917  P50=5.64  P99=7.11ms  (5,352 queries in 30.0s)
+[11:31:40]     C=  4:  QPS=673  R@10=0.9915  P50=5.97  P99=7.67ms  (20,204 queries in 30.0s)
+[11:32:10]     C=  8:  QPS=1,288  R@10=0.9916  P50=6.23  P99=8.31ms  (38,632 queries in 30.0s)
+[11:32:40]     C= 16:  QPS=2,481  R@10=0.9917  P50=6.41  P99=10.43ms  (74,471 queries in 30.0s)
+[11:33:10]     C= 32:  QPS=3,551  R@10=0.9917  P50=8.91  P99=13.98ms  (106,624 queries in 30.0s)
+[11:33:10]   ── diskann.l_value_is = 300 (concurrent) ──
+[11:33:40]     C=  1:  QPS=117  R@10=0.9949  P50=8.58  P99=11.76ms  (3,498 queries in 30.0s)
+[11:34:11]     C=  4:  QPS=438  R@10=0.9948  P50=9.12  P99=12.56ms  (13,132 queries in 30.0s)
+[11:34:41]     C=  8:  QPS=855  R@10=0.9947  P50=9.32  P99=13.15ms  (25,662 queries in 30.0s)
+[11:35:11]     C= 16:  QPS=1,647  R@10=0.9946  P50=9.64  P99=16.03ms  (49,424 queries in 30.0s)
+[11:35:41]     C= 32:  QPS=2,258  R@10=0.9946  P50=14.11  P99=21.47ms  (67,810 queries in 30.0s)
+[11:35:41]   ── diskann.l_value_is = 400 (concurrent) ──
+[11:36:11]     C=  1:  QPS=82  R@10=0.9955  P50=12.41  P99=17.00ms  (2,447 queries in 30.0s)
+[11:36:41]     C=  4:  QPS=315  R@10=0.9956  P50=12.84  P99=17.86ms  (9,448 queries in 30.0s)
+[11:37:11]     C=  8:  QPS=615  R@10=0.9955  P50=13.13  P99=18.35ms  (18,456 queries in 30.0s)
+[11:37:41]     C= 16:  QPS=1,166  R@10=0.9953  P50=13.78  P99=21.74ms  (35,007 queries in 30.0s)
+[11:38:11]     C= 32:  QPS=1,541  R@10=0.9956  P50=20.89  P99=30.73ms  (46,274 queries in 30.0s)
+[11:38:11] Results saved → results_c_hot_path_on/cohere_medium_1m/benchmark_results.json
+[11:38:11] 
+============================================================
+[11:38:11]   Benchmarking:  diskann_r64_c_hot_path
+[11:38:11] ============================================================
+[11:38:11]   DROP INDEX idx_bench_cohere_medium_1m_diskann_r32_c_hot_path
+[11:38:11] Building index:  CREATE INDEX idx_bench_cohere_medium_1m_diskann_r64_c_hot_path ON bench_cohere_medium_1m USING diskann (embedding vector_cosine_ops) WITH (max_neighbors = 64, l_value_ib = 200)
+[11:45:42]   Build time: 450.9s
+[11:45:42]   Index size: 4.2 GB
+[11:45:42]   ── diskann.l_value_is = 10 ──
+[11:45:45]     run 1/5:  QPS=657  R@10=0.9459  P50=1.50  P99=2.24ms
+[11:45:47]     run 2/5:  QPS=663  R@10=0.9459  P50=1.48  P99=2.23ms
+[11:45:48]     run 3/5:  QPS=661  R@10=0.9459  P50=1.49  P99=2.27ms
+[11:45:50]     run 4/5:  QPS=656  R@10=0.9459  P50=1.50  P99=2.26ms
+[11:45:51]     run 5/5:  QPS=660  R@10=0.9459  P50=1.49  P99=2.23ms
+[11:45:51]     MEDIAN:  QPS=660  R@10=0.9459  P50=1.49  P99=2.24  P99.9=2.49ms
+[11:45:51]   ── diskann.l_value_is = 20 ──
+[11:45:55]     run 1/5:  QPS=521  R@10=0.9698  P50=1.90  P99=2.69ms
+[11:45:57]     run 2/5:  QPS=524  R@10=0.9698  P50=1.89  P99=2.72ms
+[11:45:59]     run 3/5:  QPS=524  R@10=0.9698  P50=1.89  P99=2.68ms
+[11:46:01]     run 4/5:  QPS=524  R@10=0.9698  P50=1.89  P99=2.68ms
+[11:46:03]     run 5/5:  QPS=514  R@10=0.9698  P50=1.92  P99=2.81ms
+[11:46:03]     MEDIAN:  QPS=524  R@10=0.9698  P50=1.89  P99=2.69  P99.9=3.09ms
+[11:46:03]   ── diskann.l_value_is = 30 ──
+[11:46:07]     run 1/5:  QPS=429  R@10=0.9816  P50=2.33  P99=3.17ms
+[11:46:10]     run 2/5:  QPS=423  R@10=0.9816  P50=2.35  P99=3.25ms
+[11:46:12]     run 3/5:  QPS=427  R@10=0.9816  P50=2.33  P99=3.26ms
+[11:46:14]     run 4/5:  QPS=428  R@10=0.9816  P50=2.34  P99=3.21ms
+[11:46:17]     run 5/5:  QPS=430  R@10=0.9816  P50=2.32  P99=3.15ms
+[11:46:17]     MEDIAN:  QPS=428  R@10=0.9816  P50=2.33  P99=3.21  P99.9=3.64ms
+[11:46:17]   ── diskann.l_value_is = 50 ──
+[11:46:23]     run 1/5:  QPS=317  R@10=0.9884  P50=3.16  P99=4.17ms
+[11:46:26]     run 2/5:  QPS=315  R@10=0.9884  P50=3.16  P99=4.27ms
+[11:46:29]     run 3/5:  QPS=316  R@10=0.9884  P50=3.16  P99=4.20ms
+[11:46:33]     run 4/5:  QPS=316  R@10=0.9884  P50=3.15  P99=4.19ms
+[11:46:36]     run 5/5:  QPS=317  R@10=0.9884  P50=3.15  P99=4.22ms
+[11:46:36]     MEDIAN:  QPS=316  R@10=0.9884  P50=3.16  P99=4.20  P99.9=4.61ms
+[11:46:36]   ── diskann.l_value_is = 75 ──
+[11:46:44]     run 1/5:  QPS=232  R@10=0.9920  P50=4.31  P99=5.79ms
+[11:46:49]     run 2/5:  QPS=232  R@10=0.9920  P50=4.30  P99=5.81ms
+[11:46:53]     run 3/5:  QPS=233  R@10=0.9920  P50=4.29  P99=5.73ms
+[11:46:57]     run 4/5:  QPS=233  R@10=0.9920  P50=4.30  P99=5.83ms
+[11:47:01]     run 5/5:  QPS=233  R@10=0.9920  P50=4.29  P99=5.86ms
+[11:47:01]     MEDIAN:  QPS=233  R@10=0.9920  P50=4.30  P99=5.81  P99.9=6.09ms
+[11:47:01]   ── diskann.l_value_is = 100 ──
+[11:47:12]     run 1/5:  QPS=183  R@10=0.9931  P50=5.45  P99=7.53ms
+[11:47:18]     run 2/5:  QPS=184  R@10=0.9931  P50=5.42  P99=7.57ms
+[11:47:23]     run 3/5:  QPS=184  R@10=0.9931  P50=5.42  P99=7.66ms
+[11:47:29]     run 4/5:  QPS=183  R@10=0.9931  P50=5.46  P99=7.59ms
+[11:47:34]     run 5/5:  QPS=183  R@10=0.9931  P50=5.45  P99=7.59ms
+[11:47:34]     MEDIAN:  QPS=183  R@10=0.9931  P50=5.45  P99=7.59  P99.9=7.89ms
+[11:47:34]   ── diskann.l_value_is = 150 ──
+[11:47:50]     run 1/5:  QPS=123  R@10=0.9964  P50=8.00  P99=12.11ms
+[11:47:59]     run 2/5:  QPS=122  R@10=0.9964  P50=8.08  P99=12.30ms
+[11:48:07]     run 3/5:  QPS=123  R@10=0.9964  P50=8.05  P99=12.10ms
+[11:48:15]     run 4/5:  QPS=123  R@10=0.9964  P50=8.06  P99=12.10ms
+[11:48:23]     run 5/5:  QPS=124  R@10=0.9964  P50=7.95  P99=11.99ms
+[11:48:23]     MEDIAN:  QPS=123  R@10=0.9964  P50=8.05  P99=12.10  P99.9=12.67ms
+[11:48:23]   ── diskann.l_value_is = 200 ──
+[11:48:45]     run 1/5:  QPS=89  R@10=0.9970  P50=11.23  P99=17.21ms
+[11:48:57]     run 2/5:  QPS=88  R@10=0.9970  P50=11.34  P99=17.15ms
+[11:49:08]     run 3/5:  QPS=89  R@10=0.9970  P50=11.25  P99=17.17ms
+[11:49:19]     run 4/5:  QPS=89  R@10=0.9970  P50=11.28  P99=17.16ms
+[11:49:31]     run 5/5:  QPS=89  R@10=0.9970  P50=11.24  P99=17.43ms
+[11:49:31]     MEDIAN:  QPS=89  R@10=0.9970  P50=11.25  P99=17.17  P99.9=18.09ms
+[11:49:31]   ── diskann.l_value_is = 300 ──
+[11:50:08]     run 1/5:  QPS=54  R@10=0.9984  P50=18.49  P99=29.38ms
+[11:50:26]     run 2/5:  QPS=54  R@10=0.9984  P50=18.56  P99=28.87ms
+[11:50:45]     run 3/5:  QPS=54  R@10=0.9984  P50=18.55  P99=29.12ms
+[11:51:03]     run 4/5:  QPS=54  R@10=0.9984  P50=18.49  P99=29.07ms
+[11:51:21]     run 5/5:  QPS=54  R@10=0.9984  P50=18.55  P99=29.01ms
+[11:51:21]     MEDIAN:  QPS=54  R@10=0.9984  P50=18.55  P99=29.07  P99.9=30.87ms
+[11:51:21]   ── diskann.l_value_is = 400 ──
+[11:52:15]     run 1/5:  QPS=37  R@10=0.9987  P50=27.10  P99=43.61ms
+[11:52:42]     run 2/5:  QPS=37  R@10=0.9987  P50=26.98  P99=43.42ms
+[11:53:09]     run 3/5:  QPS=37  R@10=0.9987  P50=26.87  P99=42.95ms
+[11:53:36]     run 4/5:  QPS=37  R@10=0.9987  P50=27.05  P99=43.68ms
+[11:54:03]     run 5/5:  QPS=37  R@10=0.9987  P50=26.79  P99=43.33ms
+[11:54:03]     MEDIAN:  QPS=37  R@10=0.9987  P50=26.98  P99=43.42  P99.9=46.24ms
+[11:54:03] 
+  Concurrent sweep for diskann_r64_c_hot_path (levels=[1, 4, 8, 16, 32], 30s each)
+[11:54:03]   ── diskann.l_value_is = 10 (concurrent) ──
+[11:54:33]     C=  1:  QPS=672  R@10=0.9459  P50=1.46  P99=2.21ms  (20,169 queries in 30.0s)
+[11:55:03]     C=  4:  QPS=2,497  R@10=0.9461  P50=1.57  P99=2.41ms  (74,920 queries in 30.0s)
+[11:55:33]     C=  8:  QPS=4,891  R@10=0.9461  P50=1.60  P99=2.54ms  (146,736 queries in 30.0s)
+[11:56:03]     C= 16:  QPS=8,571  R@10=0.9461  P50=1.78  P99=3.05ms  (257,190 queries in 30.0s)
+[11:56:33]     C= 32:  QPS=10,419  R@10=0.9461  P50=2.80  P99=6.81ms  (312,800 queries in 30.0s)
+[11:56:33]   ── diskann.l_value_is = 20 (concurrent) ──
+[11:57:03]     C=  1:  QPS=531  R@10=0.9699  P50=1.86  P99=2.70ms  (15,936 queries in 30.0s)
+[11:57:33]     C=  4:  QPS=1,981  R@10=0.9700  P50=2.00  P99=2.91ms  (59,424 queries in 30.0s)
+[11:58:03]     C=  8:  QPS=3,884  R@10=0.9700  P50=2.03  P99=3.09ms  (116,528 queries in 30.0s)
+[11:58:33]     C= 16:  QPS=7,006  R@10=0.9699  P50=2.22  P99=3.65ms  (210,232 queries in 30.0s)
+[11:59:03]     C= 32:  QPS=8,423  R@10=0.9699  P50=3.49  P99=7.95ms  (252,970 queries in 30.0s)
+[11:59:03]   ── diskann.l_value_is = 30 (concurrent) ──
+[11:59:33]     C=  1:  QPS=433  R@10=0.9816  P50=2.30  P99=3.19ms  (12,978 queries in 30.0s)
+[12:00:03]     C=  4:  QPS=1,618  R@10=0.9816  P50=2.45  P99=3.48ms  (48,555 queries in 30.0s)
+[12:00:33]     C=  8:  QPS=3,197  R@10=0.9816  P50=2.49  P99=3.59ms  (95,918 queries in 30.0s)
+[12:01:03]     C= 16:  QPS=5,877  R@10=0.9816  P50=2.67  P99=4.26ms  (176,359 queries in 30.0s)
+[12:01:33]     C= 32:  QPS=7,470  R@10=0.9817  P50=3.98  P99=8.88ms  (224,250 queries in 30.0s)
+[12:01:33]   ── diskann.l_value_is = 50 (concurrent) ──
+[12:02:03]     C=  1:  QPS=319  R@10=0.9886  P50=3.11  P99=4.20ms  (9,573 queries in 30.0s)
+[12:02:33]     C=  4:  QPS=1,193  R@10=0.9884  P50=3.33  P99=4.54ms  (35,788 queries in 30.0s)
+[12:03:03]     C=  8:  QPS=2,306  R@10=0.9886  P50=3.44  P99=4.82ms  (69,200 queries in 30.0s)
+[12:03:33]     C= 16:  QPS=4,277  R@10=0.9884  P50=3.68  P99=5.91ms  (128,362 queries in 30.0s)
+[12:04:03]     C= 32:  QPS=6,073  R@10=0.9884  P50=5.02  P99=10.33ms  (182,329 queries in 30.0s)
+[12:04:03]   ── diskann.l_value_is = 75 (concurrent) ──
+[12:04:33]     C=  1:  QPS=234  R@10=0.9920  P50=4.27  P99=5.78ms  (7,022 queries in 30.0s)
+[12:05:03]     C=  4:  QPS=877  R@10=0.9923  P50=4.54  P99=6.27ms  (26,321 queries in 30.0s)
+[12:05:33]     C=  8:  QPS=1,683  R@10=0.9921  P50=4.72  P99=6.68ms  (50,482 queries in 30.0s)
+[12:06:03]     C= 16:  QPS=3,229  R@10=0.9920  P50=4.91  P99=7.59ms  (96,909 queries in 30.0s)
+[12:06:33]     C= 32:  QPS=4,717  R@10=0.9922  P50=6.59  P99=11.56ms  (141,621 queries in 30.0s)
+[12:06:33]   ── diskann.l_value_is = 100 (concurrent) ──
+[12:07:03]     C=  1:  QPS=182  R@10=0.9933  P50=5.48  P99=7.62ms  (5,448 queries in 30.0s)
+[12:07:33]     C=  4:  QPS=673  R@10=0.9931  P50=5.91  P99=8.41ms  (20,196 queries in 30.0s)
+[12:08:03]     C=  8:  QPS=1,313  R@10=0.9931  P50=6.05  P99=8.70ms  (39,413 queries in 30.0s)
+[12:08:33]     C= 16:  QPS=2,506  R@10=0.9933  P50=6.28  P99=10.92ms  (75,212 queries in 30.0s)
+[12:09:03]     C= 32:  QPS=3,576  R@10=0.9934  P50=8.74  P99=14.61ms  (107,392 queries in 30.0s)
+[12:09:03]   ── diskann.l_value_is = 150 (concurrent) ──
+[12:09:33]     C=  1:  QPS=121  R@10=0.9967  P50=8.18  P99=12.37ms  (3,627 queries in 30.0s)
+[12:10:03]     C=  4:  QPS=455  R@10=0.9966  P50=8.64  P99=13.28ms  (13,648 queries in 30.0s)
+[12:10:33]     C=  8:  QPS=889  R@10=0.9966  P50=8.86  P99=13.63ms  (26,672 queries in 30.0s)
+[12:11:04]     C= 16:  QPS=1,716  R@10=0.9965  P50=9.13  P99=15.79ms  (51,507 queries in 30.0s)
+[12:11:34]     C= 32:  QPS=2,335  R@10=0.9965  P50=13.44  P99=22.25ms  (70,110 queries in 30.0s)
+[12:11:34]   ── diskann.l_value_is = 200 (concurrent) ──
+[12:12:04]     C=  1:  QPS=87  R@10=0.9974  P50=11.45  P99=17.51ms  (2,614 queries in 30.0s)
+[12:12:34]     C=  4:  QPS=330  R@10=0.9974  P50=12.04  P99=18.56ms  (9,912 queries in 30.0s)
+[12:13:04]     C=  8:  QPS=642  R@10=0.9973  P50=12.37  P99=19.12ms  (19,260 queries in 30.0s)
+[12:13:34]     C= 16:  QPS=1,251  R@10=0.9974  P50=12.62  P99=20.89ms  (37,559 queries in 30.0s)
+[12:14:04]     C= 32:  QPS=1,629  R@10=0.9976  P50=19.42  P99=31.90ms  (48,910 queries in 30.0s)
+[12:14:04]   ── diskann.l_value_is = 300 (concurrent) ──
+[12:14:34]     C=  1:  QPS=54  R@10=0.9986  P50=18.64  P99=28.87ms  (1,622 queries in 30.0s)
+[12:15:04]     C=  4:  QPS=205  R@10=0.9986  P50=19.71  P99=30.72ms  (6,144 queries in 30.0s)
+[12:15:34]     C=  8:  QPS=404  R@10=0.9987  P50=19.96  P99=31.39ms  (12,112 queries in 30.0s)
+[12:16:04]     C= 16:  QPS=775  R@10=0.9986  P50=20.52  P99=34.49ms  (23,259 queries in 30.0s)
+[12:16:34]     C= 32:  QPS=983  R@10=0.9985  P50=32.28  P99=54.48ms  (29,515 queries in 30.0s)
+[12:16:34]   ── diskann.l_value_is = 400 (concurrent) ──
+[12:17:04]     C=  1:  QPS=37  R@10=0.9987  P50=27.04  P99=43.17ms  (1,110 queries in 30.0s)
+[12:17:34]     C=  4:  QPS=143  R@10=0.9988  P50=27.92  P99=44.48ms  (4,300 queries in 30.0s)
+[12:18:04]     C=  8:  QPS=280  R@10=0.9988  P50=28.62  P99=46.08ms  (8,392 queries in 30.0s)
+[12:18:34]     C= 16:  QPS=543  R@10=0.9987  P50=29.27  P99=49.68ms  (16,322 queries in 30.0s)
+[12:19:04]     C= 32:  QPS=662  R@10=0.9990  P50=48.30  P99=79.67ms  (19,904 queries in 30.1s)
+[12:19:04] Results saved → results_c_hot_path_on/cohere_medium_1m/benchmark_results.json
+
+-------------------------------------------------------------------------------
+SERIAL RESULTS
+-------------------------------------------------------------------------------
+Algorithm           Param      QPS   Recall    P50ms    P95ms    P99ms   P999ms
+-------------------------------------------------------------------------------
+diskann_r32_c_hot_path       10     1020   0.8974     0.96     1.23     1.39     1.53
+diskann_r32_c_hot_path       20      837   0.9341     1.18     1.46     1.69     2.20
+diskann_r32_c_hot_path       30      703   0.9528     1.41     1.73     1.99     2.31
+diskann_r32_c_hot_path       50      533   0.9686     1.87     2.22     2.47     2.96
+diskann_r32_c_hot_path       75      409   0.9775     2.46     2.88     3.03     3.60
+diskann_r32_c_hot_path      100      328   0.9837     3.06     3.60     3.77     4.00
+diskann_r32_c_hot_path      150      237   0.9892     4.25     5.04     5.21     5.55
+diskann_r32_c_hot_path      200      180   0.9915     5.60     6.77     7.06     7.28
+diskann_r32_c_hot_path      300      118   0.9947     8.47    10.95    11.54    11.99
+diskann_r32_c_hot_path      400       84   0.9954    12.07    15.76    16.49    17.36
+diskann_r64_c_hot_path       10      660   0.9459     1.49     1.94     2.24     2.49
+diskann_r64_c_hot_path       20      524   0.9698     1.89     2.39     2.69     3.09
+diskann_r64_c_hot_path       30      428   0.9816     2.33     2.89     3.21     3.64
+diskann_r64_c_hot_path       50      316   0.9884     3.16     3.99     4.20     4.61
+diskann_r64_c_hot_path       75      233   0.9920     4.30     5.44     5.81     6.09
+diskann_r64_c_hot_path      100      183   0.9931     5.45     7.07     7.59     7.89
+diskann_r64_c_hot_path      150      123   0.9964     8.05    11.14    12.10    12.67
+diskann_r64_c_hot_path      200       89   0.9970    11.25    15.91    17.17    18.09
+diskann_r64_c_hot_path      300       54   0.9984    18.55    26.92    29.07    30.87
+diskann_r64_c_hot_path      400       37   0.9987    26.98    39.73    43.42    46.24
+-------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+CONCURRENT RESULTS
+-------------------------------------------------------------------------------
+Algorithm           Param   Conc      QPS   Recall    P50ms    P99ms    Queries
+-------------------------------------------------------------------------------
+diskann_r32_c_hot_path       10      1     1009   0.8974     0.96     1.42     30,268
+diskann_r32_c_hot_path       10      4     3733   0.8974     1.04     1.54    112,000
+diskann_r32_c_hot_path       10      8     7308   0.8974     1.04     1.73    219,254
+diskann_r32_c_hot_path       10     16    11331   0.8974     1.33     2.51    340,021
+diskann_r32_c_hot_path       10     32    10932   0.8975     2.52     8.04    328,403
+diskann_r32_c_hot_path       20      1      824   0.9341     1.19     1.74     24,715
+diskann_r32_c_hot_path       20      4     3036   0.9341     1.29     1.91     91,088
+diskann_r32_c_hot_path       20      8     5991   0.9341     1.29     2.09    179,738
+diskann_r32_c_hot_path       20     16     9943   0.9341     1.52     2.64    298,361
+diskann_r32_c_hot_path       20     32    10719   0.9341     2.65     7.30    322,006
+diskann_r32_c_hot_path       30      1      698   0.9528     1.42     1.99     20,927
+diskann_r32_c_hot_path       30      4     2621   0.9528     1.51     2.14     78,648
+diskann_r32_c_hot_path       30      8     5138   0.9527     1.53     2.30    154,173
+diskann_r32_c_hot_path       30     16     8889   0.9528     1.73     2.83    266,739
+diskann_r32_c_hot_path       30     32    10379   0.9528     2.81     6.82    311,672
+diskann_r32_c_hot_path       50      1      524   0.9687     1.90     2.51     15,727
+diskann_r32_c_hot_path       50      4     1959   0.9687     2.04     2.71     58,768
+diskann_r32_c_hot_path       50      8     3848   0.9686     2.07     2.88    115,456
+diskann_r32_c_hot_path       50     16     6874   0.9686     2.26     3.55    206,266
+diskann_r32_c_hot_path       50     32     8304   0.9686     3.54     8.10    249,324
+diskann_r32_c_hot_path       75      1      411   0.9775     2.45     3.03     12,319
+diskann_r32_c_hot_path       75      4     1543   0.9776     2.60     3.29     46,297
+diskann_r32_c_hot_path       75      8     3011   0.9774     2.66     3.50     90,343
+diskann_r32_c_hot_path       75     16     5533   0.9775     2.85     4.36    166,038
+diskann_r32_c_hot_path       75     32     7246   0.9774     4.09     9.08    217,530
+diskann_r32_c_hot_path      100      1      324   0.9837     3.10     3.80      9,734
+diskann_r32_c_hot_path      100      4     1218   0.9837     3.29     4.14     36,540
+diskann_r32_c_hot_path      100      8     2419   0.9837     3.32     4.29     72,584
+diskann_r32_c_hot_path      100     16     4455   0.9838     3.56     5.35    133,673
+diskann_r32_c_hot_path      100     32     6164   0.9838     4.90    10.30    185,043
+diskann_r32_c_hot_path      150      1      236   0.9892     4.28     5.25      7,084
+diskann_r32_c_hot_path      150      4      887   0.9894     4.55     5.71     26,616
+diskann_r32_c_hot_path      150      8     1735   0.9895     4.64     5.92     52,072
+diskann_r32_c_hot_path      150     16     3243   0.9892     4.90     7.76     97,316
+diskann_r32_c_hot_path      150     32     4823   0.9896     6.46    11.07    144,801
+diskann_r32_c_hot_path      200      1      178   0.9917     5.64     7.11      5,352
+diskann_r32_c_hot_path      200      4      673   0.9915     5.97     7.67     20,204
+diskann_r32_c_hot_path      200      8     1288   0.9916     6.23     8.31     38,632
+diskann_r32_c_hot_path      200     16     2482   0.9917     6.41    10.43     74,471
+diskann_r32_c_hot_path      200     32     3552   0.9917     8.91    13.98    106,624
+diskann_r32_c_hot_path      300      1      117   0.9949     8.58    11.76      3,498
+diskann_r32_c_hot_path      300      4      438   0.9948     9.12    12.56     13,132
+diskann_r32_c_hot_path      300      8      855   0.9947     9.32    13.15     25,662
+diskann_r32_c_hot_path      300     16     1647   0.9946     9.64    16.03     49,424
+diskann_r32_c_hot_path      300     32     2258   0.9946    14.11    21.47     67,810
+diskann_r32_c_hot_path      400      1       82   0.9955    12.41    17.00      2,447
+diskann_r32_c_hot_path      400      4      315   0.9956    12.84    17.86      9,448
+diskann_r32_c_hot_path      400      8      615   0.9955    13.13    18.35     18,456
+diskann_r32_c_hot_path      400     16     1166   0.9953    13.78    21.74     35,007
+diskann_r32_c_hot_path      400     32     1540   0.9956    20.89    30.73     46,274
+diskann_r64_c_hot_path       10      1      672   0.9459     1.46     2.21     20,169
+diskann_r64_c_hot_path       10      4     2497   0.9461     1.57     2.41     74,920
+diskann_r64_c_hot_path       10      8     4891   0.9461     1.60     2.54    146,736
+diskann_r64_c_hot_path       10     16     8571   0.9461     1.78     3.05    257,190
+diskann_r64_c_hot_path       10     32    10419   0.9461     2.80     6.81    312,800
+diskann_r64_c_hot_path       20      1      531   0.9699     1.86     2.70     15,936
+diskann_r64_c_hot_path       20      4     1981   0.9700     2.00     2.91     59,424
+diskann_r64_c_hot_path       20      8     3884   0.9700     2.03     3.09    116,528
+diskann_r64_c_hot_path       20     16     7006   0.9699     2.22     3.65    210,232
+diskann_r64_c_hot_path       20     32     8423   0.9699     3.49     7.95    252,970
+diskann_r64_c_hot_path       30      1      433   0.9816     2.30     3.19     12,978
+diskann_r64_c_hot_path       30      4     1618   0.9816     2.45     3.48     48,555
+diskann_r64_c_hot_path       30      8     3197   0.9816     2.49     3.59     95,918
+diskann_r64_c_hot_path       30     16     5877   0.9816     2.67     4.26    176,359
+diskann_r64_c_hot_path       30     32     7470   0.9817     3.98     8.88    224,250
+diskann_r64_c_hot_path       50      1      319   0.9886     3.11     4.20      9,573
+diskann_r64_c_hot_path       50      4     1193   0.9884     3.33     4.54     35,788
+diskann_r64_c_hot_path       50      8     2306   0.9886     3.44     4.82     69,200
+diskann_r64_c_hot_path       50     16     4277   0.9884     3.68     5.91    128,362
+diskann_r64_c_hot_path       50     32     6073   0.9884     5.02    10.33    182,329
+diskann_r64_c_hot_path       75      1      234   0.9920     4.27     5.78      7,022
+diskann_r64_c_hot_path       75      4      877   0.9923     4.54     6.27     26,321
+diskann_r64_c_hot_path       75      8     1682   0.9921     4.72     6.68     50,482
+diskann_r64_c_hot_path       75     16     3229   0.9920     4.91     7.59     96,909
+diskann_r64_c_hot_path       75     32     4717   0.9922     6.59    11.56    141,621
+diskann_r64_c_hot_path      100      1      182   0.9933     5.48     7.62      5,448
+diskann_r64_c_hot_path      100      4      673   0.9931     5.91     8.41     20,196
+diskann_r64_c_hot_path      100      8     1314   0.9931     6.05     8.70     39,413
+diskann_r64_c_hot_path      100     16     2506   0.9933     6.28    10.92     75,212
+diskann_r64_c_hot_path      100     32     3576   0.9934     8.74    14.61    107,392
+diskann_r64_c_hot_path      150      1      121   0.9967     8.18    12.37      3,627
+diskann_r64_c_hot_path      150      4      455   0.9966     8.64    13.28     13,648
+diskann_r64_c_hot_path      150      8      889   0.9966     8.86    13.63     26,672
+diskann_r64_c_hot_path      150     16     1716   0.9965     9.13    15.79     51,507
+diskann_r64_c_hot_path      150     32     2335   0.9965    13.44    22.25     70,110
+diskann_r64_c_hot_path      200      1       87   0.9974    11.45    17.51      2,614
+diskann_r64_c_hot_path      200      4      330   0.9974    12.04    18.56      9,912
+diskann_r64_c_hot_path      200      8      642   0.9973    12.37    19.12     19,260
+diskann_r64_c_hot_path      200     16     1251   0.9974    12.62    20.89     37,559
+diskann_r64_c_hot_path      200     32     1629   0.9976    19.42    31.90     48,910
+diskann_r64_c_hot_path      300      1       54   0.9986    18.64    28.87      1,622
+diskann_r64_c_hot_path      300      4      205   0.9986    19.71    30.72      6,144
+diskann_r64_c_hot_path      300      8      404   0.9987    19.96    31.39     12,112
+diskann_r64_c_hot_path      300     16      774   0.9986    20.52    34.49     23,259
+diskann_r64_c_hot_path      300     32      983   0.9985    32.28    54.48     29,515
+diskann_r64_c_hot_path      400      1       37   0.9987    27.04    43.17      1,110
+diskann_r64_c_hot_path      400      4      143   0.9988    27.92    44.48      4,300
+diskann_r64_c_hot_path      400      8      280   0.9988    28.62    46.08      8,392
+diskann_r64_c_hot_path      400     16      543   0.9987    29.27    49.68     16,322
+diskann_r64_c_hot_path      400     32      662   0.9990    48.30    79.67     19,904
+-------------------------------------------------------------------------------
+
+Build Summary:
+  diskann_r32_c_hot_path  build=285.6s  size=4.0 GB
+  diskann_r64_c_hot_path  build=450.9s  size=4.2 GB
+
+[12:19:04] Final results → results_c_hot_path_on/cohere_medium_1m/benchmark_results.json
+[12:19:04] Dataset Cohere-Medium-1M complete!
+[12:19:04] 
+======================================================================
+[12:19:04]   ALL DATASETS COMPLETE  (1 datasets)
+[12:19:04] ======================================================================
+[12:19:04]   Cohere-Medium-1M               → results_c_hot_path_on/cohere_medium_1m/benchmark_results.json
+[12:19:04] Benchmark complete!
